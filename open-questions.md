@@ -25,7 +25,6 @@ The [OpenStreetMap tile policy](https://operations.osmfoundation.org/policies/ti
 | 22 | Which price and weather sources may be used, and how often do they update? | Slice 3 | Check HARTI for prices and the Department of Meteorology for forecasts |
 | 23 | How many kilograms are in a bushel, and what area does a bushel of seed paddy cover? | Using bushels in calculations | Verify officially; it may differ by area |
 | 24 | What if two farmers in a home share one phone number? | Pilot gate | One account for now, with all the household's fields |
-| 27 | Do officer tools in Slice 2 use the web portal or the mobile app? The roadmap starts the portal in Phase 2. | Slice 2 | Start the portal's officer workspace in Slice 2 and make it work on phones |
 | 28 | Do buyers use the web portal, the mobile app or both? | Phase 2 | Web portal first; it needs no installation |
 | 29 | Who approves rule changes from harvest results? No role exists for an agronomist. | Slice 4 | Add an agronomist permission, not a new role |
 | 30 | Can WSO2 change a user name, or should the CultivOS ID be the user name? | #31 | Test in #32; use the CultivOS ID if it cannot |
@@ -49,5 +48,6 @@ The [OpenStreetMap tile policy](https://operations.osmfoundation.org/policies/ti
 | 20 | Are soil values required? | No. The result says when they are missing. [Slice 1](product/slice-1.md) |
 | 21 | Which crops come first? | Nine crops, including sesame. [Slice 1](product/slice-1.md) |
 | 26 | What makes CultivOS most useful? | Showing the bigger picture of what is being planted. [ADR-012](adr/ADR-012-shared-planting-information.md) |
+| 27 | Do officers use the portal or the mobile app? | The web portal, starting in Slice 2 and usable on phones. [Roadmap](product/roadmap.md) |
 
 The implementation plan cites a fuller "Comprehensive Technical & Product Specification". It was not available when these documents were written and should be compared with them when found.

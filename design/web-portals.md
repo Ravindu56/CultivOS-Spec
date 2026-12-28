@@ -14,7 +14,7 @@ Build one React application with a separate workspace for each kind of user. The
 | Region | `REGIONAL_MANAGER` | Progress and production in a region | Phase 3 |
 | Administration | `SUPER_ADMIN` | Users, roles, officer areas | Slice 2 for officer areas; the rest in Phase 3 |
 
-**The roadmap needs a decision.** It places officer tools in Slice 2 but starts the portal in Phase 2. This draft assumes the Officer workspace moves forward to Slice 2. See [open question 27](../open-questions.md#later).
+The portal starts in Slice 2 with the Officer workspace and the officer areas page. The other workspaces follow in the phases above.
 
 Farmers use the mobile app. The portal gives them a link to it and no workspace.
 

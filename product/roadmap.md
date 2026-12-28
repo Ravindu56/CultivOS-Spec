@@ -4,12 +4,12 @@ CultivOS is a portfolio project first and a pilot second. Until the pilot gate i
 
 ## Phase 1: Season planning
 
-Services: identity, field, ai-crop, cultivation. The client is the Flutter app.
+Services: identity, field, ai-crop, cultivation. Farmers use the Flutter app. Officers use the web portal from Slice 2.
 
 | Slice | Result |
 |---|---|
 | [1. Plan a season](slice-1.md) | A farmer draws a field, sees suitable crops and what others are planting, and shares a plan |
-| 2. Officer tools | An ARPA adds crop estimates and kanna decisions, and farmers under that tank get a notice |
+| 2. Officer tools | The web portal starts with its officer workspace. An ARPA adds crop estimates and kanna decisions, and farmers under that tank get a notice |
 | 3. Prices and weather | Farmers see market prices and seasonal weather risk for each crop |
 | 4. Harvest and learning | Farmers record harvest, price and problems, and reviewed results improve the advice |
 | 5. Growing season and offline | Farmers track cultivation tasks and can use the app without a connection |
@@ -20,7 +20,7 @@ Phase 1 is done when one season can be followed from plan to harvest result, wit
 
 ## Phase 2: Market and maps
 
-Marketplace with provider payments, farmer verification, map layers and the seed catalogue. The React portal for officers and buyers starts here.
+Marketplace with provider payments, farmer verification, map layers and the seed catalogue. The web portal gains workspaces for buyers and suppliers, and officer verification.
 
 Done when a verified farmer's listing can be found, ordered and paid for in the provider's test environment.
 
