@@ -1,68 +1,108 @@
-"""Simulate two rules for hiding small groups in planting totals and count the leaks.
+"""Simulate rules for hiding small groups in planting totals and count the leaks.
 
-Run: python3 planting_totals.py (about 30 seconds). See ../slice-1-design.md.
+Run: python3 planting_totals.py (under a minute). See ../slice-1-design.md.
+
+Land is split into cells: one agrarian area and one water area, or none. Every total is a sum of cells.
+Farmers can have fields in several cells. The attacker can add and subtract any number of visible totals.
 """
 import random
-from fractions import Fraction as F
-def inspan(rows,t):
-    rows=[r[:] for r in rows]; t=t[:]; n=len(t); piv=0
-    for c in range(n):
-        p=next((i for i in range(piv,len(rows)) if rows[i][c]),None)
-        if p is None: continue
-        rows[piv],rows[p]=rows[p],rows[piv]; d=rows[piv][c]; rows[piv]=[x/d for x in rows[piv]]
-        for i in range(piv+1,len(rows)):
-            if rows[i][c]:
-                m=rows[i][c]; rows[i]=[a-m*b for a,b in zip(rows[i],rows[piv])]
-        if t[c]: m=t[c]; t=[a-m*b for a,b in zip(t,rows[piv])]
-        piv+=1
-    return not any(t)
-def world(r):
-    D=r.randint(2,4); ag=[(d,a) for d in range(D) for a in range(r.randint(1,4))]
-    W=r.randint(0,3); tank={}
-    for w in range(W): tank[w]=set(r.sample(ag,r.choice([1,1,2]) if len(ag)>1 else 1))
-    cells=[(x,w) for x in ag for w in [None]+[w for w in tank if x in tank[w]]]
-    n={c:r.choice([0,0,1,2,3,4,5,7,12,30]) for c in cells}
-    A={'C':set(cells)}
-    for d in range(D): A['D',d]={c for c in cells if c[0][0]==d}
-    for x in ag: A['A',x]={c for c in cells if c[0]==x}
-    for w in tank: A['W',w]={c for c in cells if c[1]==w}
-    return cells,n,A
-small=lambda k:0<k<5
-def tree(n,A,hid,cnt):
-    ch=True
-    while ch:
-        ch=False
-        for p in [k for k in A if k=='C' or k[0]=='D']:
-            kids=[k for k in A if k!='C' and ((p=='C' and k[0]=='D') or (p!='C' and k[0]=='A' and k[1][0]==p[1]))]
-            if p in hid: continue
-            if small(sum(cnt[k] for k in kids if k in hid)):
-                v=[k for k in kids if k not in hid and cnt[k]]
-                hid.add(min(v,key=lambda k:(cnt[k],str(k))) if v else p); ch=True
-def v1(n,A):
-    cnt={k:sum(n[c] for c in s) for k,s in A.items()}; hid={k for k in A if small(cnt[k])}
-    tree(n,A,hid,cnt)
-    for w in [k for k in A if k!='C' and k[0]=='W' and k not in hid]:
-        for p in A:
-            if p!=w and p!='C' and p[0] in'DA' and A[p]&A[w] and p not in hid and small(sum(n[c] for c in A[p]-A[w])): hid.add(w)
-    return hid
-def leaks(cells,n,A,hid):
-    vec=lambda s:[F(c in s) for c in cells]
-    # empty cells are visible as "no plans", so an attacker knows them
-    vis=[vec(A[k]) for k in A if k not in hid]+[vec({c}) for c in cells if n[c]==0]
-    targets=[A[k] for k in A if small(sum(n[c] for c in A[k]))]
-    targets+=[A[p]-A[k] for p in A for k in A if p!=k and small(sum(n[c] for c in A[p]-A[k]))]
-    return any(inspan(vis,vec(t)) for t in targets if t)
-def v3(n,A):
-    """publish top-down; show an area only if nothing small becomes derivable"""
-    cells=list(n); hid=set(A); 
-    for k in sorted(A,key=lambda k:(0 if k=='C' else {'D':1,'A':2,'W':3}[k[0]],-sum(n[c] for c in A[k]),str(k))):
-        if small(sum(n[c] for c in A[k])): continue
-        hid.remove(k)
-        if leaks(cells,n,A,hid): hid.add(k)
-    return hid
-for name,f,N in(('rule as written',v1,1500),('publish-if-safe',v3,400)):
-    r=random.Random(7); bad=0; shown=tot=0
-    for _ in range(N):
-        c,n,A=world(r); h=f(n,A); bad+=leaks(c,n,A,h)
-        ok=[k for k in A if sum(n[x] for x in A[k])>=5]; tot+=len(ok); shown+=sum(k not in h for k in ok)
-    print(name,'| cases',N,'| leaks',bad,'| safe-size areas still shown',f'{100*shown//tot}%')
+from itertools import combinations
+
+LIMIT = 5
+PRIME = 2_147_483_647
+
+
+def rank(rows, without=frozenset()):
+    """Number of independent rows, leaving out some columns. Gaussian elimination modulo a large prime."""
+    rows = [[x for i, x in enumerate(row) if i not in without] for row in rows]
+    done = 0
+    for column in range(len(rows[0]) if rows else 0):
+        pivot = next((i for i in range(done, len(rows)) if rows[i][column]), None)
+        if pivot is None:
+            continue
+        rows[done], rows[pivot] = rows[pivot], rows[done]
+        top = rows[done]
+        for i in range(done + 1, len(rows)):
+            factor = rows[i][column]
+            if factor:
+                rows[i] = [(a * top[column] - b * factor) % PRIME for a, b in zip(rows[i], top)]
+        done += 1
+    return done
+
+
+def random_world(r):
+    """Returns the farmers in each cell and the cells in each area."""
+    cells = []
+    waters = r.randint(0, 3)
+    for d in range(r.randint(2, 4)):
+        for a in range(r.randint(1, 3)):
+            cells.append((d, a, None))
+            cells += [(d, a, w) for w in range(waters) if r.random() < 1 / 3]
+    farmers = {}
+    crowded = r.choice(cells)
+    for farmer in range(r.randint(8, 22)):
+        for _ in range(r.randint(2, 4) if r.random() < 0.25 else 1):
+            farmers.setdefault(crowded if r.random() < 1 / 3 else r.choice(cells), set()).add(farmer)
+    areas = {}
+    for cell in farmers:
+        d, a, w = cell
+        for area in [('country',), ('district', d), ('agrarian', d, a)] + ([('water', w)] if w is not None else []):
+            areas.setdefault(area, set()).add(cell)
+    return farmers, areas
+
+
+def count(farmers, cells):
+    return len(set().union(*(farmers[c] for c in cells))) if cells else 0
+
+
+def rows_of(farmers, areas, visible):
+    return [[int(c in areas[area]) for c in farmers] for area in visible]
+
+
+def leaks_one_step(farmers, areas, visible):
+    """The first rule: a small area, or what remains when ONE area is taken out of another."""
+    rows = rows_of(farmers, areas, visible)
+    known = rank(rows)
+    groups = list(areas.values()) + [p - k for p in areas.values() for k in areas.values()]
+    return any(0 < count(farmers, g) < LIMIT and rank(rows + [[int(c in g) for c in farmers]]) == known
+               for g in groups)
+
+
+def leaks(farmers, areas, visible):
+    """Whether ANY combination of visible totals depends only on the land of one to four farmers.
+
+    Without the cells of such a group, fewer independent totals are left."""
+    rows = rows_of(farmers, areas, visible)
+    known = rank(rows)
+    people = sorted(set().union(*farmers.values()))
+    tried = set()
+    for group in combinations(people, min(LIMIT - 1, len(people))):
+        cells = frozenset(i for i, c in enumerate(farmers) if farmers[c] <= set(group))
+        if cells and cells not in tried:
+            tried.add(cells)
+            if rank(rows, cells) < known:
+                return True
+    return False
+
+
+def choose(farmers, areas, check):
+    """Country, districts, agrarian areas, then water areas, largest first. Show an area only if it is safe."""
+    order = ['country', 'district', 'agrarian', 'water']
+    visible = []
+    for area in sorted(areas, key=lambda a: (order.index(a[0]), -count(farmers, areas[a]), a)):
+        if count(farmers, areas[area]) >= LIMIT and not check(farmers, areas, visible + [area]):
+            visible.append(area)
+    return visible
+
+
+if __name__ == '__main__':
+    for name, check in (('one area taken out of another', leaks_one_step), ('any combination', leaks)):
+        r = random.Random(7)
+        cases, bad, shown, large = 200, 0, 0, 0
+        for _ in range(cases):
+            farmers, areas = random_world(r)
+            visible = choose(farmers, areas, check)
+            bad += leaks(farmers, areas, visible)
+            shown += len(visible)
+            large += sum(count(farmers, cells) >= LIMIT for cells in areas.values())
+        print(f'{name}: {cases} cases, {bad} leaks, {100 * shown // large}% of areas with five farmers shown')

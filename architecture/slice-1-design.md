@@ -108,7 +108,8 @@ If Kafka is down, requests still succeed and events wait in the outbox. This rep
     "waterSources": ["RAIN", "WELL_OR_PUMP"],
     "ph": {"min": 5.5, "max": 7.5},
     "rotation": {"avoidAfter": ["SESAME"], "seasons": 1},
-    "claims": {"landTypes": "C-901", "zones": "C-901", "seasons": "C-901", "waterSources": "C-901", "ph": "C-902", "rotation": "C-903"}
+    "nutrients": {"nitrogen": {"lowBelow": 20}},
+    "claims": {"landTypes": "C-901", "zones": "C-901", "seasons": "C-901", "waterSources": "C-901", "ph": "C-902", "rotation": "C-903", "nutrients": "C-904"}
   }]
 }
 ```
@@ -124,7 +125,10 @@ These values are invented. Claim IDs from `C-900` are reserved for tests.
 | No pH from the farmer, or no pH range for the crop | Medium at most |
 | Lowest level | Low |
 
-- A crop needs verified land, zone, season and water facts. pH and rotation are optional.
+- A crop needs verified land, zone, season and water facts. pH, rotation and nutrients are optional.
+- Rotation looks at the seasons just before the chosen one. The season before Yala 2027 is Maha 2026. If one of them is not in the history, the result says rotation was not checked.
+- A nutrient below its limit adds advice to ask the agrarian service centre. It never gives an amount of fertiliser.
+- Crops with the same rating share a rank, and the next rating gets the next number: 1, 1, 2.
 - Results store codes and rule version. Text is produced in the requested language when read.
 - With test rules, every result has `testData: true` and the app shows a clear "test data" banner.
 - The setting `ALLOW_TEST_RULES` is off by default. The service then refuses to load test rules.
@@ -138,11 +142,15 @@ Hiding small groups is not enough, because someone could find a hidden total by 
 1. Count distinct farmers in each area, not fields or plans.
 2. Start with every area hidden.
 3. Go through the country, districts, agrarian areas, then tanks and schemes, largest first within each type. Skip any area with one to four farmers.
-4. Show the area only if no group of one to four farmers can then be worked out from the visible areas. A group is an area, or what remains when one area is taken out of another. If one can, keep the area hidden.
+4. Show the area only if no combination of the visible areas then reveals a group of one to four farmers. If one does, keep the area hidden.
 5. Do the same for the overall farmer count.
 6. Round to whole hectares.
 
-Step 4 is a linear algebra check: a group can be worked out when it is a combination of visible areas. An earlier rule that hid only the next smallest area leaked in 221 of 1,500 simulated cases. This rule leaked in none of 400 and showed the same share of areas. The [simulation](checks/planting_totals.py) is the starting point for the S1-22 test. It treats each field as a separate farmer and uses small examples, so measure speed and farmers with several fields before real data is used.
+Step 4 must cover any number of areas, not only one area taken out of another. With 20, 10, 2 and 2 farmers in four districts, the country minus the two large districts shows the last four farmers together. The largest two districts therefore cannot both be shown beside the country.
+
+The [simulation](checks/planting_totals.py) compares both versions, including farmers with several fields. Checking one area at a time leaked in 31 of 200 cases. Checking every combination leaked in none, and showed 72% of the areas with five or more farmers instead of 75%.
+
+cultivation-service does this with a graph. Each pair of agrarian area and water area is an edge, and whatever the visible totals reveal is a cut of the graph. An area can be shown if every new cut has at least five different farmers. With 100,000 invented plans the job takes about three seconds.
 
 Hiding more than necessary is acceptable. Showing too much is not. Comparing one day with the next can still hint at a single new plan, and fake accounts could defeat the limit of five. Review both before the pilot.
 
