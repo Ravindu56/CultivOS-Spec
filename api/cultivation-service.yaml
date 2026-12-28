@@ -8,7 +8,7 @@ servers:
 security:
   - bearer: []
 paths:
-  /fields/{fieldId}/crop-history:
+  /crop-history/{fieldId}:
     parameters:
       - {name: fieldId, in: path, required: true, schema: {type: string, format: uuid}}
     get:
@@ -94,7 +94,7 @@ paths:
         '401': {$ref: '#/components/responses/Error'}
         '404': {$ref: '#/components/responses/Error'}
         '409':
-          description: The plan changed after the client read it
+          description: The plan changed after the client read it, or the field already has a plan for this crop and season
           content:
             application/json:
               schema: {$ref: '#/components/schemas/Error'}
@@ -170,8 +170,9 @@ components:
       allOf:
         - $ref: '#/components/schemas/PlantingPlanInput'
         - type: object
-          required: [id, version, updatedAt]
+          required: [id, version, needsReview, updatedAt]
           properties:
+            needsReview: {type: boolean, description: True when the field became too small for its plans}
             id: {type: string, format: uuid}
             updatedAt: {type: string, format: date-time}
     PlantingTotals:

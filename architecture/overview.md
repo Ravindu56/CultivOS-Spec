@@ -30,13 +30,13 @@ Reporting has no service yet. Its placement is decided in Phase 3, when its data
 3. Services validate tokens locally against a configurable issuer. They contain no code specific to WSO2 or Keycloak.
 4. A gateway contains no business logic.
 5. Fallback products are switched by configuration, never by forked code.
-6. Schema changes use Flyway. Hibernate only validates.
+6. Schema changes use Flyway, or Alembic in ai-crop-service. Hibernate only validates.
 
 ## Technology
 
 | Layer | Choice | When | Fallback |
 |---|---|---|---|
-| Identity | WSO2 Identity Server 7.1.0 | Phase 1 | Keycloak 26.7.x |
+| Identity | WSO2 Identity Server 7.1.0 | Phase 1 | Keycloak 26.8.x, also used for daily development |
 | Services | Java 21, Spring Boot, Maven | Phase 1 | None |
 | AI | Python 3.11, FastAPI, scikit-learn | Phase 1 | None |
 | Data | PostgreSQL 17 with PostGIS 3.5, Redis 7 | Phase 1 | None |
@@ -48,7 +48,8 @@ Reporting has no service yet. Its placement is decided in Phase 3, when its data
 | Search | OpenSearch 3.x | Phase 2, when PostgreSQL search is not enough | PostgreSQL full-text search |
 | Government integration | WSO2 Micro Integrator 4.4.0 | Optional in Phase 3, only after CROPIX access | Apache Camel |
 | Model tracking and serving | MLflow, Triton | Phase 3, when a model needs them | Serve in FastAPI |
+| Edge proxy | NGINX on port 8000 | Phase 1 | Replaced by the gateway |
 | Clients | Flutter, React with TypeScript | Phase 1 onwards | None |
-| Deployment | Kubernetes, Helm, Argo CD | Before the pilot | None |
+| Deployment | Docker Compose on a laptop now; Kubernetes, Helm and Argo CD later | Hosting before the pilot | None |
 
 The older implementation plan also names Gradle, MongoDB, Zookeeper, Elasticsearch, the ELK stack and Spark. They are not part of the stack. Flexible data uses PostgreSQL `JSONB`.

@@ -1,6 +1,6 @@
 # field-service
 
-Port 8082. Modules: registry, gis. No code yet. [Slice 1](../product/slice-1.md) and the [API contract](../api/field-service.yaml) cover FLD-1 to FLD-4, FLD-7 to FLD-10, and the farmer part of FLD-5.
+Port 8082. Modules: registry, gis. No code yet. [Slice 1](../product/slice-1.md) and the [API contract](../api/field-service.yaml) cover FLD-1 to FLD-4, FLD-7 to FLD-11, and the farmer part of FLD-5.
 
 | ID | Requirement | Phase |
 |---|---|---|
@@ -13,6 +13,7 @@ Port 8082. Modules: registry, gis. No code yet. [Slice 1](../product/slice-1.md)
 | FLD-9 | Record the size in the farmer's own unit without converting it | 1 |
 | FLD-10 | Record optional land tenure | 1 |
 | FLD-5 | Let a farmer see only their own fields, and an officer only assigned areas | 1; officers from Slice 2 |
+| FLD-11 | Let a farmer delete a field, and tell other services when a field changes or is deleted | 1 |
 | FLD-6 | Publish `field.registered` | When a consumer exists |
 | GIS-1 | Return the fields of a region as GeoJSON | 2 |
 | GIS-2 | Serve map layers through GeoServer | 2 |

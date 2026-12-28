@@ -16,5 +16,7 @@
 | [ADR-011](ADR-011-separate-mobile-repository.md) | Separate mobile repository | Accepted | 2026-12-28 |
 | [ADR-012](ADR-012-shared-planting-information.md) | Shared planting information comes first | Accepted | 2026-12-28 |
 | [ADR-013](ADR-013-knowledge-repository.md) | Separate knowledge repository | Accepted | 2026-12-28 |
+| [ADR-014](ADR-014-laptop-environments.md) | Laptop environments and Keycloak for daily work | Accepted | 2026-12-28 |
+| [ADR-015](ADR-015-reliable-changes-across-services.md) | Reliable changes across services | Accepted | 2026-12-28 |
 
 Do not rewrite an accepted record. Add a new one that amends or supersedes it.

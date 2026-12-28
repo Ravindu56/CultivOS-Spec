@@ -11,4 +11,6 @@ One OpenAPI file for each service. Paths start with `/api/v1`. The mobile app is
 
 Today's identity-service also has `/auth/login`, `/auth/refresh` and `/auth/admin-only`, and registration needs an email and password. #31 removes those endpoints and requirements.
 
+The app reaches every service through one address, `http://localhost:8000/api/v1` in development.
+
 All services return errors in the same shape: `status`, `message`, `errors` and `timestamp`.

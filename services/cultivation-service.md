@@ -21,7 +21,7 @@ Port 8084. Modules: cultivation, notification, resource. No code yet. [Slice 1](
 | RES-1 | Maintain a seed catalogue with supplier submission and officer approval | Phase 2 |
 | RES-2 | Track seed requests: submitted, approved, dispatched, received | Phase 2 |
 
-A plan keeps a copy of the field's drawn area and area IDs, so totals do not need to read field-service. Updating the plan refreshes the copy.
+A plan keeps a copy of the field's drawn area and area IDs, so totals do not need to read field-service. Events from field-service keep the copy current.
 
 CultivOS shares kanna decisions. It does not run the meeting, take attendance or organise *shramadana*.
 

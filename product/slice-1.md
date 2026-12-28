@@ -28,6 +28,7 @@ A farmer registers with a phone number, draws a field, sees which crops suit it 
 - Reject lines that cross, positions outside Sri Lanka, and areas under 25 square metres or over 100 hectares.
 - The server calculates the area. The client's figure is only a preview.
 - Overlap with another farmer's field is allowed and not reported, because boundaries are approximate.
+- The farmer can redraw or delete a field. Deleting it also removes its soil records, history, plans and recommendations.
 - The farmer can move corners before saving and can use the phone's position as a corner.
 
 ### Field details
@@ -61,12 +62,13 @@ The crops are paddy, maize, green gram, cowpea, groundnut, chilli, big onion, to
 
 Crops with the same rating are listed in a fixed order and share a rank. If nothing suits, return an empty list and say so.
 
-Each rule cites a `verified` claim in the knowledge repository. A crop without verified rules is left out. No crop has them yet, so automated tests use invented rules that are never shown as real advice. The rules do not consider elevation, market price or pests from nearby crops, and the app says the result is general guidance.
+Each rule cites a `verified` claim in the knowledge repository. A crop without verified rules is left out. No crop has them yet, so Slice 1 uses invented rules, and the app marks every result as test data. The rules do not consider elevation, market price or pests from nearby crops, and the app says the result is general guidance.
 
 ### Planting plans and totals
 
 - A season is Maha or Yala plus the year it starts. Maha 2026 runs into 2027.
 - A field can have several crops in one season. Together they cannot exceed its drawn area.
+- If a field is redrawn smaller and its plans no longer fit, the app asks the farmer to correct them. Until then they do not count in the totals.
 - A plan can be changed or withdrawn until the farmer marks it as planted, which happens in Slice 5.
 - Totals show hectares for each crop in the chosen area. They are refreshed once a day and rounded to whole hectares.
 - If fewer than five farmers plan a crop in an area, show "too few to show", without a figure.
@@ -95,6 +97,10 @@ Each rule cites a `verified` claim in the knowledge repository. A crop without v
 | S1-16 | Plans larger than the field are rejected |
 | S1-17 | A size given in bushels is shown back unchanged and does not affect the area |
 | S1-18 | With a rotation rule, repeating a crop lowers its rating and gives the reason |
+| S1-19 | If the identity provider fails during registration, trying again completes one account |
+| S1-20 | Deleting a field removes its plans from the next totals |
+| S1-21 | Redrawing a field smaller than its plans asks the farmer to correct them |
+| S1-22 | A hidden total cannot be worked out from the visible totals of the areas around it |
 
 Use invented people and fields only.
 

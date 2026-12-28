@@ -98,10 +98,11 @@ components:
         seasonYear: {type: integer}
         engine:
           type: object
-          required: [type, version]
+          required: [type, version, testData]
           properties:
             type: {type: string, enum: [RULES]}
             version: {type: string, example: 1.0.0}
+            testData: {type: boolean, description: True when the rules are invented}
         missingInputs:
           type: array
           items: {type: string, enum: [PH, NITROGEN, PHOSPHORUS, POTASSIUM, CROP_HISTORY]}

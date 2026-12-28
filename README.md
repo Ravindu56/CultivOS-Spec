@@ -8,6 +8,9 @@ Product and technical specifications for [CultivOS](https://github.com/Ravindu56
 | [Roadmap](product/roadmap.md) | Phases, first slice and pilot gate |
 | [Slice 1](product/slice-1.md) | The first feature in detail, with acceptance tests |
 | [Architecture](architecture/overview.md) | Five services, technology stack, rules |
+| [Slice 1 design](architecture/slice-1-design.md) | How the services work together, failure handling, tests |
+| [Data model](architecture/data-model.md) | Tables for Slice 1 |
+| [Mobile app](architecture/mobile-app.md) | App structure, screens, map |
 | [Authentication](architecture/authentication.md) | Token contract, roles, registration |
 | [Events](architecture/events.md) | Kafka topics and delivery rules |
 | [Quality targets](architecture/quality.md) | Performance, testing, security, privacy |

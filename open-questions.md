@@ -8,7 +8,7 @@ The specification is complete for Slice 1, but these depend on outside sources o
 |---|---|---|---|
 | 13 | Prove that WSO2 Identity Server 7.1.0 accepts an SMS code as the only sign-in step (#32) | Building the sign-in screen | Use phone and password |
 | 14 | Find and verify rules for the nine crops, starting with the [Department of Agriculture leaflets](https://doa.gov.lk/naicc-publications-agriculture-leaflets) | Building the rule engine | Leave out crops without sources |
-| 15 | Choose a map provider, ideally with satellite images, because farmers must recognise their field | Building the map screen | Use light, online OpenStreetMap access in development only |
+| 15 | Check MapTiler's images and terms for drawing fields ([mobile app](architecture/mobile-app.md#map-provider)) | Building the map screen | Try ArcGIS World Imagery |
 
 The [OpenStreetMap tile policy](https://operations.osmfoundation.org/policies/tiles/) does not allow offline downloads from its public server, so offline use in Slice 5 needs another provider.
 

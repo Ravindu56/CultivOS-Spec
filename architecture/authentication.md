@@ -35,11 +35,7 @@ Today `sub` holds the local user UUID. #31 moves that value to `cultivos_id`.
 
 ## Registration
 
-1. identity-service validates the request. Phone is required and email is optional. It then creates the CultivOS user ID.
-2. It creates the user in the identity provider through SCIM2, including that ID, and assigns the role.
-3. It stores the local profile and publishes `user.registered`.
-
-If step 3 fails after step 2, the service must remove the remote user or finish the profile on retry. Repeating a request must not create a second user.
+identity-service saves the user locally, creates the account in the identity provider through SCIM2, then publishes `user.registered`. An interrupted registration resumes, so repeating it never creates a second user. The [Slice 1 design](slice-1-design.md#registration) has the steps.
 
 Self-registration creates a farmer. Only a super admin can grant the field officer, regional manager or super admin role, and each grant is recorded.
 
