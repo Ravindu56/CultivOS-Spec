@@ -1,0 +1,26 @@
+# CultivOS specifications
+
+Product and technical specifications for [CultivOS](https://github.com/Ravindu56/CultivOS), an open-source agriculture platform for Sri Lanka. This repository says what to build and why. The code repository holds the implementation, developer setup and contribution guide.
+
+| Start here | Content |
+|---|---|
+| [Product overview](product/overview.md) | Purpose, users, scope |
+| [Roadmap](product/roadmap.md) | Phases and the proposed first slice |
+| [Architecture](architecture/overview.md) | Five services, technology stack, rules |
+| [Authentication](architecture/authentication.md) | Token contract, roles, registration |
+| [Events](architecture/events.md) | Kafka topics and delivery rules |
+| [Quality targets](architecture/quality.md) | Performance, testing, security, privacy |
+| [Service specs](services/) | Requirements for each service |
+| [API contracts](api/README.md) | OpenAPI files |
+| [Decision records](adr/README.md) | Accepted and proposed decisions |
+| [Design review, 2026-12-28](reviews/2026-12-28-design-review.md) | Findings behind the restructure |
+| [Open questions](open-questions.md) | Decisions still needed |
+
+## How to change a spec
+
+1. Change the spec here before or alongside the code change.
+2. Link the spec pull request from the code pull request.
+3. Add a decision record when the change alters a service boundary, a technology or a cross-service contract.
+4. Refer to requirements by ID, for example `FLD-3`. Never reuse an ID.
+
+When sources disagree, an accepted decision record wins, then the other specs here, then GitHub issues.
