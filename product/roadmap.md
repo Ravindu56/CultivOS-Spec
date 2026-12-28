@@ -9,7 +9,7 @@ Services: identity, field, ai-crop, cultivation. Farmers use the Flutter app. Of
 | Slice | Result |
 |---|---|
 | [1. Plan a season](slice-1.md) | A farmer draws a field, sees suitable crops and what others are planting, and shares a plan |
-| 2. Officer tools | The web portal starts with its officer workspace. An ARPA adds crop estimates and kanna decisions, and farmers under that tank get a notice |
+| [2. Officer tools](slice-2.md) | The web portal starts with its officer workspace. An ARPA adds crop estimates and kanna decisions, and farmers under that tank get a notice |
 | 3. Prices and weather | Farmers see market prices and seasonal weather risk for each crop |
 | 4. Harvest and learning | Farmers record harvest, price and problems, and reviewed results improve the advice |
 | 5. Growing season and offline | Farmers track cultivation tasks and can use the app without a connection |

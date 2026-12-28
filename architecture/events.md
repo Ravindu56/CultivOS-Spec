@@ -7,6 +7,7 @@ Names use `<entity>.<past-tense verb>`.
 | Topic | Producer | Consumers | Phase |
 |---|---|---|---|
 | `user.registered` | identity-service | cultivation-service (notification) | 1 |
+| `user.changed` | identity-service | cultivation-service (notification) | 1, Slice 2 |
 | `field.changed` | field-service | cultivation-service | 1 |
 | `field.deleted` | field-service | cultivation-service, ai-crop-service | 1 |
 | `field.registered` | field-service | None yet | When a consumer exists |
@@ -23,6 +24,10 @@ The implementation plan uses other names, such as `field.created` and `crop.reco
 ## Payload: `user.registered`
 
 `userId`, `email`, `phone`, `fullName`, `preferredLanguage`, `roles`, `occurredAt`. `userId` is the CultivOS user ID and the message key. `email` may be null. It never contains a password or hash.
+
+## Payload: `user.changed`
+
+`eventId`, `userId`, `phone`, `preferredLanguage`, `status`, `version` and `occurredAt`. The key is `userId`. See the [Slice 2 design](slice-2-design.md#new-event).
 
 ## Payloads: field events
 

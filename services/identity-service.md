@@ -19,7 +19,8 @@ Port 8081. Modules: identity, profile, admin. See [authentication](../architectu
 | IDN-11 | Let a super admin move an account to a new phone number after checking the person, with a record | Before the pilot |
 | PRF-2 | Track verification as unverified, pending, verified or rejected; an officer decides using the NIC | Phase 2 |
 | PRF-4 | Store the NIC encrypted and detect duplicates | Phase 2 |
-| PRF-3 | Record the officer type and assign officers to agrarian areas, tanks or schemes | Slice 2 |
+| IDN-12 | Require a password and an authenticator code for staff, through the portal only | Slice 2 |
+| PRF-3 | Record the officer type and assign officers to ARPA divisions, tanks or schemes | Slice 2 |
 | ADM-1 | Let a super admin manage and suspend users from an administration screen | Phase 3 |
 
 An unverified farmer can add fields and get recommendations. Selling requires verification.

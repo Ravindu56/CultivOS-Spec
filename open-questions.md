@@ -29,6 +29,8 @@ The [OpenStreetMap tile policy](https://operations.osmfoundation.org/policies/ti
 | 29 | Who approves rule changes from harvest results? No role exists for an agronomist. | Slice 4 | Add an agronomist permission, not a new role |
 | 30 | Can WSO2 change a user name, or should the CultivOS ID be the user name? | #31 | Test in #32; use the CultivOS ID if it cannot |
 | 31 | Is `org.cultivos.app` the right application ID? It cannot change after a store release. | First store release | Use a domain the project owns |
+| 32 | Can each identity provider use different sign-in steps for the app and the portal, and send a setup link? | Building officer endpoints | Test on Keycloak, then WSO2 |
+| 33 | Where does a list of ARPA divisions come from, and do officers estimate by division? | Pilot | Ask in the ARPA survey |
 | 25 | Will agrarian offices share crop estimates? | Slice 2 | Ask one office before building the screens |
 
 ## Resolved on 2026-12-28

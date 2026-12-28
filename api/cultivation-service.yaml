@@ -1,8 +1,8 @@
 openapi: 3.0.3
 info:
   title: CultivOS cultivation-service
-  version: 1.0.0
-  description: Crop history, planting plans and area totals. A farmer gets 404 for anything they do not own.
+  version: 1.1.0
+  description: Crop history, planting plans, area totals, officer estimates, kanna decisions and notices. A farmer gets 404 for anything they do not own.
 servers:
   - url: http://localhost:8084/api/v1
 security:
@@ -127,6 +127,227 @@ paths:
         '400': {$ref: '#/components/responses/Error'}
         '401': {$ref: '#/components/responses/Error'}
         '404': {$ref: '#/components/responses/Error'}
+  /crop-estimates:
+    get:
+      tags: [Slice 2]
+      operationId: getCropEstimates
+      summary: Get the estimates for a division
+      description: Crops without an estimate are left out.
+      parameters:
+        - {name: areaId, in: query, required: true, description: ARPA division, schema: {type: string, format: uuid}}
+        - $ref: '#/components/parameters/Season'
+        - $ref: '#/components/parameters/SeasonYear'
+      responses:
+        '200':
+          description: Estimates
+          content:
+            application/json:
+              schema:
+                type: array
+                items: {$ref: '#/components/schemas/CropEstimate'}
+        '400': {$ref: '#/components/responses/Error'}
+        '401': {$ref: '#/components/responses/Error'}
+        '403': {$ref: '#/components/responses/Error'}
+        '404': {$ref: '#/components/responses/Error'}
+        '503': {$ref: '#/components/responses/Error'}
+    put:
+      tags: [Slice 2]
+      operationId: saveCropEstimates
+      summary: Save estimates for a division
+      description: All rows are saved or none. Null hectares removes an estimate.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/CropEstimatesInput'}
+      responses:
+        '200':
+          description: All estimates for the division and season
+          content:
+            application/json:
+              schema:
+                type: array
+                items: {$ref: '#/components/schemas/CropEstimate'}
+        '400': {$ref: '#/components/responses/Error'}
+        '401': {$ref: '#/components/responses/Error'}
+        '403': {$ref: '#/components/responses/Error'}
+        '404': {$ref: '#/components/responses/Error'}
+        '503': {$ref: '#/components/responses/Error'}
+        '409':
+          description: One or more rows changed after the client read them
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/EstimateConflict'}
+  /estimate-totals:
+    get:
+      tags: [Slice 2]
+      operationId: getEstimateTotals
+      summary: Get officer estimates added up for an area
+      parameters:
+        - {name: areaId, in: query, required: false, description: Agrarian area or district; leave out for the whole country, schema: {type: string, format: uuid}}
+        - $ref: '#/components/parameters/Season'
+        - $ref: '#/components/parameters/SeasonYear'
+      responses:
+        '200':
+          description: Sums; a crop with fewer than two divisions is left out
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/EstimateTotals'}
+        '400': {$ref: '#/components/responses/Error'}
+        '401': {$ref: '#/components/responses/Error'}
+        '404': {$ref: '#/components/responses/Error'}
+        '503': {$ref: '#/components/responses/Error'}
+  /kanna-decisions:
+    get:
+      tags: [Slice 2]
+      operationId: listKannaDecisions
+      summary: Get decisions for a tank or scheme
+      description: Farmers get only the current sent decision. Assigned officers get every revision and any draft.
+      parameters:
+        - {name: waterAreaId, in: query, required: true, schema: {type: string, format: uuid}}
+        - $ref: '#/components/parameters/Season'
+        - $ref: '#/components/parameters/SeasonYear'
+      responses:
+        '200':
+          description: Newest revision first
+          content:
+            application/json:
+              schema:
+                type: array
+                items: {$ref: '#/components/schemas/KannaDecision'}
+        '400': {$ref: '#/components/responses/Error'}
+        '401': {$ref: '#/components/responses/Error'}
+        '404': {$ref: '#/components/responses/Error'}
+        '503': {$ref: '#/components/responses/Error'}
+  /kanna-decisions/{decisionId}:
+    parameters:
+      - {name: decisionId, in: path, required: true, schema: {type: string, format: uuid}}
+    put:
+      tags: [Slice 2]
+      operationId: saveKannaDraft
+      summary: Create or change a draft
+      description: Leave out version for a new draft. A draft after a sent decision is a correction and needs changeReason.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/KannaDecisionInput'}
+      responses:
+        '200':
+          description: Saved draft
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/KannaDecision'}
+        '400': {$ref: '#/components/responses/Error'}
+        '401': {$ref: '#/components/responses/Error'}
+        '403': {$ref: '#/components/responses/Error'}
+        '404': {$ref: '#/components/responses/Error'}
+        '409': {$ref: '#/components/responses/Error'}
+        '503': {$ref: '#/components/responses/Error'}
+    delete:
+      tags: [Slice 2]
+      operationId: deleteKannaDraft
+      summary: Delete a draft
+      responses:
+        '204': {description: Deleted}
+        '401': {$ref: '#/components/responses/Error'}
+        '403': {$ref: '#/components/responses/Error'}
+        '404': {$ref: '#/components/responses/Error'}
+        '409': {$ref: '#/components/responses/Error'}
+        '503': {$ref: '#/components/responses/Error'}
+  /kanna-decisions/{decisionId}/send:
+    parameters:
+      - {name: decisionId, in: path, required: true, schema: {type: string, format: uuid}}
+    post:
+      tags: [Slice 2]
+      operationId: sendKannaDecision
+      summary: Send a draft to farmers
+      description: Repeating the request with the same version returns the first result.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/SendInput'}
+      responses:
+        '200':
+          description: Sent
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/KannaDecision'}
+        '400': {$ref: '#/components/responses/Error'}
+        '401': {$ref: '#/components/responses/Error'}
+        '403': {$ref: '#/components/responses/Error'}
+        '404': {$ref: '#/components/responses/Error'}
+        '409': {$ref: '#/components/responses/Error'}
+        '429': {$ref: '#/components/responses/Error'}
+        '503': {$ref: '#/components/responses/Error'}
+  /kanna-decisions/{decisionId}/preview:
+    parameters:
+      - {name: decisionId, in: path, required: true, schema: {type: string, format: uuid}}
+    get:
+      tags: [Slice 2]
+      operationId: previewKannaNotice
+      summary: See the notice in every language before sending
+      responses:
+        '200':
+          description: Preview
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/NoticePreview'}
+        '401': {$ref: '#/components/responses/Error'}
+        '403': {$ref: '#/components/responses/Error'}
+        '404': {$ref: '#/components/responses/Error'}
+        '503': {$ref: '#/components/responses/Error'}
+  /notices:
+    get:
+      tags: [Slice 2]
+      operationId: listNotices
+      summary: List my notices, newest first
+      parameters:
+        - {name: Accept-Language, in: header, required: false, schema: {type: string, enum: [en, si, ta], default: en}}
+        - {name: cursor, in: query, required: false, description: From the previous page, schema: {type: string}}
+      responses:
+        '200':
+          description: Up to 20 notices
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/NoticePage'}
+        '400': {$ref: '#/components/responses/Error'}
+        '401': {$ref: '#/components/responses/Error'}
+  /notices/{noticeId}/read:
+    parameters:
+      - {name: noticeId, in: path, required: true, schema: {type: string, format: uuid}}
+    post:
+      tags: [Slice 2]
+      operationId: markNoticeRead
+      summary: Mark a notice as read
+      responses:
+        '204': {description: "Marked, or already read"}
+        '401': {$ref: '#/components/responses/Error'}
+        '404': {$ref: '#/components/responses/Error'}
+  /devices/{deviceId}:
+    parameters:
+      - {name: deviceId, in: path, required: true, schema: {type: string, format: uuid}}
+    put:
+      tags: [Slice 2]
+      operationId: registerDevice
+      summary: Register this phone for push alerts
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/DeviceInput'}
+      responses:
+        '204': {description: Registered}
+        '400': {$ref: '#/components/responses/Error'}
+        '401': {$ref: '#/components/responses/Error'}
+    delete:
+      tags: [Slice 2]
+      operationId: removeDevice
+      summary: Stop push alerts on this phone
+      responses:
+        '204': {description: "Removed, or not registered"}
+        '401': {$ref: '#/components/responses/Error'}
 components:
   securitySchemes:
     bearer: {type: http, scheme: bearer, bearerFormat: JWT}
@@ -195,6 +416,147 @@ components:
               crop: {$ref: '#/components/schemas/Crop'}
               hidden: {type: boolean, description: True when fewer than five farmers plan this crop}
               hectares: {type: integer, minimum: 0, description: Left out when hidden}
+    Hectares: {type: number, minimum: 0, maximum: 99999999, multipleOf: 0.1}
+    CropEstimate:
+      type: object
+      required: [crop, hectares, version, updatedAt]
+      properties:
+        crop: {$ref: '#/components/schemas/Crop'}
+        hectares: {$ref: '#/components/schemas/Hectares'}
+        version: {type: integer}
+        updatedAt: {type: string, format: date-time}
+    CropEstimatesInput:
+      type: object
+      required: [areaId, season, seasonYear, rows]
+      properties:
+        areaId: {type: string, format: uuid}
+        season: {$ref: '#/components/schemas/Season'}
+        seasonYear: {type: integer}
+        rows:
+          type: array
+          minItems: 1
+          maxItems: 9
+          description: Each crop at most once
+          items:
+            type: object
+            required: [crop, hectares]
+            properties:
+              crop: {$ref: '#/components/schemas/Crop'}
+              hectares: {type: number, minimum: 0, maximum: 99999999, multipleOf: 0.1, nullable: true}
+              version: {type: integer, description: Version last read; left out for a new estimate}
+    EstimateConflict:
+      type: object
+      required: [status, message, errors, timestamp, current]
+      properties:
+        status: {type: integer}
+        message: {type: string}
+        errors: {type: array, items: {type: object}}
+        timestamp: {type: string, format: date-time}
+        current:
+          type: array
+          description: The latest saved values of the outdated rows
+          items: {$ref: '#/components/schemas/CropEstimate'}
+    EstimateTotals:
+      type: object
+      required: [season, seasonYear, source, divisions, crops]
+      properties:
+        areaId: {type: string, format: uuid, description: Left out for the whole country}
+        season: {$ref: '#/components/schemas/Season'}
+        seasonYear: {type: integer}
+        source: {type: string, enum: [OFFICER_ESTIMATES]}
+        divisions: {type: integer, minimum: 0, description: All divisions in the area}
+        crops:
+          type: array
+          items:
+            type: object
+            required: [crop, hectares, divisionsIncluded, oldestUpdate]
+            properties:
+              crop: {$ref: '#/components/schemas/Crop'}
+              hectares: {type: integer, minimum: 0}
+              divisionsIncluded: {type: integer, minimum: 2}
+              oldestUpdate: {type: string, format: date-time}
+    Note:
+      type: object
+      description: The officer's note in one or more languages. Never translated.
+      additionalProperties: false
+      minProperties: 1
+      properties:
+        en: {type: string, minLength: 1, maxLength: 300}
+        si: {type: string, minLength: 1, maxLength: 300}
+        ta: {type: string, minLength: 1, maxLength: 300}
+    KannaDecisionInput:
+      type: object
+      required: [waterAreaId, season, seasonYear, meetingDate, crops]
+      properties:
+        waterAreaId: {type: string, format: uuid}
+        season: {$ref: '#/components/schemas/Season'}
+        seasonYear: {type: integer}
+        meetingDate: {type: string, format: date}
+        firstWaterDate: {type: string, format: date}
+        lastWaterDate: {type: string, format: date, description: Not before firstWaterDate}
+        crops: {type: array, maxItems: 9, description: Agreed crops; empty if none was agreed, items: {$ref: '#/components/schemas/Crop'}}
+        note: {$ref: '#/components/schemas/Note'}
+        changeReason: {type: string, minLength: 1, maxLength: 300, description: Required for a correction}
+        version: {type: integer}
+    KannaDecision:
+      allOf:
+        - $ref: '#/components/schemas/KannaDecisionInput'
+        - type: object
+          required: [id, revision, status, version]
+          properties:
+            id: {type: string, format: uuid}
+            revision: {type: integer, minimum: 1}
+            status: {type: string, enum: [DRAFT, SENT]}
+            version: {type: integer}
+            sentAt: {type: string, format: date-time}
+            recipients: {type: integer, minimum: 5, description: For officers only; left out when under five}
+            opened: {type: integer, minimum: 5, description: For officers only; left out when under five}
+    SendInput:
+      type: object
+      required: [version]
+      properties:
+        version: {type: integer}
+    NoticeText:
+      type: object
+      required: [title, body]
+      properties:
+        title: {type: string}
+        body: {type: string}
+        note: {type: string}
+        noteLanguage: {type: string, enum: [en, si, ta]}
+    NoticePreview:
+      type: object
+      required: [en, si, ta]
+      properties:
+        en: {$ref: '#/components/schemas/NoticeText'}
+        si: {$ref: '#/components/schemas/NoticeText'}
+        ta: {$ref: '#/components/schemas/NoticeText'}
+        recipients: {type: integer, minimum: 5, description: Left out when under five}
+    Notice:
+      allOf:
+        - $ref: '#/components/schemas/NoticeText'
+        - type: object
+          required: [id, type, changed, createdAt, read]
+          properties:
+            id: {type: string, format: uuid}
+            type: {type: string, enum: [KANNA_DECISION]}
+            subjectId: {type: string, format: uuid, description: The kanna decision}
+            changed: {type: boolean, description: True for a correction}
+            createdAt: {type: string, format: date-time}
+            read: {type: boolean}
+    NoticePage:
+      type: object
+      required: [items, unread]
+      properties:
+        items: {type: array, items: {$ref: '#/components/schemas/Notice'}}
+        unread: {type: integer, minimum: 0}
+        nextCursor: {type: string, description: Left out on the last page}
+    DeviceInput:
+      type: object
+      required: [pushToken, language]
+      properties:
+        pushToken: {type: string, minLength: 1, maxLength: 4096}
+        language: {type: string, enum: [en, si, ta]}
     Error:
       type: object
       required: [status, message, errors, timestamp]

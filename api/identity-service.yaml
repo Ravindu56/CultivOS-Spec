@@ -1,8 +1,8 @@
 openapi: 3.0.3
 info:
   title: CultivOS identity-service
-  version: 1.0.0
-  description: Registration and profile. The identity provider handles sign-in and tokens.
+  version: 1.1.0
+  description: Registration, profile and officers. The identity provider handles sign-in and tokens.
 servers:
   - url: http://localhost:8081/api/v1
 security:
@@ -69,6 +69,120 @@ paths:
           content:
             application/json:
               schema: {$ref: '#/components/schemas/Error'}
+  /officers/me:
+    get:
+      tags: [Slice 2]
+      operationId: getMyOfficerProfile
+      summary: Get my officer type and areas
+      responses:
+        '200':
+          description: Officer profile
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/OfficerProfile'}
+        '401': {$ref: '#/components/responses/Error'}
+        '403': {$ref: '#/components/responses/Error'}
+        '404': {$ref: '#/components/responses/Error'}
+  /admin/user-search:
+    post:
+      tags: [Slice 2]
+      operationId: findUser
+      summary: Find one user by CultivOS number or phone
+      description: A POST, so that phone numbers stay out of addresses and logs.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/UserSearch'}
+      responses:
+        '200':
+          description: The user
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/FoundUser'}
+        '400': {$ref: '#/components/responses/Error'}
+        '401': {$ref: '#/components/responses/Error'}
+        '403': {$ref: '#/components/responses/Error'}
+        '404': {$ref: '#/components/responses/Error'}
+  /admin/officers:
+    get:
+      tags: [Slice 2]
+      operationId: listOfficers
+      summary: List officers, optionally for one area
+      parameters:
+        - {name: areaId, in: query, required: false, schema: {type: string, format: uuid}}
+        - {name: cursor, in: query, required: false, description: From the previous page, schema: {type: string}}
+      responses:
+        '200':
+          description: Up to 25 officers
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/OfficerPage'}
+        '400': {$ref: '#/components/responses/Error'}
+        '401': {$ref: '#/components/responses/Error'}
+        '403': {$ref: '#/components/responses/Error'}
+  /admin/officers/{userId}:
+    parameters:
+      - {name: userId, in: path, required: true, schema: {type: string, format: uuid}}
+    put:
+      tags: [Slice 2]
+      operationId: saveOfficer
+      summary: Make a user an officer, or change type and areas
+      description: Leave out version for a new officer. The setup link is sent in the background.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/OfficerInput'}
+      responses:
+        '200':
+          description: Saved
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/OfficerProfile'}
+        '400': {$ref: '#/components/responses/Error'}
+        '401': {$ref: '#/components/responses/Error'}
+        '403': {$ref: '#/components/responses/Error'}
+        '404': {$ref: '#/components/responses/Error'}
+        '409': {$ref: '#/components/responses/Error'}
+        '503': {$ref: '#/components/responses/Error'}
+  /admin/officers/{userId}/removal:
+    parameters:
+      - {name: userId, in: path, required: true, schema: {type: string, format: uuid}}
+    post:
+      tags: [Slice 2]
+      operationId: removeOfficer
+      summary: Remove the officer role and all areas
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/Reason'}
+      responses:
+        '204': {description: Removed}
+        '400': {$ref: '#/components/responses/Error'}
+        '401': {$ref: '#/components/responses/Error'}
+        '403': {$ref: '#/components/responses/Error'}
+        '404': {$ref: '#/components/responses/Error'}
+  /admin/officers/{userId}/sign-in-reset:
+    parameters:
+      - {name: userId, in: path, required: true, schema: {type: string, format: uuid}}
+    post:
+      tags: [Slice 2]
+      operationId: resetStaffSignIn
+      summary: Send a new link to set the password and authenticator
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/Reason'}
+      responses:
+        '204': {description: The link will be sent}
+        '400': {$ref: '#/components/responses/Error'}
+        '401': {$ref: '#/components/responses/Error'}
+        '403': {$ref: '#/components/responses/Error'}
+        '404': {$ref: '#/components/responses/Error'}
+        '503': {$ref: '#/components/responses/Error'}
 components:
   securitySchemes:
     bearer: {type: http, scheme: bearer, bearerFormat: JWT}
@@ -122,6 +236,66 @@ components:
             phone: {$ref: '#/components/schemas/Phone'}
             email: {type: string, format: email, nullable: true}
             preferredLanguage: {$ref: '#/components/schemas/Language'}
+    OfficerType: {type: string, enum: [ARPA, INSTRUCTOR, SCHEME_OFFICER]}
+    OfficerArea:
+      type: object
+      required: [areaId, areaType]
+      properties:
+        areaId: {type: string, format: uuid}
+        areaType: {type: string, enum: [ARPA_DIVISION, WATER_AREA]}
+    OfficerInput:
+      type: object
+      required: [type, areas, reason]
+      properties:
+        type: {$ref: '#/components/schemas/OfficerType'}
+        areas: {type: array, maxItems: 50, items: {$ref: '#/components/schemas/OfficerArea'}}
+        reason: {type: string, minLength: 1, maxLength: 300}
+        version: {type: integer}
+    OfficerProfile:
+      type: object
+      required: [userId, type, areas, version]
+      properties:
+        userId: {type: string, format: uuid}
+        type: {$ref: '#/components/schemas/OfficerType'}
+        areas: {type: array, items: {$ref: '#/components/schemas/OfficerArea'}}
+        version: {type: integer}
+    FoundUser:
+      type: object
+      required: [userId, cultivosNumber, fullName, maskedPhone, hasEmail, roles]
+      properties:
+        userId: {type: string, format: uuid}
+        cultivosNumber: {type: string}
+        fullName: {type: string}
+        maskedPhone: {type: string, example: '+94*****0001'}
+        hasEmail: {type: boolean, description: Staff need an email}
+        roles: {type: array, items: {$ref: '#/components/schemas/Role'}}
+    Officer:
+      allOf:
+        - $ref: '#/components/schemas/FoundUser'
+        - type: object
+          required: [officer]
+          properties:
+            officer: {$ref: '#/components/schemas/OfficerProfile'}
+    OfficerPage:
+      type: object
+      required: [items]
+      properties:
+        items: {type: array, items: {$ref: '#/components/schemas/Officer'}}
+        nextCursor: {type: string}
+    UserSearch:
+      type: object
+      description: Exactly one of the two
+      additionalProperties: false
+      minProperties: 1
+      maxProperties: 1
+      properties:
+        cultivosNumber: {type: string, pattern: '^CVO-[0-9]{4}-[0-9]{7}$'}
+        phone: {$ref: '#/components/schemas/Phone'}
+    Reason:
+      type: object
+      required: [reason]
+      properties:
+        reason: {type: string, minLength: 1, maxLength: 300}
     Error:
       type: object
       required: [status, message, errors, timestamp]
