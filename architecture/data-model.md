@@ -10,12 +10,12 @@ Choice lists such as crop and water source are text, checked by the service inst
 
 | Table | Main columns | Constraints |
 |---|---|---|
-| `users` | `id`, `phone`, `email` null, `full_name`, `preferred_language`, `status`, `idp_user_id` null, `cultivos_number`, `version`, `created_at`, `updated_at` | Unique `phone`, `email`, `idp_user_id`, `cultivos_number` |
+| `users` | `id`, `phone`, `email` null, `full_name`, `preferred_language`, `status`, `idp_user_id` null, `cultivos_number`, `idp_sync_needed`, `version`, `created_at`, `updated_at` | Unique `phone`, `email`, `idp_user_id`, `cultivos_number` |
 | `roles`, `user_roles` | As today, plus `granted_by` null and `granted_at` | Primary key user and role |
 | `number_sequence` | `year`, `last_value` | Primary key `year`; the row is locked while a number is issued |
 | `outbox` | See below | |
 
-`status` is `PROVISIONING`, `ACTIVE` or `SUSPENDED`. The migration in #31 moves today's tables from `public`, drops `password_hash` and allows a null email. Existing development users have no identity provider account, so reset the development database.
+`idp_sync_needed` is true while a profile change has not reached the identity provider. `status` is `PROVISIONING`, `ACTIVE` or `SUSPENDED`. The migration in #31 moves today's tables from `public`, drops `password_hash` and allows a null email. Existing development users have no identity provider account, so reset the development database.
 
 ## field-service, schema `registry`
 

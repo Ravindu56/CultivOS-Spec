@@ -22,7 +22,7 @@ flowchart LR
   Kafka --> AI
 ```
 
-The edge proxy is a plain NGINX that gives the app one address. It routes by path, limits request rates and does nothing else. WSO2 API Manager can replace it in Phase 2.
+The edge proxy is a plain NGINX that gives the app one address. It routes by path, limits request rates and serves one public file, `/app-version.json`, for [app updates](mobile-release.md#asking-for-an-update). WSO2 API Manager can replace it in Phase 2.
 
 | Path under `/api/v1` | Service |
 |---|---|
@@ -48,6 +48,15 @@ The local record comes first and an interrupted registration resumes. Nothing is
 | Still `PROVISIONING` after 24 hours | A cleanup job checks the provider, then finishes or deletes the record |
 
 Two simultaneous requests for one phone are settled by the unique constraint and a row lock.
+
+## Changing the profile
+
+identity-service owns the name, language and email. The identity provider keeps a copy of the language for the token.
+
+1. Save the change locally, mark the user `idp_sync_needed` and return 200.
+2. A job sends the change through SCIM2 about once a minute, then clears the mark. If the provider is down, it tries again later.
+
+Until the next token, the `preferred_language` claim can be old. Services therefore use the `Accept-Language` header for replies, and the app always sends it. A new phone takes the language from the profile after sign-in.
 
 ## Tokens
 
@@ -139,7 +148,7 @@ Hiding more than necessary is acceptable. Showing too much is not. Comparing one
 
 ## Reference areas
 
-Areas are a CSV file in field-service, loaded by a migration with fixed IDs. A changed name updates the row. A removed area is marked inactive, never deleted, so existing fields keep it. Slice 1 uses invented areas.
+Areas are a CSV file in field-service, loaded by a migration with fixed IDs. A changed name updates the row. A removed area is marked inactive, never deleted, so existing fields keep it. Slice 1 uses invented areas, shared with the [demo data](../product/demo-data.md).
 
 ## Environments
 

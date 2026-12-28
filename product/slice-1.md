@@ -22,6 +22,11 @@ A farmer registers with a phone number, draws a field, sees which crops suit it 
 - Codes have 6 digits, expire after 5 minutes and work once. Allow 5 attempts per code and 3 codes per phone number in 15 minutes. #32 may adjust these values.
 - WSO2 documents SMS codes as a first sign-in step, but this is not confirmed for version 7.1.0. #32 must prove it before the app is built. The fallback is phone and password.
 
+### Profile
+
+- The farmer can change their name, language and email. The phone number cannot be changed in the app yet; the help screen explains [what to do](../architecture/authentication.md#lost-phone-or-changed-number).
+- If two phones change the profile at the same time, the second one gets a 409 and sees the latest version.
+
 ### Field boundary
 
 - A boundary is one closed GeoJSON polygon with 3 to 200 corners, in longitude and latitude order. Holes are not supported.
@@ -101,6 +106,9 @@ Each rule cites a `verified` claim in the knowledge repository. A crop without v
 | S1-20 | Deleting a field removes its plans from the next totals |
 | S1-21 | Redrawing a field smaller than its plans asks the farmer to correct them |
 | S1-22 | A hidden total cannot be worked out from the visible totals of the areas around it |
+| S1-23 | Changing the language changes the app and new results at once, and is still set after signing in on another phone |
+| S1-24 | The [demo data](demo-data.md) shows situations D1 to D8 |
+| S1-25 | An app older than the minimum version asks for an update and keeps an unfinished field |
 
 Use invented people and fields only.
 

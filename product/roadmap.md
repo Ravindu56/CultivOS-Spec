@@ -39,6 +39,8 @@ All of these must be true before collecting any real farmer data:
 - [ ] SMS provider chosen, with delivery tested on Sri Lankan networks
 - [ ] Sinhala and Tamil text reviewed by native speakers
 - [ ] Backups restored successfully in a test
+- [ ] A lost phone, changed number and reissued number each handled correctly in a test
+- [ ] App updates and crash reports work as [specified](../architecture/mobile-release.md)
 - [ ] Security review done, with no serious findings open
 - [ ] Default credentials replaced and secrets stored securely
 - [ ] A named person handles support and incidents

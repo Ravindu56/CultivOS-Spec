@@ -157,6 +157,13 @@ All figures are invented.
 
 List what goes with it: "This deletes Tank field, its 2 plans, crop history and soil values. It cannot be undone." The buttons are "Delete field" and "Keep field".
 
+## Profile and help
+
+- Language changes at once. If saving to the account fails, the app keeps the new language and saves it later.
+- Name and email have one "Save" button. The phone number is shown with "How to change this number".
+- The sign-in screen links to "Lost phone or changed number", because someone with this problem cannot reach the profile.
+- When an update is required, one screen says so, names what is kept and has one button, "Update".
+
 ## Later slices
 
 | Slice | Added | Main UX point |

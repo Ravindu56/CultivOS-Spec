@@ -33,7 +33,7 @@ Layouts and wording are in the [mobile app UX](../design/mobile-app.md) draft.
 | 8 | Season | Suitable crops beside area totals, with a switch between areas |
 | 9 | Crop | Reasons, sources and totals for one crop |
 | 10 | Plan | Crop and area; share, change or withdraw |
-| 11 | Profile | CultivOS number, language, sign out |
+| 11 | Profile | CultivOS number; change name, email and language; help; sign out |
 
 ## Behaviour
 
@@ -43,6 +43,8 @@ Layouts and wording are in the [mobile app UX](../design/mobile-app.md) draft.
 - On a 401 the app refreshes the token once, then asks the farmer to sign in.
 - A 409 for changed data shows the latest version and lets the farmer apply the change again.
 - Test data shows a banner on every affected screen.
+
+Builds, signing, updates and crash reports are in [mobile app releases](mobile-release.md).
 
 ## Map provider
 

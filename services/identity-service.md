@@ -15,6 +15,8 @@ Port 8081. Modules: identity, profile, admin. See [authentication](../architectu
 | IDN-10 | Let only a super admin grant staff roles, with an audit record | Planned |
 | IDN-7 | Let farmers sign in with a one-time code by SMS and no password | Slice 1, starts with #32 |
 | PRF-1 | Store preferred language | Built |
+| PRF-5 | Let a user change their name, language and email | Slice 1 |
+| IDN-11 | Let a super admin move an account to a new phone number after checking the person, with a record | Before the pilot |
 | PRF-2 | Track verification as unverified, pending, verified or rejected; an officer decides using the NIC | Phase 2 |
 | PRF-4 | Store the NIC encrypted and detect duplicates | Phase 2 |
 | PRF-3 | Record the officer type and assign officers to agrarian areas, tanks or schemes | Slice 2 |

@@ -28,6 +28,8 @@ The [OpenStreetMap tile policy](https://operations.osmfoundation.org/policies/ti
 | 27 | Do officer tools in Slice 2 use the web portal or the mobile app? The roadmap starts the portal in Phase 2. | Slice 2 | Start the portal's officer workspace in Slice 2 and make it work on phones |
 | 28 | Do buyers use the web portal, the mobile app or both? | Phase 2 | Web portal first; it needs no installation |
 | 29 | Who approves rule changes from harvest results? No role exists for an agronomist. | Slice 4 | Add an agronomist permission, not a new role |
+| 30 | Can WSO2 change a user name, or should the CultivOS ID be the user name? | #31 | Test in #32; use the CultivOS ID if it cannot |
+| 31 | Is `org.cultivos.app` the right application ID? It cannot change after a store release. | First store release | Use a domain the project owns |
 | 25 | Will agrarian offices share crop estimates? | Slice 2 | Ask one office before building the screens |
 
 ## Resolved on 2026-12-28

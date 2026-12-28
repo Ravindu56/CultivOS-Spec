@@ -40,3 +40,27 @@ identity-service saves the user locally, creates the account in the identity pro
 Self-registration creates a farmer. Only a super admin can grant the field officer, regional manager or super admin role, and each grant is recorded.
 
 The first super admin is created during setup, not through the API.
+
+## Lost phone or changed number
+
+The phone number is the only way to sign in, so losing it can mean losing the account.
+
+| Situation | What happens |
+|---|---|
+| Lost phone, same number | Get a replacement SIM from the operator, then sign in on the new phone. The old phone stays signed in for up to 30 days unless its session is ended |
+| New number, old number still works | Prove both numbers: sign in again with the old one, then enter a code sent to the new one |
+| New number, old number lost | An officer checks the person face to face. A super admin then moves the account and gives a reason |
+| Operator gives an old number to someone else | That person could sign in to the previous owner's account. See the rules below |
+
+Rules for moving an account:
+
+- The CultivOS ID and number stay the same, so fields and plans are kept. Only the sign-in number changes.
+- The CultivOS number is not proof of identity.
+- All sessions end, and a message goes to both numbers.
+- If the new number already has an account, stop. Accounts are never merged.
+- Every move is recorded: who asked, who checked, who approved, when and why. Two different staff members are needed.
+- After 12 months without a sign-in, an SMS code alone is not enough. The person is checked as for a lost number, so a reissued number does not open an old account.
+
+**Slice 1** only explains this on the sign-in help screen. Test users can be reset. The moves are built before the pilot, because they need staff accounts and a real SMS provider.
+
+**Both identity providers must allow the change.** Keycloak refuses to change a user name through SCIM by default. With the realm setting `editUsernameAllowed` on, the change works (tested on 26.8.2). WSO2 is not tested. If its user names cannot change, use the CultivOS ID as the user name and the phone as a separate sign-in attribute. #32 must settle this before #31 stores phone numbers as user names.

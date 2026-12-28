@@ -4,7 +4,7 @@ One OpenAPI file for each service. Paths start with `/api/v1`. The mobile app is
 
 | File | Covers | Status |
 |---|---|---|
-| [identity-service.yaml](identity-service.yaml) | Registration, current user | Slice 1; differs from today's code |
+| [identity-service.yaml](identity-service.yaml) | Registration, reading and changing the profile | Slice 1; differs from today's code |
 | [field-service.yaml](field-service.yaml) | Fields, soil records | Slice 1; not built |
 | [ai-crop-service.yaml](ai-crop-service.yaml) | Recommendations | Slice 1; not built |
 | [cultivation-service.yaml](cultivation-service.yaml) | Crop history, planting plans, area totals | Slice 1; not built |
