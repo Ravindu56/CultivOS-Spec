@@ -33,7 +33,7 @@ The area comes from PostGIS as `ST_Area(boundary::geography)`.
 | Table | Main columns | Constraints |
 |---|---|---|
 | `recommendation` | `id`, `field_id`, `owner_id`, `season`, `season_year`, `rules_version`, `test_data`, `inputs jsonb`, `result jsonb`, `created_at` | Never changed; index on `field_id, created_at` |
-| `consumed_event` | `event_id`, `consumed_at` | Primary key `event_id` |
+| `deleted_field` | `field_id`, `deleted_at` | Primary key `field_id`; a late event or answer cannot bring a deleted field back |
 
 `inputs` keeps what the result was based on, without the boundary.
 
@@ -47,6 +47,7 @@ The area comes from PostGIS as `ST_Area(boundary::geography)`.
 | `totals_run` | `id`, `finished_at`, `live` | At most one live run |
 | `planting_total` | `run_id`, `area_id` null, `season_year`, `season`, `crop` null, `farmer_count`, `hectares`, `hidden` | Unique on run, area, season and crop, treating nulls as equal; deleted with the run |
 | `consumed_event` | `event_id`, `consumed_at` | Primary key `event_id` |
+| `deleted_field` | `field_id`, `deleted_at` | Primary key `field_id`; a late event or answer cannot bring a deleted field back |
 
 A row with no crop holds the overall farmer count, and a row with no area is the whole country. Keep the last seven runs.
 

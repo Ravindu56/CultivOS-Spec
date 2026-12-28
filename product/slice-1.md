@@ -72,6 +72,8 @@ Each rule cites a `verified` claim in the knowledge repository. A crop without v
 ### Planting plans and totals
 
 - A season is Maha or Yala plus the year it starts. Maha 2026 runs into 2027.
+- To choose the current season, Yala is counted from April to August and Maha from September to March. These months are an assumption and need confirming with farmers.
+- Totals cover the current season and the next one.
 - A field can have several crops in one season. Together they cannot exceed its drawn area.
 - If a field is redrawn smaller and its plans no longer fit, the app asks the farmer to correct them. Until then they do not count in the totals.
 - A plan can be changed or withdrawn until the farmer marks it as planted, which happens in Slice 5.
