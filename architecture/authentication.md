@@ -19,9 +19,13 @@ Today identity-service still issues its own tokens. Issues #30 and #31 in the co
 | `exp`, `iat` | Expiry and issue time |
 
 - Tokens are RS256-signed JWTs. Opaque access tokens are not allowed, because each would need a call to the identity provider.
-- Services check signature, issuer, expiry and audience. The audience value is set during #30.
+- Services check signature, issuer, expiry and audience. Every service expects the audience `cultivos-api`, so ai-crop-service can pass a farmer's token to field-service. #30 configures it.
 - Tokens do not carry field IDs. The list grows and becomes stale, so field-service checks ownership in its own data.
 - Region is not in the contract. Add it only when a service needs it for authorisation.
+
+## Sign-in
+
+Farmers sign in with their phone number and an SMS code. There is no password. [Slice 1](../product/slice-1.md#sign-in) has the rules. Staff sign-in is decided before Slice 2, and administrators need a second factor before the pilot.
 
 ## User IDs
 

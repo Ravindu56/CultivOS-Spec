@@ -11,9 +11,9 @@ Port 8081. Modules: identity, profile, admin. See [authentication](../architectu
 | IDN-5 | Hold no signing keys or passwords after #31 | Planned, #31 |
 | IDN-6 | Publish `user.registered` | Planned, #19 |
 | IDN-8 | Accept registration without an email | Planned, #31 |
-| IDN-9 | Give each user a CultivOS number for documents | Planned |
+| IDN-9 | Give each user a CultivOS number for documents | Slice 1 |
 | IDN-10 | Let only a super admin grant staff roles, with an audit record | Planned |
-| IDN-7 | Let farmers sign in with a one-time code by SMS | Spike, #32 |
+| IDN-7 | Let farmers sign in with a one-time code by SMS and no password | Slice 1, starts with #32 |
 | PRF-1 | Store preferred language and GN division | Language built |
 | PRF-2 | Track verification as unverified, pending, verified or rejected; an officer decides using the NIC | Phase 2 |
 | PRF-4 | Store the NIC encrypted and detect duplicates | Phase 2 |

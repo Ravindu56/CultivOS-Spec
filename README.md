@@ -6,6 +6,7 @@ Product and technical specifications for [CultivOS](https://github.com/Ravindu56
 |---|---|
 | [Product overview](product/overview.md) | Purpose, users, scope |
 | [Roadmap](product/roadmap.md) | Phases, first slice and pilot gate |
+| [Slice 1](product/slice-1.md) | The first feature in detail, with acceptance tests |
 | [Architecture](architecture/overview.md) | Five services, technology stack, rules |
 | [Authentication](architecture/authentication.md) | Token contract, roles, registration |
 | [Events](architecture/events.md) | Kafka topics and delivery rules |

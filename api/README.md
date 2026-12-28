@@ -1,13 +1,13 @@
 # API contracts
 
-One OpenAPI file for each service, named `<service>.yaml`. None exist yet. Paths start with `/api/v1`. The mobile app is built against these files, so a breaking change needs a new path version.
+One OpenAPI file for each service. Paths start with `/api/v1`. The mobile app is built against these files, so a breaking change needs a new path version.
 
-identity-service currently exposes these paths under `/api/v1/auth`:
+| File | Covers | Status |
+|---|---|---|
+| [identity-service.yaml](identity-service.yaml) | Registration, current user | Slice 1; differs from today's code |
+| [field-service.yaml](field-service.yaml) | Fields, soil records | Slice 1; not built |
+| [ai-crop-service.yaml](ai-crop-service.yaml) | Recommendations | Slice 1; not built |
 
-| Method | Path | Access | Future |
-|---|---|---|---|
-| POST | `/register` | Public | Kept |
-| POST | `/login` | Public | Removed by #31 |
-| POST | `/refresh` | Public | Removed by #31 |
-| GET | `/me` | Signed in | Kept |
-| GET | `/admin-only` | Super admin | Temporary test endpoint |
+Today's identity-service also has `/auth/login`, `/auth/refresh` and `/auth/admin-only`, and registration needs an email and password. #31 removes those endpoints and requirements.
+
+All services return errors in the same shape: `status`, `message`, `errors` and `timestamp`.

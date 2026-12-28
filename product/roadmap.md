@@ -6,13 +6,13 @@ CultivOS is a portfolio project first and a pilot second. Until the pilot gate i
 
 Services: identity, field, ai-crop, cultivation.
 
-**Slice 1**, using the Flutter app while online:
+**[Slice 1](slice-1.md)**, using the Flutter app while online:
 
-1. A farmer registers with a phone number and signs in.
-2. The farmer adds a field with a location and soil values.
+1. A farmer registers with a phone number and signs in with an SMS code.
+2. The farmer draws a field and can add soil values.
 3. The farmer sees recommended crops with the reasons.
 
-Slice 1 is done when these steps work in the app against the development stack, with tokens from WSO2 Identity Server and an automated end-to-end test.
+Slice 1 is done when these steps work in the app against the development stack, with tokens from WSO2 Identity Server, and every Slice 1 acceptance test passes.
 
 **Slice 2:** cultivation plans, officer instructions and notifications.
 

@@ -1,0 +1,106 @@
+openapi: 3.0.3
+info:
+  title: CultivOS identity-service
+  version: 1.0.0
+  description: Registration and profile. The identity provider handles sign-in and tokens.
+servers:
+  - url: http://localhost:8081/api/v1
+security:
+  - bearer: []
+paths:
+  /auth/register:
+    post:
+      operationId: registerFarmer
+      summary: Register a farmer
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/RegisterRequest'}
+      responses:
+        '201':
+          description: Registered. The phone number is confirmed at first sign-in.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/RegisterResponse'}
+        '400': {$ref: '#/components/responses/Error'}
+        '409':
+          description: Phone or email is already registered
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Error'}
+        '429': {$ref: '#/components/responses/Error'}
+        '503':
+          description: The identity provider is unavailable. It is safe to try again.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Error'}
+  /auth/me:
+    get:
+      operationId: getCurrentUser
+      summary: Get the signed-in user
+      responses:
+        '200':
+          description: Current user
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/CurrentUser'}
+        '401': {$ref: '#/components/responses/Error'}
+components:
+  securitySchemes:
+    bearer: {type: http, scheme: bearer, bearerFormat: JWT}
+  responses:
+    Error:
+      description: Request failed
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/Error'}
+  schemas:
+    Phone: {type: string, pattern: '^\+94[0-9]{9}$', example: '+94700000000'}
+    Language: {type: string, enum: [en, si, ta]}
+    Role:
+      type: string
+      enum: [FARMER, FIELD_OFFICER, REGIONAL_MANAGER, TRADER, RETAILER, CONSUMER, SUPPLIER, SUPER_ADMIN]
+    RegisterRequest:
+      type: object
+      required: [phone, fullName, preferredLanguage]
+      properties:
+        phone: {$ref: '#/components/schemas/Phone'}
+        fullName: {type: string, minLength: 1, maxLength: 120}
+        preferredLanguage: {$ref: '#/components/schemas/Language'}
+        email: {type: string, format: email, nullable: true}
+    RegisterResponse:
+      type: object
+      required: [userId, cultivosNumber, fullName, roles]
+      properties:
+        userId: {type: string, format: uuid}
+        cultivosNumber: {type: string, pattern: '^CVO-[0-9]{4}-[0-9]{7}$', example: CVO-2026-0004820}
+        fullName: {type: string}
+        roles:
+          type: array
+          items: {$ref: '#/components/schemas/Role'}
+    CurrentUser:
+      allOf:
+        - $ref: '#/components/schemas/RegisterResponse'
+        - type: object
+          required: [phone, preferredLanguage]
+          properties:
+            phone: {$ref: '#/components/schemas/Phone'}
+            email: {type: string, format: email, nullable: true}
+            preferredLanguage: {$ref: '#/components/schemas/Language'}
+    Error:
+      type: object
+      required: [status, message, errors, timestamp]
+      properties:
+        status: {type: integer}
+        message: {type: string}
+        errors:
+          type: array
+          items:
+            type: object
+            required: [field, message]
+            properties:
+              field: {type: string}
+              message: {type: string}
+        timestamp: {type: string, format: date-time}

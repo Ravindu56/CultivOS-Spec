@@ -4,16 +4,19 @@ Port 8083. Python and FastAPI. Dependency files exist, but no code.
 
 | ID | Requirement | Phase |
 |---|---|---|
-| AIC-1 | Recommend ranked crops from soil, season (Maha or Yala), region and weather | 1 |
+| AIC-1 | Recommend ranked crops from climatic zone, season (Maha or Yala), water source and soil | 1 |
 | AIC-2 | Return the rule or model version and the main reasons | 1 |
 | AIC-3 | Say when inputs are missing or outside the supported range, instead of guessing | 1 |
-| AIC-4 | Publish `crop.recommended` | 1 |
+| AIC-4 | Publish `crop.recommended` | 1, Slice 2 |
+| AIC-9 | Read the field through field-service with the caller's token | 1 |
 | AIC-5 | Record the source of every rule | 1 |
 | AIC-8 | Use a trained model, with its dataset, evaluation and confidence recorded | 3 |
 | AIC-6 | Account for nearby fields planning the same crop | 2 |
 | AIC-7 | Detect disease, predict yield and forecast prices | 3 |
 
 ## Approach
+
+[Slice 1](../product/slice-1.md#recommendations) defines the crops and rating rules. The [API contract](../api/ai-crop-service.yaml) defines the result.
 
 Phase 1 uses transparent rules based on published Department of Agriculture crop guidance. No local training data is confirmed. The interface must describe the result as rule-based, not as AI.
 
