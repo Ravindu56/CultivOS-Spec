@@ -11,5 +11,8 @@
 | [ADR-006](ADR-006-five-deployable-services.md) | Five deployable services | Accepted | 2026-12-28 |
 | [ADR-007](ADR-007-separate-spec-repository.md) | Separate specification repository | Accepted | 2026-12-28 |
 | [ADR-008](ADR-008-rustfs-object-storage.md) | RustFS for development storage | Proposed | 2026-12-28 |
+| [ADR-009](ADR-009-user-identifiers.md) | User identifiers | Accepted | 2026-12-28 |
+| [ADR-010](ADR-010-licensed-payment-provider.md) | Payments through a licensed provider | Accepted | 2026-12-28 |
+| [ADR-011](ADR-011-separate-mobile-repository.md) | Separate mobile repository | Accepted | 2026-12-28 |
 
 Do not rewrite an accepted record. Add a new one that amends or supersedes it.

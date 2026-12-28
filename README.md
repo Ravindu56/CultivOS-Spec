@@ -1,11 +1,11 @@
 # CultivOS specifications
 
-Product and technical specifications for [CultivOS](https://github.com/Ravindu56/CultivOS), an open-source agriculture platform for Sri Lanka. This repository says what to build and why. The code repository holds the implementation, developer setup and contribution guide.
+Product and technical specifications for [CultivOS](https://github.com/Ravindu56/CultivOS), an open-source agriculture platform for Sri Lanka. This repository says what to build and why. The code repository holds the services, infrastructure and web portal. The Flutter app will have its own repository.
 
 | Start here | Content |
 |---|---|
 | [Product overview](product/overview.md) | Purpose, users, scope |
-| [Roadmap](product/roadmap.md) | Phases and the proposed first slice |
+| [Roadmap](product/roadmap.md) | Phases, first slice and pilot gate |
 | [Architecture](architecture/overview.md) | Five services, technology stack, rules |
 | [Authentication](architecture/authentication.md) | Token contract, roles, registration |
 | [Events](architecture/events.md) | Kafka topics and delivery rules |

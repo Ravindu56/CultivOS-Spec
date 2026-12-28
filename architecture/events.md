@@ -18,7 +18,7 @@ The implementation plan uses other names, such as `field.created` and `crop.reco
 
 ## Payload: `user.registered`
 
-`userId`, `email`, `phone`, `fullName`, `preferredLanguage`, `roles`, `occurredAt`. The message key is `userId`. It never contains a password or hash.
+`userId`, `email`, `phone`, `fullName`, `preferredLanguage`, `roles`, `occurredAt`. `userId` is the CultivOS user ID and the message key. `email` may be null. It never contains a password or hash.
 
 ## Rules
 

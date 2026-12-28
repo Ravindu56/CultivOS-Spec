@@ -10,8 +10,14 @@ Port 8081. Modules: identity, profile, admin. See [authentication](../architectu
 | IDN-4 | Validate tokens from the configured issuer; return 401 for an invalid token and 403 for a wrong role | Planned, #31 |
 | IDN-5 | Hold no signing keys or passwords after #31 | Planned, #31 |
 | IDN-6 | Publish `user.registered` | Planned, #19 |
+| IDN-8 | Accept registration without an email | Planned, #31 |
+| IDN-9 | Give each user a CultivOS number for documents | Planned |
+| IDN-10 | Let only a super admin grant staff roles, with an audit record | Planned |
 | IDN-7 | Let farmers sign in with a one-time code by SMS | Spike, #32 |
 | PRF-1 | Store preferred language and GN division | Language built |
-| PRF-2 | Track identity verification as pending, verified or rejected | Planned |
+| PRF-2 | Track verification as unverified, pending, verified or rejected; an officer decides using the NIC | Phase 2 |
+| PRF-4 | Store the NIC encrypted and detect duplicates | Phase 2 |
 | PRF-3 | Assign field officers to GN divisions | Planned |
-| ADM-1 | Let a super admin suspend a user and change roles, with an audit record | Phase 3 |
+| ADM-1 | Let a super admin manage and suspend users from an administration screen | Phase 3 |
+
+An unverified farmer can add fields and get recommendations. Selling requires verification.

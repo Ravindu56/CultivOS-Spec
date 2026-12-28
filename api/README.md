@@ -1,6 +1,6 @@
 # API contracts
 
-One OpenAPI file for each service, named `<service>.yaml`. None exist yet. Paths start with `/api/v1`.
+One OpenAPI file for each service, named `<service>.yaml`. None exist yet. Paths start with `/api/v1`. The mobile app is built against these files, so a breaking change needs a new path version.
 
 identity-service currently exposes these paths under `/api/v1/auth`:
 

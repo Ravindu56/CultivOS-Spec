@@ -9,6 +9,10 @@ CultivOS connects farmers, field officers, input suppliers and buyers in Sri Lan
 - Farmers have limited direct access to buyers.
 - Planners lack timely production data by crop and district.
 
+## Stage
+
+CultivOS is built and shown with test data first. A pilot with real farmers follows only after the [pilot gate](roadmap.md#pilot-gate).
+
 ## Users
 
 | Role | Constant | Main use |
@@ -24,7 +28,7 @@ CultivOS connects farmers, field officers, input suppliers and buyers in Sri Lan
 
 ## Constraints
 
-- Farmers use phones first. Many have weak connectivity and may not use email.
+- Farmers use phones first. Many have weak connectivity. Phone is required; email is optional.
 - Interfaces and messages support Sinhala (`si`), Tamil (`ta`) and English (`en`).
 - The GN division is the basic unit of location.
 - The Flutter app must work offline and synchronise later. The React portal serves officers, traders and administrators.

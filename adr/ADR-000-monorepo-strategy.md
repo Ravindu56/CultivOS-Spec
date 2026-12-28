@@ -1,6 +1,6 @@
 # ADR-000: Monorepo Strategy for CultivOS
 
-- **Status:** Accepted; service count amended by [ADR-006](ADR-006-five-deployable-services.md), documentation location by [ADR-007](ADR-007-separate-spec-repository.md)
+- **Status:** Accepted; service count amended by [ADR-006](ADR-006-five-deployable-services.md), documentation location by [ADR-007](ADR-007-separate-spec-repository.md), mobile app location by [ADR-011](ADR-011-separate-mobile-repository.md)
 - **Date:** 2026-08-11
 
 ## Context

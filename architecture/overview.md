@@ -14,6 +14,14 @@ CultivOS has five deployable services ([ADR-006](../adr/ADR-006-five-deployable-
 
 Reporting has no service yet. Its placement is decided in Phase 3, when its data needs are known.
 
+## Repositories
+
+| Repository | Content |
+|---|---|
+| `CultivOS` | Backend services, infrastructure and React web portal |
+| `CultivOS-Mobile` (not created yet) | Flutter app |
+| `CultivOS-Spec` | Specifications, API contracts and decision records |
+
 ## Rules
 
 1. A service never reads another service's database. It uses an API or an event.
@@ -37,7 +45,7 @@ Reporting has no service yet. Its placement is decided in Phase 3, when its data
 | Gateway | WSO2 API Manager 4.5.0 | Phase 2, after spike #34 | APISIX or Spring Cloud Gateway |
 | Maps | GeoServer | Phase 2 | QGIS Server |
 | Search | OpenSearch 3.x | Phase 2, when PostgreSQL search is not enough | PostgreSQL full-text search |
-| Government integration | WSO2 Micro Integrator 4.4.0 | Phase 3, after CROPIX access | Apache Camel |
+| Government integration | WSO2 Micro Integrator 4.4.0 | Optional in Phase 3, only after CROPIX access | Apache Camel |
 | Model tracking and serving | MLflow, Triton | Phase 3, when a model needs them | Serve in FastAPI |
 | Clients | Flutter, React with TypeScript | Phase 1 onwards | None |
 | Deployment | Kubernetes, Helm, Argo CD | Before the pilot | None |

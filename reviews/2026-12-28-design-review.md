@@ -1,5 +1,7 @@
 # Design review, 2026-12-28
 
+> The questions this review raised were answered the same day. See [open questions](../open-questions.md) for the outcomes.
+
 ## Conclusion
 
 The core choices suit the product: a code monorepo, PostgreSQL with PostGIS, standard OAuth2 tokens and a separate Python AI service. The main problem was scope. Twelve services and three WSO2 products were planned for one developer, while one service existed. The design now has five services, and later-phase products wait until a feature needs them.
@@ -39,7 +41,6 @@ This review covered the code, decision records, issues, two Notion pages and the
 
 ## Order of work
 
-1. Answer open questions 1, 2 and 8.
-2. Finish #30, including the Keycloak profile.
-3. Complete #31 and #33.
-4. Build the [first slice](../product/roadmap.md#proposed-first-slice) through field-service and ai-crop-service.
+1. Finish #30, including the Keycloak profile.
+2. Complete #31 and #33.
+3. Build the [first slice](../product/roadmap.md#phase-1-core) through field-service and ai-crop-service.

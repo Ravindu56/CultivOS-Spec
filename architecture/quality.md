@@ -28,4 +28,6 @@ The plan also asks for 50,000 concurrent users in Phase 1, but its pilot has 200
 
 ## Privacy
 
-Phone numbers, national identity numbers and field locations are personal data. Review the design against Sri Lanka's Personal Data Protection Act before collecting real farmer data. Farmers need a way to export and delete their data.
+Phone numbers, national identity numbers and field locations are personal data. Use invented data until the [pilot gate](../product/roadmap.md#pilot-gate) is passed. The gate includes a review against the Personal Data Protection Act.
+
+Encrypt national identity numbers and never put them in tokens, events, logs or documents.

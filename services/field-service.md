@@ -14,4 +14,4 @@ Port 8082. Modules: registry, gis. No code yet.
 | GIS-2 | Serve map layers through GeoServer | 2 |
 | GIS-3 | Show GN divisions where too many fields plan the same crop | 2 |
 
-The plan allows field registration only for verified farmers. Whether the pilot needs this is an [open question](../open-questions.md).
+Farmers do not need to be verified to add a field.
