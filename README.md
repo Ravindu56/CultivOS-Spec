@@ -7,10 +7,13 @@ Product and technical specifications for [CultivOS](https://github.com/Ravindu56
 | [Product overview](product/overview.md) | Purpose, users, scope |
 | [Roadmap](product/roadmap.md) | Phases, first slice and pilot gate |
 | [Slice 1](product/slice-1.md) | The first feature in detail, with acceptance tests |
+| [Demo data](product/demo-data.md) | Invented farmers and plans for demonstrations and tests |
 | [Architecture](architecture/overview.md) | Five services, technology stack, rules |
 | [Slice 1 design](architecture/slice-1-design.md) | How the services work together, failure handling, tests |
 | [Data model](architecture/data-model.md) | Tables for Slice 1 |
 | [Mobile app](architecture/mobile-app.md) | App structure, screens, map |
+| [Mobile app releases](architecture/mobile-release.md) | Builds, signing, updates, crash reports |
+| [UI and UX design](design/README.md) | Shared design rules, [mobile app](design/mobile-app.md) and [web portals](design/web-portals.md); draft |
 | [Authentication](architecture/authentication.md) | Token contract, roles, registration |
 | [Events](architecture/events.md) | Kafka topics and delivery rules |
 | [Quality targets](architecture/quality.md) | Performance, testing, security, privacy |
@@ -28,3 +31,7 @@ Product and technical specifications for [CultivOS](https://github.com/Ravindu56
 4. Refer to requirements by ID, for example `FLD-3`. Never reuse an ID.
 
 When sources disagree, an accepted decision record wins, then the other specs here, then GitHub issues.
+
+## Licence
+
+MIT, the same as the code repository. See [LICENSE](LICENSE).

@@ -47,6 +47,28 @@ paths:
             application/json:
               schema: {$ref: '#/components/schemas/CurrentUser'}
         '401': {$ref: '#/components/responses/Error'}
+    patch:
+      operationId: updateCurrentUser
+      summary: Change name, language or email
+      description: Fields left out stay the same. The phone number and roles cannot be changed here.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/ProfileUpdate'}
+      responses:
+        '200':
+          description: Updated user
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/CurrentUser'}
+        '400': {$ref: '#/components/responses/Error'}
+        '401': {$ref: '#/components/responses/Error'}
+        '409':
+          description: The email is already in use, or the profile changed since it was read
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Error'}
 components:
   securitySchemes:
     bearer: {type: http, scheme: bearer, bearerFormat: JWT}
@@ -70,6 +92,16 @@ components:
         fullName: {type: string, minLength: 1, maxLength: 120}
         preferredLanguage: {$ref: '#/components/schemas/Language'}
         email: {type: string, format: email, nullable: true}
+    ProfileUpdate:
+      type: object
+      additionalProperties: false
+      required: [version]
+      minProperties: 2
+      properties:
+        version: {type: integer, description: Version the client last read}
+        fullName: {type: string, minLength: 1, maxLength: 120}
+        preferredLanguage: {$ref: '#/components/schemas/Language'}
+        email: {type: string, format: email, nullable: true, description: Null removes the email}
     RegisterResponse:
       type: object
       required: [userId, cultivosNumber, fullName, roles]
@@ -84,8 +116,9 @@ components:
       allOf:
         - $ref: '#/components/schemas/RegisterResponse'
         - type: object
-          required: [phone, preferredLanguage]
+          required: [phone, preferredLanguage, version]
           properties:
+            version: {type: integer}
             phone: {$ref: '#/components/schemas/Phone'}
             email: {type: string, format: email, nullable: true}
             preferredLanguage: {$ref: '#/components/schemas/Language'}
