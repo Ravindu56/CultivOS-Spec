@@ -19,6 +19,8 @@ Code is grouped by feature: `auth`, `fields`, `season`, `plans`. Each has screen
 
 ## Screens
 
+Layouts and wording are in the [mobile app UX](../design/mobile-app.md) draft.
+
 | # | Screen | Notes |
 |---|---|---|
 | 1 | Language | First start only; can be changed later |
