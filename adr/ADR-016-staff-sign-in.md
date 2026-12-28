@@ -12,7 +12,7 @@ Officers can message every farmer under a tank and see field boundaries. Farmers
 - One person has one account. The portal and the app are separate clients of the identity provider, each with its own sign-in steps.
 - Staff endpoints accept only tokens issued to the portal client.
 - The identity provider holds passwords and authenticator secrets. CultivOS services never see them.
-- Staff must have an email address, used for the setup link.
+- Staff must have an email address, used for the setup link. ARPAs have one, according to the project owner.
 
 ## Alternatives
 

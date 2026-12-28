@@ -42,7 +42,7 @@ Areas are not in the token, because they change. field-service and cultivation-s
 
 1. A super admin finds the user by CultivOS number or phone. The phone goes in the request body, never in the address.
 2. identity-service saves the role, type and areas with a reason, and marks the user `idp_sync_needed`.
-3. The sync job adds the user to the `FIELD_OFFICER` group and asks the identity provider to email a link for setting a password and authenticator. Staff therefore need an email address.
+3. The sync job adds the user to the `FIELD_OFFICER` group and asks the identity provider to email a link for setting a password and authenticator. Staff therefore need an email address. The project owner confirmed on 2026-12-28 that ARPAs have one.
 
 CultivOS never sees or stores the password. Step 3 is not part of SCIM, so it needs a small adapter for each identity provider. A mail catcher receives the emails in development.
 
