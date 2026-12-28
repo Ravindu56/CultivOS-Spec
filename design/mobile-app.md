@@ -168,11 +168,37 @@ List what goes with it: "This deletes Tank field, its 2 plans, crop history and 
 
 | Slice | Added | Main UX point |
 |---|---|---|
-| 2 | Notices tab: kanna dates, water release, agreed crops; officer estimates beside plans | Show who sent it and when. Label estimates "Officer estimate" and never add them to plans |
+| 2 | Notices tab; current kanna decision on the field and season screens; officer estimates beside plans | See [Slice 2 screens](#slice-2-screens) |
 | 3 | Price and weather risk on the crop screen | Show past prices as a range with dates, not as a forecast |
 | 4 | Record harvest: amount, price, problems | Three short questions with one button to skip each |
 | 5 | Tasks and offline use | Show "Saved on this phone" and "Sent". If two changes conflict, show both and let the farmer choose |
 | Phase 2 | Verification and selling | Explain why the identity number is needed before asking for it |
+
+## Slice 2 screens
+
+```
++--------------------------+   +--------------------------+
+| 12 Notices               |   | 13 < Kanna decision      |
+|                          |   |  Tank A, Maha 2026/27    |
+|  * Kanna decision        |   |  [Changed]               |
+|    Tank A    [Changed]   |   |                          |
+|    28 December 2026      |   |  First water  20 October |
+|                          |   |  Last water  15 February |
+|    Kanna decision        |   |  Agreed crops  Paddy     |
+|    Tank A                |   |                          |
+|    5 October 2026        |   |  Note (in Sinhala)       |
+|                          |   |  "..."                   |
+|                          |   |                          |
+|                          |   |  From the agrarian       |
+|                          |   |  officer, 28 December    |
++--------------------------+   +--------------------------+
+```
+
+- A new notice has a dot and bold text, not colour alone. The tab shows the number of unread notices.
+- Dates that were not decided say "Not decided". They are never left blank.
+- Ask for permission to send alerts when the first field with a tank is saved: "Get an alert when water dates are decided?" Do not ask at first start.
+- On screens 8 and 9, estimates appear under the plan bar: "Officer estimate: 420 ha, from 3 of 8 divisions". If no sum exists, leave the line out.
+- Before saving a field, say what agrarian officers can see.
 
 ## Checks before release
 

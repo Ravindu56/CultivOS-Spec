@@ -14,7 +14,7 @@ Build one React application with a separate workspace for each kind of user. The
 | Region | `REGIONAL_MANAGER` | Progress and production in a region | Phase 3 |
 | Administration | `SUPER_ADMIN` | Users, roles, officer areas | Slice 2 for officer areas; the rest in Phase 3 |
 
-**The roadmap needs a decision.** It places officer tools in Slice 2 but starts the portal in Phase 2. This draft assumes the Officer workspace moves forward to Slice 2. See [open question 27](../open-questions.md#later).
+The portal starts in Slice 2 with the Officer workspace and the officer areas page. The other workspaces follow in the phases above.
 
 Farmers use the mobile app. The portal gives them a link to it and no workspace.
 
@@ -52,9 +52,9 @@ An officer sees only assigned areas. If none are assigned, say "No areas assigne
 
 ```
 +--------------------------------------------------------------+
-| Crop estimates          Agrarian area A v    Maha 2026/27 v  |
+| Crop estimates          ARPA division 1 v    Maha 2026/27 v  |
 |--------------------------------------------------------------|
-| Crop        Your estimate (ha)   Farmer plans    Updated     |
+| Crop        Your estimate (ha)   Farmer plans*   Updated     |
 | Paddy       [ 420 ]              310 ha          12 Dec 2026 |
 | Maize       [  95 ]              96 ha           12 Dec 2026 |
 | Sesame      [     ]              Too few to show -           |
@@ -64,9 +64,10 @@ An officer sees only assigned areas. If none are assigned, say "No areas assigne
 +--------------------------------------------------------------+
 ```
 
+- *Farmer plans cover the whole agrarian area, because they are not counted by division. The heading must say so.
 - Empty means unknown and is never saved as zero.
 - The two columns are never added or compared as right and wrong. They measure different things.
-- If another officer changed the same row, show both values and ask which to keep.
+- If another officer changed the same row, show both values and ask which to keep. Until then nothing is saved.
 - Keyboard: Enter moves down, Tab moves across, and an area can be pasted from a spreadsheet column.
 
 **Kanna decision** is a short form for one tank or scheme:
@@ -88,9 +89,9 @@ An officer sees only assigned areas. If none are assigned, say "No areas assigne
 - "Review and send" shows the exact message in each language and how many farmers will get it. If fewer than five, it says "fewer than five".
 - The note is sent as written. Say which languages are missing, because the system does not translate it.
 - A sent notice cannot be recalled. A correction is sent as a new notice marked "Changed", with the old one kept.
-- Scheme officers see water dates only. ARPAs see the whole form.
+- Only assigned ARPAs can edit and send. Scheme officers can read the decision.
 
-**Fields** lists fields in assigned areas, with a map and a table. The officer can view but not edit. A farmer's planting plan is not shown, because plans are shared only as totals.
+**Fields** lists fields in assigned areas, with a map and a table. The officer can view but not edit, and sees no owner details. A farmer's planting plan is not shown, because plans are shared only as totals.
 
 ## Officer workspace, Phase 2
 

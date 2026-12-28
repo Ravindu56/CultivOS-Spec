@@ -7,9 +7,11 @@ Product and technical specifications for [CultivOS](https://github.com/Ravindu56
 | [Product overview](product/overview.md) | Purpose, users, scope |
 | [Roadmap](product/roadmap.md) | Phases, first slice and pilot gate |
 | [Slice 1](product/slice-1.md) | The first feature in detail, with acceptance tests |
+| [Slice 2](product/slice-2.md) | Officer tools, kanna decisions and notices |
 | [Demo data](product/demo-data.md) | Invented farmers and plans for demonstrations and tests |
 | [Architecture](architecture/overview.md) | Five services, technology stack, rules |
 | [Slice 1 design](architecture/slice-1-design.md) | How the services work together, failure handling, tests |
+| [Slice 2 design](architecture/slice-2-design.md) | Staff access, estimates, notices, web portal |
 | [Data model](architecture/data-model.md) | Tables for Slice 1 |
 | [Mobile app](architecture/mobile-app.md) | App structure, screens, map |
 | [Mobile app releases](architecture/mobile-release.md) | Builds, signing, updates, crash reports |

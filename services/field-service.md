@@ -15,6 +15,8 @@ Port 8082. Modules: registry, gis. No code yet. [Slice 1](../product/slice-1.md)
 | FLD-5 | Let a farmer see only their own fields, and an officer only assigned areas | 1; officers from Slice 2 |
 | FLD-11 | Let a farmer delete a field, and tell other services when a field changes or is deleted | 1 |
 | FLD-6 | Publish `field.registered` | When a consumer exists |
+| FLD-12 | Record the ARPA division when the farmer knows it | 1, Slice 2 |
+| FLD-13 | Show officers the fields in assigned areas without owner details, and record each view | 1, Slice 2 |
 | GIS-1 | Return the fields of a region as GeoJSON | 2 |
 | GIS-2 | Serve map layers through GeoServer | 2 |
 | GIS-3 | Show planting totals on a map | 2 |

@@ -16,6 +16,7 @@ Today identity-service still issues its own tokens. Issues #30 and #31 in the co
 | `roles` | Role constants from the [product overview](../product/overview.md), for example `FARMER` |
 | `preferred_language` | `en`, `si` or `ta` |
 | `phone` | E.164 number, `+94` followed by nine digits |
+| `azp` | Client that asked for the token; staff endpoints accept only the portal |
 | `exp`, `iat` | Expiry and issue time |
 
 - Tokens are RS256-signed JWTs. Opaque access tokens are not allowed, because each would need a call to the identity provider.
@@ -25,7 +26,7 @@ Today identity-service still issues its own tokens. Issues #30 and #31 in the co
 
 ## Sign-in
 
-Farmers sign in with their phone number and an SMS code. There is no password. [Slice 1](../product/slice-1.md#sign-in) has the rules. Staff sign-in is decided before Slice 2, and administrators need a second factor before the pilot.
+Farmers sign in with their phone number and an SMS code. There is no password. [Slice 1](../product/slice-1.md#sign-in) has the rules. Staff sign in to the web portal with a password and an authenticator code ([ADR-016](../adr/ADR-016-staff-sign-in.md)).
 
 ## User IDs
 

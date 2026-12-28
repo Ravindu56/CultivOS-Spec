@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: CultivOS field-service
-  version: 1.0.0
+  version: 1.1.0
   description: Fields and soil records. A farmer gets 404 for anything they do not own.
 servers:
   - url: http://localhost:8082/api/v1
@@ -140,7 +140,7 @@ paths:
       parameters:
         - {name: Accept-Language, in: header, schema: {type: string, enum: [en, si, ta], default: en}}
         - {name: type, in: query, required: true, schema: {$ref: '#/components/schemas/AreaType'}}
-        - {name: parentId, in: query, description: Limit to one district, schema: {type: string, format: uuid}}
+        - {name: parentId, in: query, description: Limit to one parent area, schema: {type: string, format: uuid}}
       responses:
         '200':
           description: Matching areas in name order
@@ -151,6 +151,43 @@ paths:
                 items: {$ref: '#/components/schemas/Area'}
         '400': {$ref: '#/components/responses/Error'}
         '401': {$ref: '#/components/responses/Error'}
+  /officer-fields:
+    get:
+      tags: [Slice 2]
+      operationId: listOfficerFields
+      summary: List fields in one of my areas
+      parameters:
+        - {name: areaId, in: query, required: true, description: Assigned ARPA division or tank or scheme, schema: {type: string, format: uuid}}
+        - {name: cursor, in: query, required: false, description: From the previous page, schema: {type: string}}
+      responses:
+        '200':
+          description: Up to 100 fields, without owner details
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/OfficerFieldPage'}
+        '400': {$ref: '#/components/responses/Error'}
+        '401': {$ref: '#/components/responses/Error'}
+        '403': {$ref: '#/components/responses/Error'}
+        '404': {$ref: '#/components/responses/Error'}
+        '503': {$ref: '#/components/responses/Error'}
+  /officer-fields/{fieldId}:
+    parameters:
+      - {name: fieldId, in: path, required: true, schema: {type: string, format: uuid}}
+    get:
+      tags: [Slice 2]
+      operationId: getOfficerField
+      summary: Open one field in my areas
+      description: Each call is recorded.
+      responses:
+        '200':
+          description: Field without owner details
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/OfficerField'}
+        '401': {$ref: '#/components/responses/Error'}
+        '403': {$ref: '#/components/responses/Error'}
+        '404': {$ref: '#/components/responses/Error'}
+        '503': {$ref: '#/components/responses/Error'}
 components:
   securitySchemes:
     bearer: {type: http, scheme: bearer, bearerFormat: JWT}
@@ -163,7 +200,7 @@ components:
         application/json:
           schema: {$ref: '#/components/schemas/Error'}
   schemas:
-    AreaType: {type: string, enum: [DISTRICT, AGRARIAN_AREA, WATER_AREA]}
+    AreaType: {type: string, enum: [DISTRICT, AGRARIAN_AREA, ARPA_DIVISION, WATER_AREA]}
     Area:
       type: object
       required: [id, type, name]
@@ -171,7 +208,7 @@ components:
         id: {type: string, format: uuid}
         type: {$ref: '#/components/schemas/AreaType'}
         name: {type: string, description: In the Accept-Language language when available}
-        parentId: {type: string, format: uuid, description: District; left out for a district}
+        parentId: {type: string, format: uuid, description: "Agrarian area for an ARPA division, otherwise the district; left out for a district"}
     Polygon:
       type: object
       description: GeoJSON polygon with one closed ring. The first and last positions are equal.
@@ -203,6 +240,7 @@ components:
         waterSource: {type: string, enum: [RAIN, MAJOR_SCHEME, TANK_OR_ANICUT, WELL_OR_PUMP]}
         districtId: {type: string, format: uuid}
         agrarianAreaId: {type: string, format: uuid, description: Must belong to the district}
+        arpaDivisionId: {type: string, format: uuid, description: From Slice 2; must belong to the agrarian area; left out if not known}
         waterAreaId: {type: string, format: uuid, description: Tank or scheme; left out if none}
         tenure: {type: string, enum: [OWN, PERMIT, SHARECROPPED, LEASED_OR_ROTATED, OTHER]}
         statedSize:
@@ -250,6 +288,28 @@ components:
           required: [id]
           properties:
             id: {type: string, format: uuid}
+    OfficerField:
+      type: object
+      description: Leaves out the owner, field name, tenure and soil on purpose. A field name can contain a person's name.
+      additionalProperties: false
+      required: [id, boundary, landType, climaticZone, waterSource, agrarianAreaId, areaSquareMetres, updatedAt]
+      properties:
+        id: {type: string, format: uuid}
+        boundary: {$ref: '#/components/schemas/Polygon'}
+        landType: {type: string, enum: [PADDY_LAND, HIGHLAND]}
+        climaticZone: {type: string, enum: [WET, INTERMEDIATE, DRY]}
+        waterSource: {type: string, enum: [RAIN, MAJOR_SCHEME, TANK_OR_ANICUT, WELL_OR_PUMP]}
+        agrarianAreaId: {type: string, format: uuid}
+        arpaDivisionId: {type: string, format: uuid}
+        waterAreaId: {type: string, format: uuid}
+        areaSquareMetres: {type: number}
+        updatedAt: {type: string, format: date-time}
+    OfficerFieldPage:
+      type: object
+      required: [items]
+      properties:
+        items: {type: array, items: {$ref: '#/components/schemas/OfficerField'}}
+        nextCursor: {type: string}
     Error:
       type: object
       required: [status, message, errors, timestamp]

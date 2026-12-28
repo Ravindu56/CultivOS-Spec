@@ -36,7 +36,7 @@ The `FIELD_OFFICER` role has three types with different duties:
 |---|---|---|
 | ARPA (Agricultural Research and Production Assistant) | Main contact for farmers; crop estimates, kanna decisions, field mapping | Slice 2 |
 | Agriculture Instructor | Technical advice on crops, pests and soil | Slice 4 |
-| Scheme officer | Water release dates in irrigation schemes | Slice 2 |
+| Scheme officer | Water release dates in irrigation schemes | Slice 2, reading only |
 
 ## Constraints
 

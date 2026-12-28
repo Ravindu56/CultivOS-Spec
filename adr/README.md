@@ -18,5 +18,7 @@
 | [ADR-013](ADR-013-knowledge-repository.md) | Separate knowledge repository | Accepted | 2026-12-28 |
 | [ADR-014](ADR-014-laptop-environments.md) | Laptop environments and Keycloak for daily work | Accepted | 2026-12-28 |
 | [ADR-015](ADR-015-reliable-changes-across-services.md) | Reliable changes across services | Accepted | 2026-12-28 |
+| [ADR-016](ADR-016-staff-sign-in.md) | Staff sign-in | Accepted | 2026-12-28 |
+| [ADR-017](ADR-017-push-notices.md) | Notices in the app with push alerts | Accepted | 2026-12-28 |
 
 Do not rewrite an accepted record. Add a new one that amends or supersedes it.
