@@ -1,20 +1,28 @@
 # cultivation-service
 
-Port 8084. Modules: cultivation, notification, resource. No code yet.
+Port 8084. Modules: cultivation, notification, resource. No code yet. [Slice 1](../product/slice-1.md) and the [API contract](../api/cultivation-service.yaml) cover CUL-1, CUL-6 and CUL-7.
 
-| ID | Requirement | Phase |
+| ID | Requirement | When |
 |---|---|---|
-| CUL-1 | Create a draft cultivation plan when a farmer accepts a recommendation | 1 |
-| CUL-2 | Track the stage: soil preparation, seeding, germination, vegetative growth, flowering, fruit development, harvest ready, harvested | 1 |
-| CUL-3 | Generate tasks from a template for each crop | 1 |
-| CUL-4 | Let an assigned officer issue instructions to a farmer | 1 |
-| CUL-5 | Accept offline task updates and detect conflicts with a version number | 1 |
-| NOT-1 | Send push notifications, with SMS for urgent messages | 1 |
-| NOT-2 | Use the recipient's preferred language | 1 |
-| NOT-3 | Record delivery status and retry failures without sending duplicates | 1 |
-| RES-1 | Maintain a seed catalogue with supplier submission and officer approval | 2 |
-| RES-2 | Track seed requests: submitted, approved, dispatched, received | 2 |
+| CUL-1 | Let a farmer share, change and withdraw a planting plan for a field and season | Slice 1 |
+| CUL-6 | Record crops grown in past seasons | Slice 1 |
+| CUL-7 | Show planting totals by tank or scheme, agrarian area, district and country, hiding groups under five farmers | Slice 1 |
+| CUL-8 | Let an ARPA add crop estimates for an assigned area, shown separately from farmer plans | Slice 2 |
+| CUL-9 | Let an ARPA or scheme officer record kanna decisions: dates, water release and agreed crops | Slice 2 |
+| CUL-10 | Record harvest amount, price received and problems faced | Slice 4 |
+| CUL-2 | Track the stage: soil preparation, seeding, germination, vegetative growth, flowering, fruit development, harvest ready, harvested | Slice 5 |
+| CUL-3 | Generate tasks from a template for each crop | Slice 5 |
+| CUL-4 | Let an assigned officer issue instructions to a farmer | Slice 5 |
+| CUL-5 | Accept offline task updates and detect conflicts with a version number | Slice 5 |
+| NOT-1 | Send push notifications, with SMS for urgent messages | Slice 2 |
+| NOT-2 | Use the recipient's preferred language | Slice 2 |
+| NOT-3 | Record delivery status and retry failures without sending duplicates | Slice 2 |
+| NOT-4 | Send kanna decisions to every farmer with a field under that tank or scheme | Slice 2 |
+| RES-1 | Maintain a seed catalogue with supplier submission and officer approval | Phase 2 |
+| RES-2 | Track seed requests: submitted, approved, dispatched, received | Phase 2 |
 
-CUL-1 differs from the plan, which creates a cultivation plan for every recommendation. Waiting for the farmer's choice avoids unwanted drafts.
+A plan keeps a copy of the field's drawn area and area IDs, so totals do not need to read field-service. Updating the plan refreshes the copy.
+
+CultivOS shares kanna decisions. It does not run the meeting, take attendance or organise *shramadana*.
 
 Notification serves every other service, so it is the first module to split out if its load or release pace differs.

@@ -43,4 +43,4 @@ This review covered the code, decision records, issues, two Notion pages and the
 
 1. Finish #30, including the Keycloak profile.
 2. Complete #31 and #33.
-3. Build the [first slice](../product/roadmap.md#phase-1-core) through field-service and ai-crop-service.
+3. Build the [first slice](../product/roadmap.md#phase-1-season-planning) through field-service, ai-crop-service and cultivation-service.

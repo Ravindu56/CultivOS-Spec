@@ -1,6 +1,6 @@
 # field-service
 
-Port 8082. Modules: registry, gis. No code yet. [Slice 1](../product/slice-1.md) and the [API contract](../api/field-service.yaml) cover FLD-1 to FLD-4, FLD-7, and the farmer part of FLD-5.
+Port 8082. Modules: registry, gis. No code yet. [Slice 1](../product/slice-1.md) and the [API contract](../api/field-service.yaml) cover FLD-1 to FLD-4, FLD-7 to FLD-10, and the farmer part of FLD-5.
 
 | ID | Requirement | Phase |
 |---|---|---|
@@ -8,11 +8,14 @@ Port 8082. Modules: registry, gis. No code yet. [Slice 1](../product/slice-1.md)
 | FLD-2 | Store the boundary as a PostGIS geometry and accept GeoJSON | 1 |
 | FLD-3 | Reject invalid polygons and locations outside Sri Lanka | 1 |
 | FLD-4 | Record optional soil values (N, P, K, pH) with their date and source | 1 |
-| FLD-7 | Record the climatic zone and water source chosen by the farmer | 1 |
-| FLD-5 | Let a farmer see only their own fields, and an officer only assigned GN divisions | 1 |
+| FLD-7 | Record the land type, climatic zone and water source chosen by the farmer | 1 |
+| FLD-8 | Record the district, agrarian service area and tank or scheme, from a reference list | 1 |
+| FLD-9 | Record the size in the farmer's own unit without converting it | 1 |
+| FLD-10 | Record optional land tenure | 1 |
+| FLD-5 | Let a farmer see only their own fields, and an officer only assigned areas | 1; officers from Slice 2 |
 | FLD-6 | Publish `field.registered` | When a consumer exists |
 | GIS-1 | Return the fields of a region as GeoJSON | 2 |
 | GIS-2 | Serve map layers through GeoServer | 2 |
-| GIS-3 | Show GN divisions where too many fields plan the same crop | 2 |
+| GIS-3 | Show planting totals on a map | 2 |
 
 Farmers do not need to be verified to add a field.

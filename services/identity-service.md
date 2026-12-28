@@ -14,10 +14,10 @@ Port 8081. Modules: identity, profile, admin. See [authentication](../architectu
 | IDN-9 | Give each user a CultivOS number for documents | Slice 1 |
 | IDN-10 | Let only a super admin grant staff roles, with an audit record | Planned |
 | IDN-7 | Let farmers sign in with a one-time code by SMS and no password | Slice 1, starts with #32 |
-| PRF-1 | Store preferred language and GN division | Language built |
+| PRF-1 | Store preferred language | Built |
 | PRF-2 | Track verification as unverified, pending, verified or rejected; an officer decides using the NIC | Phase 2 |
 | PRF-4 | Store the NIC encrypted and detect duplicates | Phase 2 |
-| PRF-3 | Assign field officers to GN divisions | Planned |
+| PRF-3 | Record the officer type and assign officers to agrarian areas, tanks or schemes | Slice 2 |
 | ADM-1 | Let a super admin manage and suspend users from an administration screen | Phase 3 |
 
 An unverified farmer can add fields and get recommendations. Selling requires verification.

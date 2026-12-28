@@ -1,15 +1,17 @@
-# Slice 1: from phone number to crop recommendation
+# Slice 1: plan a season
 
-A farmer registers with a phone number, draws a field and sees which crops suit it. The client is the Flutter app, used online. Contracts: [identity](../api/identity-service.yaml), [field](../api/field-service.yaml), [ai-crop](../api/ai-crop-service.yaml).
+A farmer registers with a phone number, draws a field, sees which crops suit it and what others are planting, then shares a plan. The client is the Flutter app, used online. Contracts: [identity](../api/identity-service.yaml), [field](../api/field-service.yaml), [ai-crop](../api/ai-crop-service.yaml), [cultivation](../api/cultivation-service.yaml).
 
 ## Flow
 
 1. **Choose a language:** Sinhala, Tamil or English.
 2. **Register:** full name and phone number. Email is optional. There is no password.
 3. **Sign in:** the identity provider sends a one-time code by SMS. The first successful sign-in proves the farmer controls the number.
-4. **Add a field:** enter a name, draw the boundary on a map, then choose the climatic zone and water source. The app shows the area in acres and perches.
-5. **Add soil values:** optional. The farmer can skip this step.
-6. **Get recommendations:** choose Maha or Yala. The app shows ranked crops with reasons and says if soil data is missing.
+4. **Add a field:** enter a name and draw the boundary on a satellite image. Choose paddy land or highland, the climatic zone, the water source, and the area: district, agrarian service area and, if any, the tank or scheme.
+5. **Add history:** choose the crops grown in recent seasons. The farmer can skip this step.
+6. **Add soil values:** optional.
+7. **Compare crops:** choose the season. The app shows suitable crops with reasons, beside what others plan to plant in the same area.
+8. **Share a plan:** choose a crop and how much of the field it will use. The farmer can change or withdraw it.
 
 ## Rules
 
@@ -23,10 +25,18 @@ A farmer registers with a phone number, draws a field and sees which crops suit 
 ### Field boundary
 
 - A boundary is one closed GeoJSON polygon with 3 to 200 corners, in longitude and latitude order. Holes are not supported.
-- Reject lines that cross, positions outside Sri Lanka, and areas under 25 square metres (about 1 perch) or over 100 hectares.
+- Reject lines that cross, positions outside Sri Lanka, and areas under 25 square metres or over 100 hectares.
 - The server calculates the area. The client's figure is only a preview.
 - Overlap with another farmer's field is allowed and not reported, because boundaries are approximate.
 - The farmer can move corners before saving and can use the phone's position as a corner.
+
+### Field details
+
+- Land is either paddy land or highland. Chena and home gardens count as highland.
+- Water is rain only, a major scheme, a village tank or anicut, or an agro-well or pump. Choose the main source.
+- The farmer may add the size in their own terms: acres, hectares, bushels of paddy sown or kilograms of seed sown. The app shows it back unchanged. It does not convert bushels or seed weight, because no verified conversion exists yet. All calculations use the drawn area.
+- Land tenure is optional: own, permit, sharecropped (*ande*), leased or rotated, or other. It has no effect on any result.
+- Areas come from a reference list. Slice 1 uses a small invented list.
 
 ### Climatic zone
 
@@ -40,17 +50,28 @@ The farmer chooses wet, intermediate or dry. No confirmed digital zone map was f
 
 ### Recommendations
 
-The crops are paddy, maize, green gram, cowpea, groundnut, chilli, big onion and tomato.
+The crops are paddy, maize, green gram, cowpea, groundnut, chilli, big onion, tomato and sesame. Wet zone and upcountry crops follow in a later release.
 
-1. Remove a crop if its rules exclude the zone, season or water source.
+1. Remove a crop if its rules exclude the land type, zone, season or water source.
 2. Rate the rest as high, medium or low suitability.
-3. Lower the rating when pH is outside the crop's range.
+3. Lower the rating when pH is outside the crop's range, or when a rotation rule advises against repeating the crop.
 4. Without a pH value, no crop rates above medium, and the result says soil data is missing.
-5. Nitrogen, phosphorus and potassium add advice only. They do not change the rating.
+5. Without crop history, the result says rotation was not checked.
+6. Nitrogen, phosphorus and potassium add advice only. They do not change the rating.
 
 Crops with the same rating are listed in a fixed order and share a rank. If nothing suits, return an empty list and say so.
 
-Each rule names its Department of Agriculture source. A crop without sourced rules is left out. The rules do not consider elevation, market price or neighbouring fields, and the app says the result is general guidance.
+Each rule cites a `verified` claim in the knowledge repository. A crop without verified rules is left out. No crop has them yet, so automated tests use invented rules that are never shown as real advice. The rules do not consider elevation, market price or pests from nearby crops, and the app says the result is general guidance.
+
+### Planting plans and totals
+
+- A season is Maha or Yala plus the year it starts. Maha 2026 runs into 2027.
+- A field can have several crops in one season. Together they cannot exceed its drawn area.
+- A plan can be changed or withdrawn until the farmer marks it as planted, which happens in Slice 5.
+- Totals show hectares for each crop in the chosen area. They are refreshed once a day and rounded to whole hectares.
+- If fewer than five farmers plan a crop in an area, show "too few to show", without a figure.
+- The screen says how many farmers have shared plans, so a small sample is not mistaken for the whole area. This count is also hidden below five.
+- The app never shows another farmer's plan and never tells the farmer to avoid a crop.
 
 ## Acceptance tests
 
@@ -62,15 +83,21 @@ Each rule names its Department of Agriculture source. A crop without sourced rul
 | S1-4 | Saving a valid boundary returns its area, within 1% of a known test field |
 | S1-5 | A crossing boundary, or one outside Sri Lanka, is rejected with a clear message |
 | S1-6 | Sending the same new field twice creates one field |
-| S1-7 | A farmer gets 404 for another farmer's field, soil records and recommendations |
+| S1-7 | A farmer gets 404 for another farmer's field, soil records, recommendations, crop history and plans |
 | S1-8 | Without soil values, the result has no high ratings and says soil data is missing |
 | S1-9 | The same inputs and rule version give the same result |
 | S1-10 | Every recommended crop has at least one reason in the farmer's language |
 | S1-11 | Every rule in use names its source |
 | S1-12 | All screens work in Sinhala, Tamil and English |
+| S1-13 | Four farmers planning a crop give no figure; a fifth makes the total appear after the next refresh |
+| S1-14 | Totals for a tank, agrarian area, district and country match the shared plans, after rounding |
+| S1-15 | Changing or withdrawing a plan changes the next totals |
+| S1-16 | Plans larger than the field are rejected |
+| S1-17 | A size given in bushels is shown back unchanged and does not affect the area |
+| S1-18 | With a rotation rule, repeating a crop lowers its rating and gives the reason |
 
 Use invented people and fields only.
 
 ## Not included
 
-Offline use, officers, cultivation plans, push notifications, identity verification, selling and trained models.
+Officer estimates, kanna decisions, notifications, prices, weather, pest risk from nearby crops, harvest results, task tracking, offline use, identity verification, selling and trained models.

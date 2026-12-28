@@ -7,10 +7,10 @@ The specification is complete for Slice 1, but these depend on outside sources o
 | # | Task | Before | If it fails |
 |---|---|---|---|
 | 13 | Prove that WSO2 Identity Server 7.1.0 accepts an SMS code as the only sign-in step (#32) | Building the sign-in screen | Use phone and password |
-| 14 | Find sourced rules for all eight crops, starting with the [Department of Agriculture leaflets](https://doa.gov.lk/naicc-publications-agriculture-leaflets) | Building the rule engine | Leave out crops without sources |
+| 14 | Find and verify rules for the nine crops, starting with the [Department of Agriculture leaflets](https://doa.gov.lk/naicc-publications-agriculture-leaflets) | Building the rule engine | Leave out crops without sources |
 | 15 | Choose a map provider, ideally with satellite images, because farmers must recognise their field | Building the map screen | Use light, online OpenStreetMap access in development only |
 
-The [OpenStreetMap tile policy](https://operations.osmfoundation.org/policies/tiles/) does not allow offline downloads from its public server, so Slice 3 needs another provider.
+The [OpenStreetMap tile policy](https://operations.osmfoundation.org/policies/tiles/) does not allow offline downloads from its public server, so offline use in Slice 5 needs another provider.
 
 ## Later
 
@@ -20,8 +20,12 @@ The [OpenStreetMap tile policy](https://operations.osmfoundation.org/policies/ti
 | 10 | Which roles may people choose when they register themselves? | Phase 2 | Farmer and consumer freely; trader, retailer and supplier after approval |
 | 11 | How do farmers receive money from the payment provider? | Phase 2 | Check PayHere's payout options first |
 | 12 | Where will Sri Lankan crop training data come from? | Phase 3 models | Approach the Department of Agriculture |
-| 16 | Which GN division boundaries can be used? | Slice 2, officer assignment | Check the layer and licence of the HDX `cod-ab-lka` dataset |
+| 16 | Where do the real lists of agrarian service areas, tanks and schemes come from, and their boundaries? | Slice 2 | Ask the Department of Agrarian Development; check HDX `cod-ab-lka` for administrative areas |
 | 17 | Is there a digital climatic zone map? | Replacing the farmer's own choice | Ask the Natural Resources Management Centre about its [zone map](https://doa.gov.lk/nrmc-downloads/) |
+| 22 | Which price and weather sources may be used, and how often do they update? | Slice 3 | Check HARTI for prices and the Department of Meteorology for forecasts |
+| 23 | How many kilograms are in a bushel, and what area does a bushel of seed paddy cover? | Using bushels in calculations | Verify officially; it may differ by area |
+| 24 | What if two farmers in a home share one phone number? | Pilot gate | One account for now, with all the household's fields |
+| 25 | Will agrarian offices share crop estimates? | Slice 2 | Ask one office before building the screens |
 
 ## Resolved on 2026-12-28
 
@@ -38,6 +42,7 @@ The [OpenStreetMap tile policy](https://operations.osmfoundation.org/policies/ti
 | 18 | How do farmers sign in? | With an SMS code and no password. [Slice 1](product/slice-1.md) |
 | 19 | How is a field's position recorded? | The farmer draws the boundary. [Slice 1](product/slice-1.md) |
 | 20 | Are soil values required? | No. The result says when they are missing. [Slice 1](product/slice-1.md) |
-| 21 | Which crops come first? | Eight crops. [Slice 1](product/slice-1.md) |
+| 21 | Which crops come first? | Nine crops, including sesame. [Slice 1](product/slice-1.md) |
+| 26 | What makes CultivOS most useful? | Showing the bigger picture of what is being planted. [ADR-012](adr/ADR-012-shared-planting-information.md) |
 
 The implementation plan cites a fuller "Comprehensive Technical & Product Specification". It was not available when these documents were written and should be compared with them when found.

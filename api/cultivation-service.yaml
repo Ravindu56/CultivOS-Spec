@@ -1,0 +1,211 @@
+openapi: 3.0.3
+info:
+  title: CultivOS cultivation-service
+  version: 1.0.0
+  description: Crop history, planting plans and area totals. A farmer gets 404 for anything they do not own.
+servers:
+  - url: http://localhost:8084/api/v1
+security:
+  - bearer: []
+paths:
+  /fields/{fieldId}/crop-history:
+    parameters:
+      - {name: fieldId, in: path, required: true, schema: {type: string, format: uuid}}
+    get:
+      operationId: getCropHistory
+      summary: Get past crops for a field, newest season first
+      responses:
+        '200':
+          description: Past crops
+          content:
+            application/json:
+              schema:
+                type: array
+                items: {$ref: '#/components/schemas/PastSeason'}
+        '401': {$ref: '#/components/responses/Error'}
+        '404': {$ref: '#/components/responses/Error'}
+    put:
+      operationId: setCropHistory
+      summary: Replace the past crops for a field
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: array
+              maxItems: 10
+              items: {$ref: '#/components/schemas/PastSeason'}
+      responses:
+        '200':
+          description: Saved
+          content:
+            application/json:
+              schema:
+                type: array
+                items: {$ref: '#/components/schemas/PastSeason'}
+        '400': {$ref: '#/components/responses/Error'}
+        '401': {$ref: '#/components/responses/Error'}
+        '404': {$ref: '#/components/responses/Error'}
+  /planting-plans:
+    get:
+      operationId: listPlantingPlans
+      summary: List the farmer's own plans for a season
+      parameters:
+        - $ref: '#/components/parameters/Season'
+        - $ref: '#/components/parameters/SeasonYear'
+      responses:
+        '200':
+          description: The farmer's plans
+          content:
+            application/json:
+              schema:
+                type: array
+                items: {$ref: '#/components/schemas/PlantingPlan'}
+        '400': {$ref: '#/components/responses/Error'}
+        '401': {$ref: '#/components/responses/Error'}
+  /planting-plans/{planId}:
+    parameters:
+      - {name: planId, in: path, required: true, description: Created by the client, schema: {type: string, format: uuid}}
+    put:
+      operationId: savePlantingPlan
+      summary: Share or change a plan
+      description: Sending the same request again is safe. Leave out version for a new plan.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/PlantingPlanInput'}
+      responses:
+        '200':
+          description: Changed, or already saved with the same content
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/PlantingPlan'}
+        '201':
+          description: Shared
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/PlantingPlan'}
+        '400':
+          description: Invalid, or the season's plans exceed the field's area
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Error'}
+        '401': {$ref: '#/components/responses/Error'}
+        '404': {$ref: '#/components/responses/Error'}
+        '409':
+          description: The plan changed after the client read it
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Error'}
+        '503':
+          description: field-service is unavailable
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Error'}
+    delete:
+      operationId: withdrawPlantingPlan
+      summary: Withdraw a plan
+      responses:
+        '204': {description: Withdrawn}
+        '401': {$ref: '#/components/responses/Error'}
+        '404': {$ref: '#/components/responses/Error'}
+  /planting-totals:
+    get:
+      operationId: getPlantingTotals
+      summary: Get planned crop totals for an area
+      parameters:
+        - {name: areaId, in: query, description: Leave out for the whole country, schema: {type: string, format: uuid}}
+        - $ref: '#/components/parameters/Season'
+        - $ref: '#/components/parameters/SeasonYear'
+      responses:
+        '200':
+          description: Totals from the last daily refresh
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/PlantingTotals'}
+        '400': {$ref: '#/components/responses/Error'}
+        '401': {$ref: '#/components/responses/Error'}
+        '404': {$ref: '#/components/responses/Error'}
+components:
+  securitySchemes:
+    bearer: {type: http, scheme: bearer, bearerFormat: JWT}
+  parameters:
+    Season: {name: season, in: query, required: true, schema: {$ref: '#/components/schemas/Season'}}
+    SeasonYear: {name: seasonYear, in: query, required: true, description: Year the season starts, schema: {type: integer}}
+  responses:
+    Error:
+      description: Request failed
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/Error'}
+  schemas:
+    Season: {type: string, enum: [MAHA, YALA]}
+    Crop:
+      type: string
+      enum: [PADDY, MAIZE, GREEN_GRAM, COWPEA, GROUNDNUT, CHILLI, BIG_ONION, TOMATO, SESAME]
+    PastSeason:
+      type: object
+      required: [season, seasonYear, crops]
+      properties:
+        season: {$ref: '#/components/schemas/Season'}
+        seasonYear: {type: integer}
+        crops:
+          type: array
+          minItems: 1
+          items:
+            type: string
+            enum: [PADDY, MAIZE, GREEN_GRAM, COWPEA, GROUNDNUT, CHILLI, BIG_ONION, TOMATO, SESAME, OTHER, NOT_CULTIVATED]
+    PlantingPlanInput:
+      type: object
+      required: [fieldId, season, seasonYear, crop, areaSquareMetres]
+      properties:
+        fieldId: {type: string, format: uuid}
+        season: {$ref: '#/components/schemas/Season'}
+        seasonYear: {type: integer}
+        crop: {$ref: '#/components/schemas/Crop'}
+        areaSquareMetres: {type: number, minimum: 0, exclusiveMinimum: true}
+        version: {type: integer, description: Version the client last read; needed to change a plan}
+    PlantingPlan:
+      allOf:
+        - $ref: '#/components/schemas/PlantingPlanInput'
+        - type: object
+          required: [id, version, updatedAt]
+          properties:
+            id: {type: string, format: uuid}
+            updatedAt: {type: string, format: date-time}
+    PlantingTotals:
+      type: object
+      required: [season, seasonYear, source, refreshedAt, crops]
+      properties:
+        areaId: {type: string, format: uuid, description: Left out for the whole country}
+        season: {$ref: '#/components/schemas/Season'}
+        seasonYear: {type: integer}
+        source: {type: string, enum: [FARMER_PLANS]}
+        farmerCount: {type: integer, minimum: 5, description: Left out when under five}
+        refreshedAt: {type: string, format: date-time}
+        crops:
+          type: array
+          description: Crops with at least one plan
+          items:
+            type: object
+            required: [crop, hidden]
+            properties:
+              crop: {$ref: '#/components/schemas/Crop'}
+              hidden: {type: boolean, description: True when fewer than five farmers plan this crop}
+              hectares: {type: integer, minimum: 0, description: Left out when hidden}
+    Error:
+      type: object
+      required: [status, message, errors, timestamp]
+      properties:
+        status: {type: integer}
+        message: {type: string}
+        errors:
+          type: array
+          items:
+            type: object
+            required: [field, message]
+            properties:
+              field: {type: string}
+              message: {type: string}
+        timestamp: {type: string, format: date-time}

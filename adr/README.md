@@ -14,5 +14,7 @@
 | [ADR-009](ADR-009-user-identifiers.md) | User identifiers | Accepted | 2026-12-28 |
 | [ADR-010](ADR-010-licensed-payment-provider.md) | Payments through a licensed provider | Accepted | 2026-12-28 |
 | [ADR-011](ADR-011-separate-mobile-repository.md) | Separate mobile repository | Accepted | 2026-12-28 |
+| [ADR-012](ADR-012-shared-planting-information.md) | Shared planting information comes first | Accepted | 2026-12-28 |
+| [ADR-013](ADR-013-knowledge-repository.md) | Separate knowledge repository | Accepted | 2026-12-28 |
 
 Do not rewrite an accepted record. Add a new one that amends or supersedes it.

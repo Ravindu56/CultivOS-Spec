@@ -126,6 +126,24 @@ paths:
         '400': {$ref: '#/components/responses/Error'}
         '401': {$ref: '#/components/responses/Error'}
         '404': {$ref: '#/components/responses/Error'}
+  /areas:
+    get:
+      operationId: listAreas
+      summary: List reference areas
+      parameters:
+        - {name: Accept-Language, in: header, schema: {type: string, enum: [en, si, ta], default: en}}
+        - {name: type, in: query, required: true, schema: {$ref: '#/components/schemas/AreaType'}}
+        - {name: parentId, in: query, description: Limit to one district, schema: {type: string, format: uuid}}
+      responses:
+        '200':
+          description: Matching areas in name order
+          content:
+            application/json:
+              schema:
+                type: array
+                items: {$ref: '#/components/schemas/Area'}
+        '400': {$ref: '#/components/responses/Error'}
+        '401': {$ref: '#/components/responses/Error'}
 components:
   securitySchemes:
     bearer: {type: http, scheme: bearer, bearerFormat: JWT}
@@ -138,6 +156,15 @@ components:
         application/json:
           schema: {$ref: '#/components/schemas/Error'}
   schemas:
+    AreaType: {type: string, enum: [DISTRICT, AGRARIAN_AREA, WATER_AREA]}
+    Area:
+      type: object
+      required: [id, type, name]
+      properties:
+        id: {type: string, format: uuid}
+        type: {$ref: '#/components/schemas/AreaType'}
+        name: {type: string, description: In the Accept-Language language when available}
+        parentId: {type: string, format: uuid, description: District; left out for a district}
     Polygon:
       type: object
       description: GeoJSON polygon with one closed ring. The first and last positions are equal.
@@ -160,12 +187,24 @@ components:
               items: {type: number}
     FieldInput:
       type: object
-      required: [name, boundary, climaticZone, waterSource]
+      required: [name, boundary, landType, climaticZone, waterSource, districtId, agrarianAreaId]
       properties:
         name: {type: string, minLength: 1, maxLength: 80}
         boundary: {$ref: '#/components/schemas/Polygon'}
         climaticZone: {type: string, enum: [WET, INTERMEDIATE, DRY]}
-        waterSource: {type: string, enum: [RAINFED, IRRIGATED]}
+        landType: {type: string, enum: [PADDY_LAND, HIGHLAND]}
+        waterSource: {type: string, enum: [RAIN, MAJOR_SCHEME, TANK_OR_ANICUT, WELL_OR_PUMP]}
+        districtId: {type: string, format: uuid}
+        agrarianAreaId: {type: string, format: uuid, description: Must belong to the district}
+        waterAreaId: {type: string, format: uuid, description: Tank or scheme; left out if none}
+        tenure: {type: string, enum: [OWN, PERMIT, SHARECROPPED, LEASED_OR_ROTATED, OTHER]}
+        statedSize:
+          type: object
+          description: Size in the farmer's own terms. Never converted or used in calculations.
+          required: [value, unit]
+          properties:
+            value: {type: number, minimum: 0, exclusiveMinimum: true}
+            unit: {type: string, enum: [ACRE, HECTARE, PADDY_BUSHEL_SOWN, SEED_KG_SOWN]}
     Field:
       allOf:
         - $ref: '#/components/schemas/FieldInput'

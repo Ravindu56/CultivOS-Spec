@@ -12,7 +12,7 @@ paths:
     post:
       operationId: createRecommendation
       summary: Recommend crops for a field and season
-      description: Reads the field from field-service with the caller's token.
+      description: Reads the field and crop history from their services with the caller's token.
       parameters:
         - $ref: '#/components/parameters/Language'
       requestBody:
@@ -21,10 +21,11 @@ paths:
           application/json:
             schema:
               type: object
-              required: [fieldId, season]
+              required: [fieldId, season, seasonYear]
               properties:
                 fieldId: {type: string, format: uuid}
                 season: {$ref: '#/components/schemas/Season'}
+                seasonYear: {type: integer, minimum: 2026, description: Year the season starts}
       responses:
         '201':
           description: The recommendation. The crop list is empty if nothing suits.
@@ -35,7 +36,7 @@ paths:
         '401': {$ref: '#/components/responses/Error'}
         '404': {$ref: '#/components/responses/Error'}
         '503':
-          description: field-service is unavailable
+          description: A service it depends on is unavailable
           content:
             application/json:
               schema: {$ref: '#/components/schemas/Error'}
@@ -89,11 +90,12 @@ components:
         text: {type: string}
     Recommendation:
       type: object
-      required: [id, fieldId, season, engine, missingInputs, crops, createdAt]
+      required: [id, fieldId, season, seasonYear, engine, missingInputs, crops, createdAt]
       properties:
         id: {type: string, format: uuid}
         fieldId: {type: string, format: uuid}
         season: {$ref: '#/components/schemas/Season'}
+        seasonYear: {type: integer}
         engine:
           type: object
           required: [type, version]
@@ -102,7 +104,7 @@ components:
             version: {type: string, example: 1.0.0}
         missingInputs:
           type: array
-          items: {type: string, enum: [PH, NITROGEN, PHOSPHORUS, POTASSIUM]}
+          items: {type: string, enum: [PH, NITROGEN, PHOSPHORUS, POTASSIUM, CROP_HISTORY]}
         crops:
           type: array
           items: {$ref: '#/components/schemas/CropResult'}
@@ -113,7 +115,7 @@ components:
       properties:
         crop:
           type: string
-          enum: [PADDY, MAIZE, GREEN_GRAM, COWPEA, GROUNDNUT, CHILLI, BIG_ONION, TOMATO]
+          enum: [PADDY, MAIZE, GREEN_GRAM, COWPEA, GROUNDNUT, CHILLI, BIG_ONION, TOMATO, SESAME]
         name: {type: string}
         rank: {type: integer, minimum: 1}
         suitability: {type: string, enum: [HIGH, MEDIUM, LOW]}
@@ -126,8 +128,9 @@ components:
           items: {$ref: '#/components/schemas/Message'}
         sources:
           type: array
+          description: Knowledge base claim IDs
           minItems: 1
-          items: {type: string}
+          items: {type: string, pattern: '^C-[0-9]{3,}$'}
     Error:
       type: object
       required: [status, message, errors, timestamp]

@@ -1,6 +1,6 @@
 # CultivOS specifications
 
-Product and technical specifications for [CultivOS](https://github.com/Ravindu56/CultivOS), an open-source agriculture platform for Sri Lanka. This repository says what to build and why. The code repository holds the services, infrastructure and web portal. The Flutter app will have its own repository.
+Product and technical specifications for [CultivOS](https://github.com/Ravindu56/CultivOS), an open-source agriculture platform for Sri Lanka. This repository says what to build and why. The code repository holds the services, infrastructure and web portal. The Flutter app has its own repository. Field evidence is kept in the private `CultivOS-Knowledge` repository and cited by ID, such as `C-021`.
 
 | Start here | Content |
 |---|---|

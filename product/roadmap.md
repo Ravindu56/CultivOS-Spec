@@ -1,24 +1,22 @@
 # Roadmap
 
-CultivOS is a portfolio project first and a pilot second. Until the pilot gate is passed, it uses test data only. Phases run in order and have no dates.
+CultivOS is a portfolio project first and a pilot second. Until the pilot gate is passed, it uses invented data only. Phases run in order and have no dates.
 
-## Phase 1: Core
+## Phase 1: Season planning
 
-Services: identity, field, ai-crop, cultivation.
+Services: identity, field, ai-crop, cultivation. The client is the Flutter app.
 
-**[Slice 1](slice-1.md)**, using the Flutter app while online:
+| Slice | Result |
+|---|---|
+| [1. Plan a season](slice-1.md) | A farmer draws a field, sees suitable crops and what others are planting, and shares a plan |
+| 2. Officer tools | An ARPA adds crop estimates and kanna decisions, and farmers under that tank get a notice |
+| 3. Prices and weather | Farmers see market prices and seasonal weather risk for each crop |
+| 4. Harvest and learning | Farmers record harvest, price and problems, and reviewed results improve the advice |
+| 5. Growing season and offline | Farmers track cultivation tasks and can use the app without a connection |
 
-1. A farmer registers with a phone number and signs in with an SMS code.
-2. The farmer draws a field and can add soil values.
-3. The farmer sees recommended crops with the reasons.
+Slice 3 starts only when usable data sources are confirmed.
 
-Slice 1 is done when these steps work in the app against the development stack, with tokens from WSO2 Identity Server, and every Slice 1 acceptance test passes.
-
-**Slice 2:** cultivation plans, officer instructions and notifications.
-
-**Slice 3:** offline use and synchronisation.
-
-Phase 1 is done when a farmer and an assigned officer can follow one crop from recommendation to harvest.
+Phase 1 is done when one season can be followed from plan to harvest result, with an officer taking part.
 
 ## Phase 2: Market and maps
 
@@ -36,6 +34,7 @@ All of these must be true before collecting any real farmer data:
 
 - [ ] Personal data design reviewed against the Personal Data Protection Act
 - [ ] Farmers can give consent, and export or delete their data
+- [ ] Farmers in at least one dry zone area have tried the app and confirmed that shared plans are useful
 - [ ] Crop advice reviewed by an agronomist
 - [ ] SMS provider chosen, with delivery tested on Sri Lankan networks
 - [ ] Sinhala and Tamil text reviewed by native speakers
@@ -44,4 +43,4 @@ All of these must be true before collecting any real farmer data:
 - [ ] Default credentials replaced and secrets stored securely
 - [ ] A named person handles support and incidents
 
-The gate can be passed after any phase whose features the pilot needs.
+The gate can be passed after any slice whose features the pilot needs.

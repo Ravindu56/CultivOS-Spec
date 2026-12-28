@@ -19,7 +19,8 @@ Reporting has no service yet. Its placement is decided in Phase 3, when its data
 | Repository | Content |
 |---|---|
 | `CultivOS` | Backend services, infrastructure and React web portal |
-| `CultivOS-Mobile` (not created yet) | Flutter app |
+| `CultivOS-Mobile` | Flutter app |
+| `CultivOS-Knowledge` (private) | Field notes, sources and farming facts |
 | `CultivOS-Spec` | Specifications, API contracts and decision records |
 
 ## Rules
