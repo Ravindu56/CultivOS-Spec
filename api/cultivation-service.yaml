@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: CultivOS cultivation-service
-  version: 1.1.0
+  version: 1.1.1
   description: Crop history, planting plans, area totals, officer estimates, kanna decisions and notices. A farmer gets 404 for anything they do not own.
 servers:
   - url: http://localhost:8084/api/v1
@@ -24,6 +24,7 @@ paths:
                 items: {$ref: '#/components/schemas/PastSeason'}
         '401': {$ref: '#/components/responses/Error'}
         '404': {$ref: '#/components/responses/Error'}
+        '503': {$ref: '#/components/responses/Error'}
     put:
       operationId: setCropHistory
       summary: Replace the past crops for a field
@@ -46,6 +47,7 @@ paths:
         '400': {$ref: '#/components/responses/Error'}
         '401': {$ref: '#/components/responses/Error'}
         '404': {$ref: '#/components/responses/Error'}
+        '503': {$ref: '#/components/responses/Error'}
   /planting-plans:
     get:
       operationId: listPlantingPlans
