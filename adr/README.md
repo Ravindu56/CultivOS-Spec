@@ -20,5 +20,8 @@
 | [ADR-015](ADR-015-reliable-changes-across-services.md) | Reliable changes across services | Accepted | 2026-12-28 |
 | [ADR-016](ADR-016-staff-sign-in.md) | Staff sign-in | Accepted | 2026-12-28 |
 | [ADR-017](ADR-017-push-notices.md) | Notices in the app with push alerts | Accepted | 2026-12-28 |
+| [ADR-018](ADR-018-season-record.md) | One season record from plan to sale | Proposed | 2026-12-29 |
+| [ADR-019](ADR-019-market-signs.md) | Market signs beside suitability | Proposed | 2026-12-29 |
+| [ADR-020](ADR-020-buyers-in-phase-1.md) | Buyers join in Phase 1 | Proposed | 2026-12-29 |
 
 Do not rewrite an accepted record. Add a new one that amends or supersedes it.
