@@ -19,13 +19,13 @@ Invented data that makes Slice 1 worth showing. Without it, almost every total s
 | Tanks and schemes | 8, two in each agrarian area |
 | Background farmers | 120 |
 | Fields | 160; most farmers have one, some have two or three |
-| Seasons | The current and the next season |
+| Seasons | Four, so that the current and the next one are always among them |
 
 Areas are the same invented list that field-service loads.
 
 ## Situations it must show
 
-All are in the next Yala season, because the test rules allow sesame only in Yala.
+All are in the Yala season that the totals cover, because the test rules allow sesame only in Yala. That is the next one, or the current one from April to August.
 
 | # | Situation | Where |
 |---|---|---|
@@ -34,9 +34,9 @@ All are in the next Yala season, because the test rules allow sesame only in Yal
 | D3 | Four farmers, so "Too few to show" | Tank A: sesame |
 | D4 | A demo farmer's plan takes D3 from four to five after the next totals run | Tank A: sesame |
 | D5 | Fewer than five farmers have shared any plan | Tank H |
-| D6 | An area hidden to protect another area's small group | Any tank in agrarian area B |
-| D7 | A crop hidden for a tank but visible for the district | Sesame |
-| D8 | A farmer with several fields counts once | Tank B |
+| D6 | An area hidden to protect another area's small group | Tank C: green gram. Its nine farmers are hidden, because Tank D beside it has only three |
+| D7 | A crop hidden for a tank but visible for the district | District A: sesame |
+| D8 | A farmer with several fields counts once | Tank B: 15 farmers with 27 fields. Groundnut has six fields but four farmers, so it is hidden |
 
 D2 and D4 may be hidden if showing them would reveal a small group nearby. Choose the other areas' numbers so that they are not.
 
@@ -47,14 +47,16 @@ The main farmer is the `FARMER` test user in Keycloak. That user starts without 
 A script in the code repository, `tools/demo-data`, does three things:
 
 1. `load` writes the fields to field-service's database, and the field copies and plans to cultivation-service's database, then runs the totals job.
-2. `check` compares the totals with the table above.
+2. `check` compares the totals with the table above. For D4 it adds a fifth farmer, runs the job, and takes the farmer away again.
 3. `remove` deletes the demo rows only, then runs the totals job again.
 
 Writing directly to the databases breaks the rule that only a service touches its own tables. It is allowed for this script only: 160 fields through the API would need 120 accounts and would hit the request limits. A test in each service checks that the script still matches the tables.
 
-The script runs only against `localhost`, and refuses to run if a database holds fields that belong to neither demo nor test users.
+The script runs only against `localhost`. `load` and `check` refuse to run if a database holds fields that belong to neither demo nor test users. `remove` always works, because it deletes only demo rows.
 
 ## Five-minute demo
+
+Delete the test farmer's field from the last demo first, and run `load` again.
 
 1. Sign in as the test farmer, in Sinhala.
 2. Draw a highland field in the dry zone under Tank A, and add last season's crop.
