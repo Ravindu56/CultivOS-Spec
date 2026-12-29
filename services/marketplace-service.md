@@ -1,17 +1,27 @@
 # marketplace-service
 
-Port 8085. Modules: market, payment. Phase 2. No code yet.
+Port 8085. Modules: market, payment. No code yet. [ADR-020](../adr/ADR-020-buyers-in-phase-1.md) proposes to start the market module in [Slice 3](../product/slice-3.md). The payment module follows in Phase 2.
 
-| ID | Requirement |
-|---|---|
-| MKT-1 | Let a verified farmer list harvested produce at a fixed price |
-| MKT-2 | Let an officer verify a listing before it is published |
-| MKT-3 | Search listings by crop, variety, price and district |
-| MKT-4 | Place an order and publish `order.placed` |
-| MKT-5 | Support auctions and negotiated prices after fixed-price sales work |
-| PAY-1 | Take payment through a licensed provider; PayHere is the first candidate |
-| PAY-2 | Keep an append-only record of payment status and provider references |
-| PAY-3 | Handle repeated provider callbacks without recording a payment twice |
-| PAY-4 | Publish `payment.completed` |
+| ID | Requirement | When |
+|---|---|---|
+| MKT-6 | Let a buyer state a need before the season: crop, amount, districts, months, quality and price terms | Slice 3 |
+| MKT-7 | Keep reference data with source and date: usual area and yield, prices, cost and return, national need, import and price rules, season outlook | Slice 3 |
+| MKT-8 | Work out the market signs for each crop, season and district every night | Slice 3 |
+| MKT-9 | Show farmers, officers and buyers the same totals from the same moment | Slice 3 |
+| MKT-10 | Replay the signs of past seasons and report how often each was right | Slice 3 |
+| MKT-11 | Let a farmer offer a harvest to a buyer, and record the agreed sale without handling money | Slice 4 |
+| MKT-12 | Show how much of earlier requests a buyer really bought | Slice 4 |
+| MKT-1 | Let a verified farmer list harvested produce at a fixed price | Phase 2 |
+| MKT-2 | Let an officer verify a listing before it is published | Phase 2 |
+| MKT-3 | Search listings by crop, variety, price and district | Phase 2 |
+| MKT-4 | Place an order and publish `order.placed` | Phase 2 |
+| MKT-5 | Support auctions and negotiated prices after fixed-price sales work | Phase 2 |
+| PAY-1 | Take payment through a licensed provider; PayHere is the first candidate | Phase 2 |
+| PAY-2 | Keep an append-only record of payment status and provider references | Phase 2 |
+| PAY-3 | Handle repeated provider callbacks without recording a payment twice | Phase 2 |
+| PAY-4 | Publish `payment.completed` | Phase 2 |
 
-CultivOS never holds customer money. The wallet and escrow are out of scope under [ADR-010](../adr/ADR-010-licensed-payment-provider.md).
+## What it must not hold
+
+- A farmer's plan, field or CultivOS ID, before the farmer makes an offer. cultivation-service sends only how much of a request is covered.
+- Customer money. The wallet and escrow are out of scope under [ADR-010](../adr/ADR-010-licensed-payment-provider.md).

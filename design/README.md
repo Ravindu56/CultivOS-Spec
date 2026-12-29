@@ -11,7 +11,7 @@ This document holds the rules shared by every client. See also the [mobile app](
 | Farmer | Android phone, often outdoors, weak connection, knows the land well | Short steps, large text, no lost input |
 | Family member helping a farmer | Holds the phone and types for the farmer | Say "the field", not "your field", where the user may not be the farmer |
 | Field officer (ARPA, scheme officer, instructor) | Moves between office and field; looks after many farmers | Fast entry for assigned areas, usable on a phone |
-| Buyer (trader, retailer, consumer) | Compares price, place and quantity | Clear search and honest listing details |
+| Buyer (trader, retailer, consumer) | Plans what to buy, then compares price, place and quantity | Short request form, clear search and honest listing details |
 | Supplier | Keeps a catalogue and answers requests | Simple lists with a clear status |
 | Regional manager, super admin | Checks and decides from a desk | Tables, filters and a record of actions |
 
@@ -21,7 +21,7 @@ Farmer needs come from one interview (`S-001`) and officer needs from the same s
 
 | ID | Principle | In practice |
 |---|---|---|
-| UX-1 | Show the bigger picture, let the farmer decide | Show figures without "good", "bad" or "avoid" |
+| UX-1 | Show the bigger picture, let the farmer decide | Show facts and where they come from. Never say "good", "bad", "best" or "avoid" |
 | UX-2 | Be honest about the data | Every figure shows its source and date; missing data is stated |
 | UX-3 | Ask for one thing at a time | One decision on each phone screen; optional steps can be skipped |
 | UX-4 | Never lose what was typed | A failed request keeps the input and offers "Try again" |
@@ -54,6 +54,9 @@ Draft wording by a non-native writer. A native speaker must review it before use
 | Suits poorly | අඩුවෙන් ගැළපේ | குறைவாகப் பொருந்தும் |
 | Too few to show | පෙන්වීමට තරම් ගොවීන් නැත | காட்டப் போதுமான விவசாயிகள் இல்லை |
 | Try again | නැවත උත්සාහ කරන්න | மீண்டும் முயற்சிக்கவும் |
+| Buyers still look for it | ගැනුම්කරුවන් තවමත් සොයයි | வாங்குவோர் இன்னும் தேடுகின்றனர் |
+| More planted than usual | වෙනදාට වඩා වැඩියෙන් වගා කර ඇත | வழக்கத்தை விட அதிகம் பயிரிடப்பட்டுள்ளது |
+| Market not known | වෙළෙඳපොළ ගැන තොරතුරු නැත | சந்தை பற்றிய தகவல் இல்லை |
 
 The API values `HIGH`, `MEDIUM` and `LOW` appear as "Suits well", "Suits partly" and "Suits poorly".
 
@@ -77,7 +80,7 @@ Plain, calm and readable in sunlight. One light theme. A dark theme can wait.
 | `estimate` | `#8A4B08` | Officer estimates | 6.7:1 on white |
 
 - Colour is never the only signal. Pair it with a word or an icon.
-- Suitability does not use red, amber and green. That would read as an instruction.
+- Suitability and market signs do not use red, amber and green. That would read as an instruction. A market sign has a plus or minus icon and its text.
 - Farmer plans and officer estimates always have different colours, labels and patterns, and are never added together.
 
 ### Type, spacing and icons
@@ -149,5 +152,7 @@ Five farmers or family members, and later three officers. Include at least one T
 | 4 | Explain "Suits partly" and what is missing | 4 of 5 are correct |
 | 5 | Share a plan, then change it | 4 of 5 finish without help |
 | 6 | Say who can see the plan | 5 of 5 are correct |
+| 7 | Slice 3: say why one crop stands above another that suits equally well | 4 of 5 are correct |
+| 8 | Slice 3: say whether the buyer has promised to buy the harvest | 5 of 5 say no |
 
 Fix and repeat any task that fails. Five people show the main problems; they do not prove the design works for everyone.

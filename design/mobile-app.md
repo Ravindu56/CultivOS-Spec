@@ -115,7 +115,7 @@ This is the main screen. It puts suitability beside what others plan.
 
 All figures are invented.
 
-- Order crops by suitability, as the API returns them. Do not order by how much others plant, because that would look like a recommendation.
+- Order crops by suitability, as the API returns them. Do not order by how much others plant, because that would look like a recommendation. [Slice 3](#slice-3-screens) proposes market signs that order crops inside one suitability level.
 - "Not suited" lists the crops the rules removed, with their area totals. A farmer may still want the figures or may choose to plant one.
 - If the field has no tank, start with the agrarian area.
 - If nobody has shared plans, say "No plans shared in this area yet" and offer the next larger area.
@@ -169,8 +169,8 @@ List what goes with it: "This deletes Tank field, its 2 plans, crop history and 
 | Slice | Added | Main UX point |
 |---|---|---|
 | 2 | Notices tab; current kanna decision on the field and season screens; officer estimates beside plans | See [Slice 2 screens](#slice-2-screens) |
-| 3 | Price and weather risk on the crop screen | Show past prices as a range with dates, not as a forecast |
-| 4 | Record harvest: amount, price, problems | Three short questions with one button to skip each |
+| 3 | Market signs beside suitability; buyers' requests; link a plan to a request | See [Slice 3 screens](#slice-3-screens) |
+| 4 | Offer the harvest, agree on a sale, record amount, price and problems | Say before the offer that the buyer will see the name and phone number. Three short questions with one button to skip each |
 | 5 | Tasks and offline use | Show "Saved on this phone" and "Sent". If two changes conflict, show both and let the farmer choose |
 | Phase 2 | Verification and selling | Explain why the identity number is needed before asking for it |
 
@@ -199,6 +199,43 @@ List what goes with it: "This deletes Tank field, its 2 plans, crop history and 
 - Ask for permission to send alerts when the first field with a tank is saved: "Get an alert when water dates are decided?" Do not ask at first start.
 - On screens 8 and 9, estimates appear under the plan bar: "Officer estimate: 420 ha, from 3 of 8 divisions". If no sum exists, leave the line out.
 - Before saving a field, say what agrarian officers can see.
+
+## Slice 3 screens
+
+Proposed on 2026-12-29 with [ADR-019](../adr/ADR-019-market-signs.md). All figures are invented.
+
+```
++--------------------------+   +--------------------------+
+| 8  Road field        v   |   | 9  < Maize               |
+|  Maha 2027/28        v   |   |  Suits well              |
+| [! Test data: do not    ]|   |  + Buyers still look     |
+| [  use for decisions    ]|   |    for it                |
+|                          |   |                          |
+|  Maize        Suits well |   |  Buyers in District A    |
+|  + Buyers still look     |   |  2 asked for 2,000 t,    |
+|    for it                |   |  February and March      |
+|                          |   |  Less than half is       |
+|  Groundnut    Suits well |   |  covered by plans        |
+|  No market sign          |   |  [    See requests    ]  |
+|                          |   |                          |
+|  Cowpea       Suits well |   |  Planting                |
+|  - More planted than     |   |  Officers: 1,900 ha      |
+|    usual                 |   |  Usual:    2,000 ha      |
+|                          |   |  Plans cover 11%         |
+|  Chilli     Suits partly |   |                          |
+|  Market not known        |   |  Price at harvest,       |
+|                          |   |  last 3 years            |
+|  Not possible here (3) > |   |  Rs. 110 to 160 per kg   |
+|                          |   |  Not a forecast          |
++--------------------------+   +--------------------------+
+```
+
+- The list shows at most two signs for a crop. Figures are on the crop screen.
+- Every figure opens its source, date and area. "Usual" says which years it covers.
+- "Market not known" is shown in full. It never looks like a bad sign.
+- After "Share plan", the app asks once: "Tell a buyer about this harvest?" It lists the open requests for the crop and district, and "Not now". The farmer can add a link later.
+- Beside a request: "This is not a contract. The buyer sees only how much is planned."
+- If a linked request is withdrawn, the notice gives the buyer's reason and a button to choose another one.
 
 ## Checks before release
 

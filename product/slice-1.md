@@ -46,7 +46,7 @@ A farmer registers with a phone number, draws a field, sees which crops suit it 
 
 ### Climatic zone
 
-The farmer chooses wet, intermediate or dry. No confirmed digital zone map was found, so the system does not work it out from the position yet.
+The farmer chooses wet, intermediate or dry. A digital zone map exists (`C-086`), but its terms of reuse are not confirmed. [Slice 1b](slice-1b.md) proposes to suggest the zone from the place.
 
 ### Soil values
 
@@ -67,12 +67,12 @@ The crops are paddy, maize, green gram, cowpea, groundnut, chilli, big onion, to
 
 Crops with the same rating are listed in a fixed order and share a rank. If nothing suits, return an empty list and say so.
 
-Each rule cites a `verified` claim in the knowledge repository. A crop without verified rules is left out. No crop has them yet, so Slice 1 uses invented rules, and the app marks every result as test data. The rules do not consider elevation, market price or pests from nearby crops, and the app says the result is general guidance.
+Each rule cites a `verified` claim in the knowledge repository. A crop without verified rules is left out. Slice 1 uses invented rules, and the app marks every result as test data. Verified facts now exist for all nine crops, and [Slice 1b](slice-1b.md) proposes to use them. The rules do not consider elevation, market price or pests from nearby crops, and the app says the result is general guidance.
 
 ### Planting plans and totals
 
 - A season is Maha or Yala plus the year it starts. Maha 2026 runs into 2027.
-- To choose the current season, Yala is counted from April to August and Maha from September to March. These months are an assumption and need confirming with farmers.
+- To choose the current season, Yala is counted from April to August and Maha from September to March. These months are an assumption. Real planting differs by crop, so [Slice 1b](slice-1b.md) proposes a planting window for each crop.
 - Totals cover the current season and the next one.
 - A field can have several crops in one season. Together they cannot exceed its drawn area.
 - If a field is redrawn smaller and its plans no longer fit, the app asks the farmer to correct them. Until then they do not count in the totals.

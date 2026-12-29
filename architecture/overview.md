@@ -10,9 +10,23 @@ CultivOS has five deployable services ([ADR-006](../adr/ADR-006-five-deployable-
 | [field-service](../services/field-service.md) | 8082 | registry, gis | `cultivos_field` | Spring Boot, PostGIS | 1; gis 2 |
 | [ai-crop-service](../services/ai-crop-service.md) | 8083 | recommendation | `cultivos_ai_crop` | FastAPI | 1 |
 | [cultivation-service](../services/cultivation-service.md) | 8084 | cultivation, notification, resource | `cultivos_cultivation` | Spring Boot | 1; resource 2 |
-| [marketplace-service](../services/marketplace-service.md) | 8085 | market, payment | `cultivos_marketplace` | Spring Boot | 2 |
+| [marketplace-service](../services/marketplace-service.md) | 8085 | market, payment | `cultivos_marketplace` | Spring Boot | 2; market from Slice 3 is [proposed](../adr/ADR-020-buyers-in-phase-1.md) |
 
 Reporting has no service yet. Its placement is decided in Phase 3, when its data needs are known.
+
+### How they share one season
+
+The services meet in two shared objects, proposed in [ADR-018](../adr/ADR-018-season-record.md):
+
+```mermaid
+flowchart LR
+  F[field-service<br/>the field] --> A
+  A[ai-crop-service<br/>suitability, order, reasons] --> C
+  C[cultivation-service<br/>season record: plan, planted, harvested, sold] -->|area totals, covered need| M
+  M[marketplace-service<br/>buyer requests, reference data, market signs] -->|signs| A
+```
+
+A plan stays in cultivation-service until the farmer makes an offer. The other services see totals and steps.
 
 ## Repositories
 
@@ -46,7 +60,7 @@ Reporting has no service yet. Its placement is decided in Phase 3, when its data
 | Gateway | WSO2 API Manager 4.5.0 | Phase 2, after spike #34 | APISIX or Spring Cloud Gateway |
 | Maps | GeoServer | Phase 2 | QGIS Server |
 | Search | OpenSearch 3.x | Phase 2, when PostgreSQL search is not enough | PostgreSQL full-text search |
-| Government integration | WSO2 Micro Integrator 4.4.0 | Optional in Phase 3, only after CROPIX access | Apache Camel |
+| Government integration | WSO2 Micro Integrator 4.4.0 | Optional in Phase 3, only if data is exchanged with state systems | Apache Camel |
 | Model tracking and serving | MLflow, Triton | Phase 3, when a model needs them | Serve in FastAPI |
 | Edge proxy | NGINX on port 8000 | Phase 1 | Replaced by the gateway |
 | Clients | Flutter, React with TypeScript | Phase 1 onwards | None |

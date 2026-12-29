@@ -21,6 +21,8 @@ Port 8081. Modules: identity, profile, admin. See [authentication](../architectu
 | PRF-4 | Store the NIC encrypted and detect duplicates | Phase 2 |
 | IDN-12 | Require a password and an authenticator code for staff, through the portal only | Slice 2 |
 | PRF-3 | Record the officer type and assign officers to ARPA divisions, tanks or schemes | Slice 2 |
+| IDN-13 | Let a super admin set up a buyer after checking the organisation; buyers sign in to the portal like staff | Slice 3, proposed |
+| PRF-6 | Keep the organisation, type and districts of a buyer | Slice 3, proposed |
 | ADM-1 | Let a super admin manage and suspend users from an administration screen | Phase 3 |
 
-An unverified farmer can add fields and get recommendations. Selling requires verification.
+An unverified farmer can add fields, get recommendations and share plans. Orders that are paid through CultivOS require verification. The offers proposed for Slice 4 do not, because buyer and farmer meet and pay outside CultivOS.

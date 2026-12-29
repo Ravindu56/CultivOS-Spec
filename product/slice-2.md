@@ -2,7 +2,7 @@
 
 An ARPA enters crop estimates and sends a kanna decision, and every farmer under that tank gets a notice. Officers use the [web portal](../design/web-portals.md#officer-workspace-slice-2); farmers get a Notices tab in the app. Slice 2 builds on [Slice 1](slice-1.md). The technical side is in the [Slice 2 design](../architecture/slice-2-design.md).
 
-Officer needs come from one interview (`S-001`) and the project owner's choices. The survey of ARPAs may change them, mainly the estimate form and the kanna form.
+Officer needs come from one interview (`S-001`) and the project owner's choices. The survey of ARPAs may change them, mainly the estimate form and the kanna form. ARPAs count paddy field by field (`C-112`); for other crops, Agriculture Instructors often make their own estimates (`C-111`). The survey has to show which crops an ARPA can really report.
 
 ## Flow
 
@@ -88,6 +88,24 @@ Officer needs come from one interview (`S-001`) and the project owner's choices.
 | S2-20 | Main officer tasks work at 360 px wide, by keyboard alone, and in three languages |
 
 Use invented people, areas and decisions only.
+
+## Proposed additions, 2026-12-29
+
+These wait for [question 42](../open-questions.md#decisions-for-the-new-direction). The official form of a kanna meeting holds more than Slice 2 records (`C-123`, `C-127`), and the meeting's rules bind every farmer in the area (`C-128`).
+
+- A decision can hold the area and the age of the variety for each agreed crop. Both are optional. This gives planned areas before planting.
+- A decision can also belong to a rain-fed tract, because these need a meeting too (`C-125`). A tract is chosen in the same list as a tank or scheme.
+- After a decision is sent, crops that the meeting did not agree on move to "Not possible here" for paddy land under that tank, scheme or tract. The reason names the meeting and its date.
+- Highland is not affected. A decision that names no crop changes nothing.
+
+| ID | Test |
+|---|---|
+| S2-21 | The area and variety age of each agreed crop are saved, sent and shown to farmers |
+| S2-22 | A decision for a rain-fed tract reaches the farmers with fields in it |
+| S2-23 | After a decision for paddy only, a paddy field under the tank gets paddy only, with the reason; highland beside it keeps its crops |
+| S2-24 | A correction that adds green gram brings it back in the next recommendation |
+
+The design and the API contract change once this is decided. Nothing in the agreed part depends on it.
 
 ## Not included
 
