@@ -1,6 +1,6 @@
 # Mobile app UX
 
-**Status:** Draft, 2026-12-28. For farmers, on Android. Shared rules are in [UI and UX design](README.md). Technical choices are in [mobile app architecture](../architecture/mobile-app.md). Screen numbers match that document.
+**Status:** Draft, 2026-12-28; changed 2026-12-29. The farmer workspace of the [one app](../adr/ADR-021-one-app-for-every-user.md), mainly on Android. The [other workspaces](web-portals.md) have their own document. Shared rules are in [UI and UX design](README.md). Technical choices are in [mobile app architecture](../architecture/mobile-app.md). Screen numbers match that document.
 
 ## Structure
 
@@ -115,7 +115,7 @@ This is the main screen. It puts suitability beside what others plan.
 
 All figures are invented.
 
-- Order crops by suitability, as the API returns them. Do not order by how much others plant, because that would look like a recommendation. [Slice 3](#slice-3-screens) proposes market signs that order crops inside one suitability level.
+- Order crops by suitability, as the API returns them. Do not order by how much others plant, because that would look like a recommendation. [Slice 3](#slice-3-screens) adds market signs that order crops inside one suitability level.
 - "Not suited" lists the crops the rules removed, with their area totals. A farmer may still want the figures or may choose to plant one.
 - If the field has no tank, start with the agrarian area.
 - If nobody has shared plans, say "No plans shared in this area yet" and offer the next larger area.
@@ -168,8 +168,9 @@ List what goes with it: "This deletes Tank field, its 2 plans, crop history and 
 
 | Slice | Added | Main UX point |
 |---|---|---|
+| 1b | Drainage, water source for each season, permission note, planting window; planting month in a plan | Ask the month with one tap and let the farmer skip it |
 | 2 | Notices tab; current kanna decision on the field and season screens; officer estimates beside plans | See [Slice 2 screens](#slice-2-screens) |
-| 3 | Market signs beside suitability; buyers' requests; link a plan to a request | See [Slice 3 screens](#slice-3-screens) |
+| 3 | Market signs beside suitability; buyers' requests; usual amounts of traders; link a plan to a request | See [Slice 3 screens](#slice-3-screens) |
 | 4 | Offer the harvest, agree on a sale, record amount, price and problems | Say before the offer that the buyer will see the name and phone number. Three short questions with one button to skip each |
 | 5 | Tasks and offline use | Show "Saved on this phone" and "Sent". If two changes conflict, show both and let the farmer choose |
 | Phase 2 | Verification and selling | Explain why the identity number is needed before asking for it |
@@ -202,7 +203,7 @@ List what goes with it: "This deletes Tank field, its 2 plans, crop history and 
 
 ## Slice 3 screens
 
-Proposed on 2026-12-29 with [ADR-019](../adr/ADR-019-market-signs.md). All figures are invented.
+Agreed on 2026-12-29 ([ADR-019](../adr/ADR-019-market-signs.md)). The same screens serve all nine crops. All figures are invented.
 
 ```
 +--------------------------+   +--------------------------+
@@ -227,6 +228,31 @@ Proposed on 2026-12-29 with [ADR-019](../adr/ADR-019-market-signs.md). All figur
 |                          |   |  last 3 years            |
 |  Not possible here (3) > |   |  Rs. 110 to 160 per kg   |
 |                          |   |  Not a forecast          |
++--------------------------+   +--------------------------+
+```
+
+For a crop that is [compared by month](../product/how-it-decides.md#one-rule-for-every-crop), the crop screen lists its harvest months:
+
+```
++--------------------------+   +--------------------------+
+| 9  < Tomato              |   | 14 < Traders             |
+|  Suits well              |   |  Market A, August        |
+|  Depends on the month    |   |                          |
+|                          |   |  Together they usually   |
+|  Harvest in              |   |  take 90 tonnes of       |
+|  July                    |   |  tomato a week.          |
+|  - More planted than     |   |                          |
+|    usual                 |   |  Trader A                |
+|                          |   |  Trader B                |
+|  August                  |   |  Trader C                |
+|  No market sign          |   |  Trader D                |
+|                          |   |                          |
+|  September               |   |  This is no promise to   |
+|  + Buyers still look     |   |  buy. Nobody sees how    |
+|    for it                |   |  much one trader takes.  |
+|                          |   |                          |
+|  [ Traders near here  >] |   |                          |
+|  [   Plan this crop    ] |   |                          |
 +--------------------------+   +--------------------------+
 ```
 

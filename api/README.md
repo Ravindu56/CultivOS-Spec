@@ -17,4 +17,4 @@ All services return errors in the same shape: `status`, `message`, `errors` and 
 
 Operations tagged `Slice 2` are not needed for Slice 1. They change nothing that Slice 1 uses.
 
-Slices 1b and 3 are proposed and have no contract yet. marketplace-service gets its file with the Slice 3 design.
+Slices 1b and 3 have no contract yet, and the Slice 2 operations do not hold the [additions of 29 December 2026](../product/slice-2.md#additions-2026-12-29). marketplace-service gets its file with the Slice 3 design.

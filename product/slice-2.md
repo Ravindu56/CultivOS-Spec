@@ -1,6 +1,6 @@
 # Slice 2: officer tools
 
-An ARPA enters crop estimates and sends a kanna decision, and every farmer under that tank gets a notice. Officers use the [web portal](../design/web-portals.md#officer-workspace-slice-2); farmers get a Notices tab in the app. Slice 2 builds on [Slice 1](slice-1.md). The technical side is in the [Slice 2 design](../architecture/slice-2-design.md).
+An ARPA enters crop estimates and sends a kanna decision, and every farmer under that tank gets a notice. Officers use the [officer workspace](../design/web-portals.md#officer-workspace-slice-2) of the app, on a phone or in a browser. Farmers get a Notices tab. Slice 2 builds on [Slice 1](slice-1.md). The technical side is in the [Slice 2 design](../architecture/slice-2-design.md).
 
 Officer needs come from one interview (`S-001`) and the project owner's choices. The survey of ARPAs may change them, mainly the estimate form and the kanna form. ARPAs count paddy field by field (`C-112`); for other crops, Agriculture Instructors often make their own estimates (`C-111`). The survey has to show which crops an ARPA can really report.
 
@@ -24,8 +24,8 @@ Officer needs come from one interview (`S-001`) and the project owner's choices.
 
 ### Staff sign-in
 
-- Staff sign in to the portal with a password and a code from an authenticator app. Farmers keep using SMS codes ([ADR-016](../adr/ADR-016-staff-sign-in.md)).
-- A person who is both farmer and officer has one account. Officer tools work only after the staff sign-in, never through the app's SMS sign-in.
+- The officer and administration workspaces ask for a password and a code from an authenticator app. Farmers keep using SMS codes ([ADR-016](../adr/ADR-016-staff-sign-in.md), [ADR-021](../adr/ADR-021-one-app-for-every-user.md)).
+- A person who is both farmer and officer has one account. Officer tools work only after the staff sign-in, never with the SMS sign-in alone.
 - A lost authenticator is reset by a super admin after checking the person. The reset is recorded.
 
 ### Crop estimates
@@ -35,13 +35,13 @@ Officer needs come from one interview (`S-001`) and the project owner's choices.
 - The crops are the nine from Slice 1.
 - Farmers never see a single division's estimate. They see sums for the agrarian area, district and country, when at least two divisions have an estimate for that crop. The screen says how many divisions are included, for example "from 3 of 8 divisions".
 - Estimates and farmer plans are never added together or compared as right and wrong. The same land may be in both.
-- The portal marks an estimate as old after 30 days, but still uses it.
+- The app marks an estimate as old after 30 days, but still uses it.
 
 ### Kanna decisions
 
 - One current decision for each tank or scheme and season. It has a meeting date, first and last water dates, agreed crops and a note. Only the meeting date is required, because not every meeting settles everything.
 - The last water date cannot be before the first.
-- An assigned ARPA can save a draft and send it alone. Before sending, the portal shows the message in each language.
+- An assigned ARPA can save a draft and send it alone. Before sending, the app shows the message in each language.
 - A sent decision cannot be deleted or recalled. A correction is a new revision with a reason. Farmers get a new notice marked "Changed", and old revisions stay visible to officers.
 - The note is sent as written and is not translated. The officer can write it in one, two or three languages. A farmer whose language is missing sees the original, marked with its language.
 - At most five sends a day for one tank or scheme, to limit damage from a mistake or a stolen account.
@@ -67,7 +67,7 @@ Officer needs come from one interview (`S-001`) and the project owner's choices.
 | ID | Test |
 |---|---|
 | S2-1 | A super admin makes a user an ARPA with two divisions; that person sets up a password and authenticator, and sees only those divisions |
-| S2-2 | An officer signed in through the farmer app gets 403 from every officer endpoint |
+| S2-2 | An officer who signed in only with an SMS code gets 403 from every officer endpoint |
 | S2-3 | An officer gets 404 for a division, tank or field outside their areas |
 | S2-4 | Access to a removed area ends within one minute, and the officer's earlier records remain |
 | S2-5 | Saving estimates with one crop empty and one at zero returns them unchanged |
@@ -89,14 +89,15 @@ Officer needs come from one interview (`S-001`) and the project owner's choices.
 
 Use invented people, areas and decisions only.
 
-## Proposed additions, 2026-12-29
+## Additions, 2026-12-29
 
-These wait for [question 42](../open-questions.md#decisions-for-the-new-direction). The official form of a kanna meeting holds more than Slice 2 records (`C-123`, `C-127`), and the meeting's rules bind every farmer in the area (`C-128`).
+The project owner agreed to these ([questions 42, 47 and 50](../open-questions.md#decisions-for-the-new-direction)). The official form of a kanna meeting holds more than Slice 2 records (`C-123`, `C-127`), and the meeting's rules bind every farmer in the area (`C-128`).
 
 - A decision can hold the area and the age of the variety for each agreed crop. Both are optional. This gives planned areas before planting.
 - A decision can also belong to a rain-fed tract, because these need a meeting too (`C-125`). A tract is chosen in the same list as a tank or scheme.
 - After a decision is sent, crops that the meeting did not agree on move to "Not possible here" for paddy land under that tank, scheme or tract. The reason names the meeting and its date.
 - Highland is not affected. A decision that names no crop changes nothing.
+- For a crop [compared by month](how-it-decides.md#one-rule-for-every-crop), now only tomato, an estimate has one figure for each planting month.
 
 | ID | Test |
 |---|---|
@@ -104,8 +105,10 @@ These wait for [question 42](../open-questions.md#decisions-for-the-new-directio
 | S2-22 | A decision for a rain-fed tract reaches the farmers with fields in it |
 | S2-23 | After a decision for paddy only, a paddy field under the tank gets paddy only, with the reason; highland beside it keeps its crops |
 | S2-24 | A correction that adds green gram brings it back in the next recommendation |
+| S2-25 | Tomato estimates for two planting months are saved and shown separately, and add up to the season |
+| S2-26 | A person who is already signed in with an SMS code still has to enter the password and the authenticator code to open the officer workspace |
 
-The design and the API contract change once this is decided. Nothing in the agreed part depends on it.
+The technical design and the API contract get these additions before Slice 2 is built.
 
 ## Not included
 

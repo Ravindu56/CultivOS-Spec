@@ -1,6 +1,6 @@
 # ADR-018: One Season Record from Plan to Sale
 
-**Status:** Proposed · **Date:** 2026-12-29
+**Status:** Accepted · **Date:** 2026-12-29
 
 ## Context
 

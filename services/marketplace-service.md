@@ -1,12 +1,13 @@
 # marketplace-service
 
-Port 8085. Modules: market, payment. No code yet. [ADR-020](../adr/ADR-020-buyers-in-phase-1.md) proposes to start the market module in [Slice 3](../product/slice-3.md). The payment module follows in Phase 2.
+Port 8085. Modules: market, payment. No code yet. The market module starts in [Slice 3](../product/slice-3.md) ([ADR-020](../adr/ADR-020-buyers-in-phase-1.md)). The payment module follows in Phase 2.
 
 | ID | Requirement | When |
 |---|---|---|
-| MKT-6 | Let a buyer state a need before the season: crop, amount, districts, months, quality and price terms | Slice 3 |
+| MKT-6 | Let a buyer make a firm request before the season: crop, amount, districts, months, quality and price terms | Slice 3 |
+| MKT-13 | Let a trader give a usual weekly amount for each crop, month and market. Show only the market total, from three traders on, with their names | Slice 3 |
 | MKT-7 | Keep reference data with source and date: usual area and yield, prices, cost and return, national need, import and price rules, season outlook | Slice 3 |
-| MKT-8 | Work out the market signs for each crop, season and district every night | Slice 3 |
+| MKT-8 | Work out the market signs for each crop and district every night, by season or by harvest month as the crop's setting says | Slice 3 |
 | MKT-9 | Show farmers, officers and buyers the same totals from the same moment | Slice 3 |
 | MKT-10 | Replay the signs of past seasons and report how often each was right | Slice 3 |
 | MKT-11 | Let a farmer offer a harvest to a buyer, and record the agreed sale without handling money | Slice 4 |
@@ -20,6 +21,10 @@ Port 8085. Modules: market, payment. No code yet. [ADR-020](../adr/ADR-020-buyer
 | PAY-2 | Keep an append-only record of payment status and provider references | Phase 2 |
 | PAY-3 | Handle repeated provider callbacks without recording a payment twice | Phase 2 |
 | PAY-4 | Publish `payment.completed` | Phase 2 |
+
+## What it must not show
+
+- The usual amount of a single trader, to anyone but that trader.
 
 ## What it must not hold
 
