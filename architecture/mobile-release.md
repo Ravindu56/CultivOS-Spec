@@ -8,8 +8,10 @@ How `CultivOS-Mobile` is built, signed, updated and watched. Installed apps stay
 |---|---|---|---|
 | Debug | `http://localhost` through `adb reverse` | Debug key | The developer |
 | Release | One HTTPS address, set at build time | Upload key | Nobody until a hosted environment exists |
+| Browser version | The address it is served from, under `/app/` | Not signed | Anyone without the Android app, mainly officers and buyers |
 
 - Only debug builds may use plain HTTP, and only to `localhost`.
+- The browser version is released together with the services. A reload always gives the newest one, so the update rules below are only for Android.
 - The proposed application ID is `org.cultivos.app`. It cannot change after the first store release, so confirm it before then. Debug builds add `.debug`, so both can be installed. The identity provider needs a redirect address for each.
 - The map key and server address are build settings, never committed. Anyone can extract them from an app, so the map key must be limited at the provider.
 

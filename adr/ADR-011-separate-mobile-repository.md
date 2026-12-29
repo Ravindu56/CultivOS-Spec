@@ -1,6 +1,6 @@
 # ADR-011: Separate Mobile Repository
 
-**Status:** Accepted · **Date:** 2026-12-28 · **Amends:** ADR-000
+**Status:** Accepted, amended by [ADR-021](ADR-021-one-app-for-every-user.md) · **Date:** 2026-12-28 · **Amends:** ADR-000
 
 ## Context
 
