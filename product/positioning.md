@@ -38,7 +38,7 @@ Planting is not the only cause. Rice imports added to the surplus (`S-105`), and
 |---|---|---|---|
 | CROPIX, Croplook and the crop forecast | State | Targets and planted areas by district, harvest forecasts, vegetable advice (`C-114`, `C-117`, `C-187`) | Farmers' own plans, before planting, for a tank or village. We show its public figures as a reference |
 | GeoGoviya | State | Register of farmers and land parcels (`C-119`) | We do not build another register |
-| Maize Stock | State | Maize stocks, and demand shown to farmers in advance (`C-231`) | More crops, joined to the farmer's own field and plan. If maize comes first, agree early who shows what |
+| Maize Stock | State | Maize stocks, and demand shown to farmers in advance (`C-231`) | More crops, joined to the farmer's own field and plan. Agree early who shows what for maize |
 | Platform at agrarian service centres | State, pilot in five districts in 2027 (`C-122`) | Information at the centres | Offer plans and kanna decisions to it. Talk to the Department before our pilot |
 | Govi Mithuru, Yaya Agro | Phone companies | Advice for the growing crop; Yaya Agro also has weather, a chatbot and a marketplace (`C-168`, `C-230`) | We start before planting and leave growing advice to them |
 | Govipola, Helaviru | Companies | Sale of produce. Govipola also matches it with buyers' requests (`C-228`, `C-229`) | They trade produce. We found no planting plans or kanna decisions in them |
@@ -76,8 +76,10 @@ Say "we did not find one". Do not say that none exists.
 | How do you decide what to recommend? | Four questions in order: may it be grown here, how well does it suit, will somebody buy it, what can go wrong | [The four questions](how-it-decides.md#4-the-four-questions) |
 | Where does the market come in? | It orders crops that suit a field equally well. It never lifts a crop above one that suits better | [The order](how-it-decides.md#5-the-order) |
 | What if everybody follows the advice? | The sign for a crop goes away as plans cover the need | [Keeping everybody from moving](how-it-decides.md#7-keeping-everybody-from-moving-to-the-same-crop) |
+| Which crops? | Paddy, maize, green gram, cowpea, groundnut, chilli, big onion, tomato and sesame, all with the same rules | [One rule](how-it-decides.md#one-rule-for-every-crop) |
 | Is it AI? | Not today. Written rules with a source, so an agronomist can check them | [Claims](#claims-we-must-not-make) |
 | Does it work? | The services for the first slice run with invented data. Nothing is proven with farmers yet | [Roadmap](roadmap.md) |
+| Who pays for it? | Nobody during the pilot. The answer comes after it | [Question 56](../open-questions.md#later) |
 
 ## What CultivOS does not do
 

@@ -1,6 +1,6 @@
 # Business analysis, 2026-12-29
 
-> This analysis needs ten [decisions](../open-questions.md#decisions-for-the-new-direction), which are still open. The specs already use the proposed answers.
+> The project owner answered the open questions on 29 December 2026. [Decisions](#decisions) lists where the answer differs from the proposal. The specs follow the answers.
 
 ## Conclusion
 
@@ -62,6 +62,19 @@ Wants and worries without a claim ID are our assumptions.
 
 **Proposed: B.** It keeps everything that is built, and A is part of it. C stays possible in Phase 2 on the same record.
 
+## Decisions
+
+The project owner chose B. Most [answers](../open-questions.md#decisions-for-the-new-direction) follow the proposal. These differ or are new:
+
+| Topic | Proposed | Decided |
+|---|---|---|
+| Crops of the market part | Maize first | All nine, with the same rules. Traders of tomato are the first buyers to ask |
+| Period | Season | Harvest month for tomato, season for the others |
+| What a buyer enters | A firm request | Also a usual weekly amount, for traders who never order ahead |
+| Clients | An app for farmers and a web portal for the others | One app for everyone |
+| Sign-in of buyers | Password and authenticator code | SMS code |
+| Who pays | Buyers, a yearly fee after the pilot | Decided after the pilot |
+
 ## What changes
 
 | Before | After | Where |
@@ -71,19 +84,21 @@ Wants and worries without a claim ID are our assumptions.
 | Numbers without a reading (ADR-012) | Two market signs that order equally suitable crops | [ADR-019](../adr/ADR-019-market-signs.md) |
 | Slice 3: prices and weather | Slice 3: buyers' needs and market signs; prices and weather as notes | [Slice 3](../product/slice-3.md) |
 | Slice 4: harvest and learning | Slice 4: harvest and sale | [Roadmap](../product/roadmap.md#slice-4-harvest-and-sale) |
+| An app for farmers and a React portal for the others | One Flutter app with a workspace for each user | [ADR-021](../adr/ADR-021-one-app-for-every-user.md) |
 | Invented rules until sources exist | Slice 1b with official guidance for nine crops | [Slice 1b](../product/slice-1b.md) |
-| Kanna decision: dates and crops | Also area and variety age, and it limits the crops | [Slice 2](../product/slice-2.md#proposed-additions-2026-12-29) |
+| Kanna decision: dates and crops | Also area and variety age, and it limits the crops | [Slice 2](../product/slice-2.md#additions-2026-12-29) |
 | Buyers and marketplace-service in Phase 2 | The market module and invited buyers in Slice 3 | [ADR-020](../adr/ADR-020-buyers-in-phase-1.md) |
 
-Unchanged: five services, the technology, the privacy rules, no customer money, invented data until the pilot gate.
+Unchanged: five services and their technology, the privacy rules, no customer money, invented data until the pilot gate.
 
 ## From need to requirement
 
 | Need | Requirements | Tests |
 |---|---|---|
 | Know what may be grown here | AIC-13 to AIC-16, FLD-14 to FLD-16 | S1B-1 to S1B-10, S2-23 |
+| See the right month, not only the season | AIC-19, CUL-15 | S1B-11, S1B-12, S2-25, S3-23, S3-24 |
 | Know what others plant | CUL-1, CUL-7, CUL-8, CUL-11 | S1-13 to S1-15, S1-22, S2-21, S2-22 |
-| Know what buyers need | MKT-6, IDN-13, PRF-6 | S3-1 to S3-4, S3-8 to S3-10 |
+| Know what buyers need | MKT-6, MKT-13, IDN-13, PRF-6 | S3-1 to S3-4, S3-8 to S3-10, S3-21, S3-22, S3-25 |
 | Get one clear answer with reasons | AIC-17, AIC-18, MKT-8 | S3-11 to S3-16, S3-19 |
 | Trust the figures | MKT-7, MKT-10 | S3-17, S3-20 |
 | Be treated fairly beside buyers | MKT-9, CUL-12 | S3-3 to S3-7, S3-18 |
@@ -116,6 +131,8 @@ Measure from the first pilot season. Targets are set with the pilot partners.
 | Everybody follows the same sign | Signs change every night, and requests close when covered |
 | The state builds the same for service centres | Talk to the Department early, use the national codes, offer the data |
 | Wrong reference areas | One source for each series, always named; replay before use |
+| State figures for the present season are not public (`C-239`) | Show them as the usual area only. Ask the Department of Agriculture for current ones |
+| One app has to serve a weak phone and an office computer | Test the officer screens in a browser early; load each workspace separately |
 | Scope grows | A feature must create, move or read the season record or a buyer request |
 
 ## Assumptions to test
@@ -130,6 +147,6 @@ The survey forms in the knowledge repository cover 1 and 3 in part. There is no 
 ## Limits
 
 - Most claims have one source. The most detailed study of farm trade is from 2013.
-- The market signs were not replayed on past seasons. Open tomato prices for enough markets start in June 2023, which is too short to show how planted area moves the price.
+- The market signs were not replayed on past seasons. A first test with 28 months of prices points the right way for tomato but is weak (`C-238`). Maize, groundnut, big onion and sesame have no open prices at all.
 - The model behind ADR-019 uses assumed behaviour.
 - Two older planning pages outside this repository still describe 12 services. They were not changed.
