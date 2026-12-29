@@ -12,7 +12,7 @@ The project owner took these decisions on 29 December 2026, after the [business 
 | 37 | Where does the first chain end? | At a recorded sale that is paid outside CultivOS, without an identity check of the farmer | It proves the idea without a payment provider |
 | 38 | What do buyers see? | The same totals as farmers, from the same moment. A name and phone number only after the farmer makes an offer | Buyers with better information could push prices down |
 | 39 | Who is the pitch for first, and who pays? | The Department of Agrarian Development and farmer organisations. Who pays is decided after the pilot, see question 56 | They hold the tanks, the kanna meetings and the trust |
-| 40 | May we use the public CROPIX figures now? | Yes, read-only, with source and date. Ask the Department of Agriculture before the pilot | They fill the screen before many farmers join |
+| 40 | May we use the public CROPIX figures now? | Yes, read-only, with source and date. Ask the Department of Agriculture before the pilot | They fill the screen before many farmers join. For the usual area of a district, see question 57 |
 | 41 | In which order are the next slices built? | 1, 1b, 2, 3, 4, 5. [Roadmap](product/roadmap.md) | Real rules are small and ready. Slice 2 builds the workspaces that buyers need as well |
 | 42 | Does a kanna decision limit the crops? | Yes, for paddy land under that tank. The decision also records the area for each crop. [Slice 2](product/slice-2.md#additions-2026-12-29) | Its rules bind every farmer there (`C-128`) |
 | 43 | How do prices get in before a data owner agrees? | Open data up to September 2025 (`S-075`). After that, an administrator types in published prices each month, with source and date | It works at once, and no website is read automatically |
@@ -58,8 +58,9 @@ The [OpenStreetMap tile policy](https://operations.osmfoundation.org/policies/ti
 | 46 | Who keeps the reference figures up to date after the launch? | Pilot | One named person, once a month |
 | 53 | How long does each crop take from planting to harvest? | Slice 1b, change 8 | Found only for big onion: 85 to 100 days after transplanting. Ask the Department of Agriculture. Until then the farmer chooses the harvest month |
 | 54 | Which economic centre and district start the pilot? | Pilot | Dambulla, the largest centre (`S-101`) |
-| 55 | Will the Department of Agriculture share the planted areas of the present season? The public figures end with Maha 2025/26 (`C-239`). | Market signs with real figures | Ask together with question 40 |
+| 55 | Will the Department of Agriculture share the planted areas of the present season, and areas by month for each district? The public figures end with Maha 2025/26 (`C-239`) and give months only for the whole country (`C-241`). | Minus sign with real figures; tomato by month | Ask together with question 40 |
 | 56 | Who pays after the pilot? | After the pilot | A yearly fee for buyers; free for farmers and officers |
+| 57 | May we use the tables of the District Statistical Handbooks? They give the usual area and yield of all nine crops for every district (`C-240`), but the site reserves all rights (`S-121`). | Market signs with real figures | Ask the Department of Census and Statistics, and name it beside every figure |
 
 ## Resolved on 2026-12-28
 

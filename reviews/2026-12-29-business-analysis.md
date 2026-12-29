@@ -131,7 +131,7 @@ Measure from the first pilot season. Targets are set with the pilot partners.
 | Everybody follows the same sign | Signs change every night, and requests close when covered |
 | The state builds the same for service centres | Talk to the Department early, use the national codes, offer the data |
 | Wrong reference areas | One source for each series, always named; replay before use |
-| State figures for the present season are not public (`C-239`) | Show them as the usual area only. Ask the Department of Agriculture for current ones |
+| State figures for the present season are not public (`C-239`), nor areas by month for a district (`C-241`) | Use the handbooks for the usual area (`C-240`). Ask the Department of Agriculture for the rest |
 | One app has to serve a weak phone and an office computer | Test the officer screens in a browser early; load each workspace separately |
 | Scope grows | A feature must create, move or read the season record or a buyer request |
 

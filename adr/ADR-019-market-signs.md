@@ -30,7 +30,7 @@ The rest of ADR-012 stays: totals under five farmers are hidden, and estimates a
 ## Consequences
 
 - A small [model](../architecture/checks/market_signs.py) with assumed behaviour supports the choice. With 60% of farmers following, a single warning raised the wrongly planted area from 65% to 110% of the need, while signs that change every night lowered it to 28%. With 10% following, the signs changed little, and with 30% they changed nothing when buyers stated far more than those farmers could supply.
-- The signs need a usual area for each crop and district, and buyers who state needs. Without them the app shows "Market not known".
+- The signs need a usual area for each crop and district, and buyers who state needs. Without them the app shows "Market not known". The District Statistical Handbooks hold the usual area of all nine crops by season (`C-240`), but no public source was found that has it by month; CROPIX gives months only for the whole country (`C-241`). Until then, the minus sign of tomato compares the season.
 - A first test with public figures points the right way but is weak: tomato was cheaper two to three months after planting far above usual (`C-238`).
 - The public CROPIX figures show what is usual, not what is planted now (`C-239`). Until the Department of Agriculture shares current ones, the minus sign depends on farmers' plans and officers' estimates.
 - The limits of 20% and 90% are guesses. A replay of past seasons has to confirm them before real farmers see an order made with signs.

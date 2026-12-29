@@ -5,7 +5,7 @@ Port 8085. Modules: market, payment. No code yet. The market module starts in [S
 | ID | Requirement | When |
 |---|---|---|
 | MKT-6 | Let a buyer make a firm request before the season: crop, amount, districts, months, quality and price terms | Slice 3 |
-| MKT-13 | Let a trader give a usual weekly amount for each crop, month and market. Show only the market total, from three traders on, with their names | Slice 3 |
+| MKT-13 | Let a trader give a usual weekly amount for each crop, month and market. Show only the market total and the names, from three traders on, and renew both only after three new or changed amounts | Slice 3 |
 | MKT-7 | Keep reference data with source and date: usual area and yield, prices, cost and return, national need, import and price rules, season outlook | Slice 3 |
 | MKT-8 | Work out the market signs for each crop and district every night, by season or by harvest month as the crop's setting says | Slice 3 |
 | MKT-9 | Show farmers, officers and buyers the same totals from the same moment | Slice 3 |

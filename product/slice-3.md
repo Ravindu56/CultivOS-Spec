@@ -33,7 +33,7 @@ It replaces the earlier "Prices and weather" slice. Prices alone say too little 
 | Takes linked plans | Yes | No |
 | Market sign | Can give a plus | None |
 
-A market total appears when at least three traders gave an amount for that crop and month. With two, each could work out the other's figure.
+A market total appears when at least three traders gave an amount for that crop and month. With two, each could work out the other's figure. The total and the list of names are renewed only after three new or changed amounts. Otherwise a new name beside a higher total would show what that trader takes.
 
 ### Firm requests
 
@@ -65,9 +65,10 @@ These are steps and not figures, so that nobody can work out one farmer's harves
 ### By season or by month
 
 - Plans, estimates, usual areas and requests are compared for the same season. For a crop compared by month, now only tomato, they are compared for the same harvest month.
-- Officers' estimates and usual areas are known by planting month. The growing time of the crop turns them into harvest months. While it is missing, they are compared by planting month, and the screen says so.
+- The usual area of a district is public for a season (`C-240`). For a month, only figures for the whole country were found (`C-241`). Until a district has its own, the minus sign of tomato compares the season and stands beside every month. The screen says "compared for the whole season". The plus sign works by month from the start.
+- Monthly figures can come from the Department of Agriculture ([question 55](../open-questions.md#later)), or from officers' estimates of earlier seasons, which hold the planting month from Slice 2 on. The growing time of the crop turns planting months into harvest months.
 - In the list, such a crop shows a sign only when all its harvest months have the same one. Otherwise it says "Depends on the month". Its own screen shows every month.
-- The rule of five farmers applies to each month. A month that is too small to show also hides the season total if it could be worked out from it.
+- The rule of five farmers applies to each month. If a hidden month could be worked out from the season total and the other months, one more figure is hidden.
 - The period is a setting of the crop, not a part of the code.
 
 ### Market signs
@@ -82,8 +83,9 @@ These are steps and not figures, so that nobody can work out one farmer's harves
 
 - An administrator enters or imports usual areas and yields, price ranges, cost and return, national need and target, import and price rules, and the season outlook.
 - Each entry has a source, a date, a district or "country", and a unit.
-- The usual area is the average of the same season in the last three years, from one source. Sources differ widely: for big onion in Yala 2025 three of them give 1,121 to 2,861 hectares (`C-093`).
-- CROPIX figures are read-only and carry the name "CROPIX" and their date. They end with Maha 2025/26 (`C-239`), so they serve only as the usual area.
+- The usual area is the average of the same season in the last three years, from one source. The District Statistical Handbooks serve all nine crops and all 25 districts (`C-240`). They need permission before real use ([question 57](../open-questions.md#later)). Sources differ widely: for big onion in Yala 2025 three of them give 1,121 to 2,861 hectares (`C-093`).
+- An import compares each yield with the usual one of the country and asks for a check when it is far off. Some handbook tables give kilograms under the heading tonnes (`C-242`).
+- CROPIX figures are read-only and carry the name "CROPIX" and their date. They end with Maha 2025/26 (`C-239`) and show the whole country, so they serve as background.
 - Prices come from open data up to September 2025 (`S-075`). After that an administrator types in published prices once a month.
 - Nothing is collected automatically from a website whose owner has not agreed.
 
@@ -106,7 +108,7 @@ These are steps and not figures, so that nobody can work out one farmer's harves
 ## Before real farmers see it
 
 1. **Replay:** work out the signs for at least two past seasons from public figures, and compare them with the prices that followed. Write down how often each sign was right, next to "the same as last year". A sign that is not better stays as information and does not change the order. A first test for tomato points the right way but is weak (`C-238`).
-2. **Real figures for each crop:** usual areas for three seasons, prices that may be used, and at least one buyer who has agreed to enter real needs. A crop without them says "Market not known". Traders of tomato at an economic centre are asked first.
+2. **Real figures for each crop:** permission to use the usual areas of the pilot district, prices that may be used, and at least one buyer who has agreed to enter real needs. A crop without them says "Market not known". Traders of tomato at an economic centre are asked first.
 3. **Legal advice** on requests, links and price terms.
 
 Until then the slice uses invented buyers and figures, with the test data banner.
@@ -131,15 +133,18 @@ Until then the slice uses invented buyers and figures, with the test data banner
 | S3-14 | Without requests and usual areas, the order is the same as in Slice 1 and the app shows "Market not known" |
 | S3-15 | With marketplace-service down, the recommendation arrives and names the missing part |
 | S3-16 | A higher price last season does not change the order |
-| S3-17 | A reference figure without a source or a date is refused |
+| S3-17 | A reference figure without a source or a date is refused. A yield in kilograms instead of tonnes asks for a check |
 | S3-18 | Farmer, officer and buyer see the same total for one district and crop on the same day |
 | S3-19 | No screen says "avoid", "best" or "guaranteed", in three languages |
 | S3-20 | One command replays the signs of past seasons and prints how often each was right |
-| S3-21 | Two traders of a market give no total. A third makes it appear, and no single amount is shown anywhere |
+| S3-21 | Two traders of a market give no total. A third makes it appear, and nobody but its owner sees a single amount |
 | S3-22 | A usual amount gives no sign and takes no linked plan |
 | S3-23 | Tomato with a minus for July and a plus for September says "Depends on the month" in the list and shows both on its own screen |
 | S3-24 | Changing the period of a crop from season to month needs only a setting |
 | S3-25 | A trader signs in with an SMS code, sees only the buyer workspace and gets 403 from every officer endpoint |
+| S3-26 | After a market total is shown, a fourth trader changes neither the total nor the names. Two more new or changed amounts renew both |
+| S3-27 | Without usual areas by month, the minus sign of tomato says "compared for the whole season" |
+| S3-28 | A hidden month cannot be worked out from the season total and the other months |
 
 ## Demo data
 

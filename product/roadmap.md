@@ -45,7 +45,7 @@ Trained models, reporting and administration. Exchanging data with state systems
 
 CROPIX offers public figures without a key. CultivOS may import them as reference data from Slice 3, with source and date. No feature may stop working when CROPIX is unavailable, and calls that return registered farmers are never used.
 
-The public figures end with Maha 2025/26 (`C-239`). They show what is usual, not what is planted now. Current figures need an agreement with the Department of Agriculture.
+The public CROPIX figures end with Maha 2025/26 (`C-239`), and give months only for the whole country (`C-241`). Current figures need an agreement with the Department of Agriculture. The usual area of a district comes from the District Statistical Handbooks, which cover all nine crops and all 25 districts (`C-240`). Reuse needs the consent of the Department of Census and Statistics.
 
 ## Pilot gate
 

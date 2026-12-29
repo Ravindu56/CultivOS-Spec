@@ -143,6 +143,7 @@ For traders who buy without an order.
 - An empty box means "not said", and zero means "nothing". They are never mixed up.
 - "Copy from last season" fills the table, so that a trader needs one minute.
 - Until three traders have given an amount, the page says "The market total appears when three traders have answered".
+- After saving, the page says "Your amount is counted when the total is next renewed", because a new total waits for three changes.
 
 ### Orders, Phase 2
 

@@ -40,14 +40,15 @@ flowchart LR
 | Data | Possible source | Used for |
 |---|---|---|
 | Crop rules | Department of Agriculture, through the knowledge repository | Questions 1 and 2 |
-| Usual area and yield by district and season; usual area by month for the country | CROPIX public figures, AgStat | Coverage, expected harvest, question 3 |
+| Usual area and yield by district and season | District Statistical Handbooks, all nine crops (`C-240`) | Coverage, expected harvest, question 3 |
+| Usual area by month, for the whole country only | CROPIX public figures (`C-241`) | Background for crops compared by month |
 | National need and target | Crop Production Programme; printed for paddy only so far (`C-214`) | Question 3 |
 | Usual price range for each month | Open data up to September 2025 (`S-075`), then published prices typed in each month | Information only |
 | Usual cost and return | Cost studies | Information only |
 | Import and price rules | Gazettes, Cabinet decisions | Information only |
 | Season outlook | Department of Meteorology | Question 4 |
 
-The public CROPIX figures end with Maha 2025/26 (`C-239`). They show what is usual, not what is planted now.
+These figures show what is usual, not what is planted now. The public CROPIX figures end with Maha 2025/26 (`C-239`), the handbooks read so far with Yala 2024.
 
 ## 2. The checks
 
@@ -65,10 +66,10 @@ The public CROPIX figures end with Maha 2025/26 (`C-239`). They show what is usu
 |---|---|
 | Planned area | Sum of shared plans for a tank, agrarian area, district and country |
 | Usual area | Average of the same season, or the same months, in the last three years, from one source |
-| Coverage | Planned area divided by the usual area. It says how much of the picture the plans show |
+| Coverage | Planned area of a district divided by its usual area. It says how much of the picture the plans show |
 | Expected harvest | Planned area times the lowest and the highest usual yield of the last three years. Always a range |
 | Covered need | Expected harvest of the plans that farmers linked to a buyer's request, divided by the amount asked. Shown in steps, not as a figure |
-| Market total | Sum of the usual weekly amounts of the traders at one market. Shown when at least three traders gave one |
+| Market total | Sum of the usual weekly amounts of the traders at one market. Shown from three traders on, and renewed only after three new or changed amounts |
 
 The state forecast uses the same idea, area times average yield (`C-235`), but starts after planting.
 
@@ -83,6 +84,8 @@ All nine crops use the same data, figures, questions and screens. They differ on
 | Usual yield | Turns hectares into tonnes | By district and season, from one source |
 
 A crop is compared by month when it spoils and is planted through most of the year. Tomato needs nine months of the year to reach 80% of its planting, and its dearest month costs almost five times the cheapest (`C-236`, `C-237`). Big onion needs two months and maize three, so a season says enough for them.
+
+The usual area of a district is public for a season (`C-240`). For a month, only figures for the whole country were found (`C-241`). Until a district has its own, the minus sign of tomato compares the season, and the screen says so. The plus sign works by month from the start, because requests and plans hold the harvest month.
 
 Another crop needs verified growing facts and these settings. It needs no new screen.
 
@@ -159,7 +162,7 @@ The farmer can choose any crop on the list. A plan for maize can be linked to on
 
 ### Example by month
 
-All figures are invented. Another farmer has irrigated paddy land that drains well, in the intermediate zone, and looks at tomato for Yala.
+All figures are invented, and the example assumes that the district has usual areas by month. Another farmer has irrigated paddy land that drains well, in the intermediate zone, and looks at tomato for Yala.
 
 | Harvest month | Officers' estimate | Usual area | Sign |
 |---|---|---|---|
