@@ -16,6 +16,7 @@ Port 8083. Python and FastAPI. The Slice 1 part is built, with invented rules.
 | AIC-10 | Show the usual price range, the usual cost and return, and the season outlook as information | 1, Slice 3 |
 | AIC-17 | Show the market signs and order crops with them inside one suitability level | 1, Slice 3 |
 | AIC-18 | Give the source, date and coverage of every market figure, and still answer when market data is missing | 1, Slice 3 |
+| AIC-19 | Read from a setting whether a crop is compared by season or by harvest month, and use the same logic for every crop | 1, Slice 3 |
 | AIC-11 | Warn about pests and diseases linked to crops grown nearby | After verified rules exist |
 | AIC-12 | Propose rule changes from harvest results; an agronomist approves them | 1, Slice 4 |
 | AIC-5 | Record the source of every rule | 1 |
@@ -27,7 +28,7 @@ Port 8083. Python and FastAPI. The Slice 1 part is built, with invented rules.
 
 [How it decides](../product/how-it-decides.md) describes the whole path from data to advice. [Slice 1](../product/slice-1.md#recommendations) defines the crops and rating rules, [Slice 1b](../product/slice-1b.md) the real rules, and [Slice 3](../product/slice-3.md) the market signs. The [API contract](../api/ai-crop-service.yaml) defines the result of Slice 1.
 
-Requirements from AIC-13 on are proposed.
+Requirements from AIC-13 on were added on 29 December 2026.
 
 Phase 1 uses transparent rules based on published Department of Agriculture crop guidance. No local training data is confirmed. The interface must describe the result as rule-based, not as AI.
 

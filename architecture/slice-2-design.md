@@ -6,8 +6,7 @@ How to build [Slice 2](../product/slice-2.md). The [Slice 1 design](slice-1-desi
 
 ```mermaid
 flowchart LR
-  Portal[Web portal] --> Edge[Edge proxy :8000]
-  App[Flutter app] --> Edge
+  App[Flutter app<br/>Android and browser] --> Edge[Edge proxy :8000]
   Edge --> Identity[identity-service]
   Edge --> Field[field-service]
   Edge --> Cult[cultivation-service]
@@ -26,14 +25,14 @@ flowchart LR
 | `/officer-fields` | field-service |
 | `/crop-estimates`, `/estimate-totals`, `/kanna-decisions`, `/notices`, `/devices` | cultivation-service |
 
-The edge proxy also serves the portal's files under `/portal/`, so the portal and the API share one address and need no cross-origin rules. Several officers in one office share an internet address, so raise the general limit from 100 to 300 requests a minute.
+The edge proxy also serves the browser version of the app under `/app/`, so it shares one address with the API and needs no cross-origin rules. Several officers in one office share an internet address, so raise the general limit from 100 to 300 requests a minute.
 
 ## Staff access
 
 Every officer or admin endpoint checks three things, in this order:
 
 1. The token has the needed role; otherwise 403.
-2. The token's `azp` claim is the portal's client ID; otherwise 403. Only the portal's sign-in asks for the second factor, so an SMS sign-in cannot reach officer tools.
+2. The token's `azp` claim is the ID of the staff client; otherwise 403. Only the staff sign-in asks for the password and the second factor, so an SMS sign-in cannot reach officer tools.
 3. The area is assigned to the officer; otherwise 404.
 
 Areas are not in the token, because they change. field-service and cultivation-service ask identity-service with the officer's own token (`GET /officers/me`) and keep the answer for 60 seconds. If identity-service is down and there is no fresh answer, return 503. Never use an old answer.
@@ -46,7 +45,7 @@ Areas are not in the token, because they change. field-service and cultivation-s
 
 CultivOS never sees or stores the password. Step 3 is not part of SCIM, so it needs a small adapter for each identity provider. A mail catcher receives the emails in development.
 
-Removing an officer removes the role and areas and ends portal sessions. An access token already issued stays valid for up to 15 minutes, but the area check stops officer work within one minute.
+Removing an officer removes the role and areas and ends staff sessions. An access token already issued stays valid for up to 15 minutes, but the area check stops officer work within one minute.
 
 ## Areas
 
@@ -116,30 +115,29 @@ One SMS in Sinhala or Tamil holds 70 characters, or 67 for each part of a longer
 
 Push tokens and phone numbers are personal data and are never logged.
 
-## Web portal
+## Officer workspace in the app
+
+Officers use the same Flutter app as farmers ([ADR-021](../adr/ADR-021-one-app-for-every-user.md)). The choices in [mobile app](mobile-app.md#choices) apply, plus:
 
 | Need | Choice |
 |---|---|
-| Base | React with TypeScript, built with Vite, in `apps/web-portal` |
-| Routing and data | React Router; TanStack Query |
-| API client | Types generated from the OpenAPI files |
-| Sign-in | `oidc-client-ts`: authorisation code with PKCE; tokens in memory only |
-| Components | React Aria Components, styled with the [design tokens](../design/README.md#colours) |
-| Languages | i18next, with one file for each language |
-| Map | Leaflet, with the same satellite provider as the app |
-| Tests | Vitest, Playwright, and axe for accessibility |
+| Workspaces | Officer and administration, beside the farmer workspace of Slice 1. The roles in the token decide which ones a person sees |
+| Staff sign-in | A second sign-in with the staff client when the officer workspace is opened. The staff token stays in memory only, on Android as well |
+| Layout | The same screens follow the [three widths](../design/web-portals.md#layout) for phone, tablet and computer |
+| Map | flutter_map, as in Slice 1 |
+| Tests | Widget and integration tests on Android and in a browser, with Flutter's accessibility checks |
 
-- Reloading the page loses the token, so the portal signs in again through the identity provider's session, without asking for the password. Sessions end after 30 minutes without activity and after 10 hours in any case.
-- Each workspace loads separately, so an officer's phone does not download the buyer screens.
+- Reloading the browser page loses the token, so the app signs in again through the identity provider's session, without asking for the password. Staff sessions end after 30 minutes without activity and after 10 hours in any case.
+- In a browser, each workspace loads separately, so an officer does not download the buyer screens.
 - The edge proxy sends a content security policy that allows only this address, the identity provider and the map tiles.
-- In development, Vite serves the portal and passes `/api` to port 8000.
+- In development, the edge proxy serves the browser version too.
 
 ## Tests
 
 The [test levels](slice-1-design.md#tests) of Slice 1 apply, plus:
 
 - A test calls every officer and admin endpoint with a farmer's token, an SMS sign-in officer token, and an officer from another area.
-- Playwright runs the officer tasks with the test issuer at 360 and 1280 px.
+- Integration tests run the officer tasks with the test issuer at 360 and 1280 px, on Android and in a browser.
 - The totals simulation is not affected, because estimates never enter planting totals.
 - The demo data gains 8 divisions, 3 officers, estimates for 5 divisions and one sent decision.
 
@@ -147,7 +145,9 @@ The [test levels](slice-1-design.md#tests) of Slice 1 apply, plus:
 
 | Question | Why it matters | Check |
 |---|---|---|
-| Can Keycloak and WSO2 7.1.0 require a different sign-in for the portal than for the app? | S2-2 depends on it | Before building officer endpoints |
+| Can Keycloak and WSO2 7.1.0 ask for different steps for the two clients of the app? | S2-2 depends on it | Before building officer endpoints |
+| Does the staff sign-in still ask for the password and the code when an SMS session is open in the same browser? | S2-26 depends on it. A shared session could otherwise skip the second factor | Same test |
+| Can the browser version load all its files, fonts and drawing engine included, from our own address? | The security policy allows nothing else | Before the first officer screen |
 | Does WSO2 put the client ID in `azp`? | Staff access check | Same test |
 | Can both send a link that sets the password and the authenticator? | Officer setup | Same test |
 | Do ARPA divisions match how officers really estimate? | Estimate tables | Survey |
@@ -156,7 +156,7 @@ The [test levels](slice-1-design.md#tests) of Slice 1 apply, plus:
 
 1. Sign-in test on Keycloak, then WSO2
 2. ARPA divisions, officer profiles and areas
-3. Portal shell with staff sign-in
+3. Workspaces in the app, with staff sign-in
 4. Crop estimates and their sums in the app
 5. Notices and push alerts, then kanna decisions
 6. Officer field view

@@ -1,6 +1,6 @@
 # Mobile app, Slice 1
 
-Flutter, for Android first. The code lives in `CultivOS-Mobile`.
+One Flutter app serves every user, on Android and in a browser ([ADR-021](../adr/ADR-021-one-app-for-every-user.md)). Slice 1 builds the farmer workspace for Android; the [officer workspace](slice-2-design.md#officer-workspace-in-the-app) follows in Slice 2. The code lives in `CultivOS-Mobile`.
 
 ## Choices
 
@@ -9,13 +9,13 @@ Flutter, for Android first. The code lives in `CultivOS-Mobile`.
 | Android versions | 8.0 (API 26) and later; tested on a phone with 3 GB of memory |
 | State | Riverpod |
 | Navigation | go_router |
-| Sign-in | flutter_appauth: authorisation code with PKCE in the system browser |
-| Token storage | Refresh token in flutter_secure_storage; access token in memory only |
+| Sign-in | [`oidc`](https://pub.dev/packages/oidc), which runs on Android and in browsers: authorisation code with PKCE, on Android in the system browser |
+| Token storage | Android: refresh token in flutter_secure_storage, access token in memory only. Browser: both in memory only |
 | API client | Generated from the OpenAPI files, using dio |
-| Map | flutter_map with raster satellite tiles |
+| Map | flutter_map with raster satellite tiles; it runs in browsers too |
 | Languages | ARB files for English, Sinhala and Tamil |
 
-Code is grouped by feature: `auth`, `fields`, `season`, `plans`. Each has screens, state and a repository. Screens never call the API client directly, so offline storage can be added behind the repositories in Slice 5.
+Code is grouped by feature: `auth`, `fields`, `season`, `plans`, later `officer`, `buyer` and `admin`. Each has screens, state and a repository. Screens never call the API client directly, so offline storage can be added behind the repositories in Slice 5.
 
 ## Screens
 

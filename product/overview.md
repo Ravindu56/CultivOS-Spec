@@ -2,7 +2,7 @@
 
 CultivOS is an operating system for the farm supply chain in Sri Lanka. It joins farmers, field officers and buyers around one shared record of each crop, from the plan to the sale. Before a season starts, it shows a farmer three things together: what the land can grow, what others are planting and what buyers still need. Every figure shows where it comes from. The farmer decides.
 
-The market part of this direction is proposed. It waits for the [decisions of 29 December 2026](../open-questions.md#decisions-for-the-new-direction).
+The project owner agreed to this direction on 29 December 2026 ([decisions](../open-questions.md#decisions-for-the-new-direction)).
 
 | Read next | Content |
 |---|---|
@@ -26,9 +26,10 @@ Farmers decide what to plant before anyone has added up the plans or asked the b
 | Part | In CultivOS |
 |---|---|
 | One shared record | The season record: one field, one crop, one season. It moves from planned to planted, harvested and sold |
-| Several users on one base | Farmers, officers and buyers each do their own job and see the same totals |
+| One app | Farmers, officers and buyers each have their own workspace in the same app and see the same figures |
+| One set of rules | All nine crops go through the same steps and screens. Crops differ only in [settings](how-it-decides.md#one-rule-for-every-crop) |
 | Each step feeds the next | Plans become area totals, totals meet buyers' requests, and harvest results improve the next advice |
-| Other systems stay | State registers and market apps keep their job. CultivOS reads public figures and can pass totals on |
+| Other systems stay | State registers and market apps keep their job. CultivOS shows public state figures beside its own, with their source, and can pass totals on |
 
 It does not mean that CultivOS does everything. [Positioning](positioning.md#what-cultivos-does-not-do) lists what stays outside.
 
@@ -66,4 +67,4 @@ The `FIELD_OFFICER` role has three types with different duties:
 - Farmers use phones first. Many have weak connectivity. Phone is required; email is optional.
 - Interfaces and messages support Sinhala (`si`), Tamil (`ta`) and English (`en`).
 - Location is described by district, agrarian service area, and tank or scheme.
-- The Flutter app must work offline and synchronise later. The React portal serves officers, buyers and administrators.
+- One Flutter app serves every user, on Android and in a browser ([ADR-021](../adr/ADR-021-one-app-for-every-user.md)). On Android it must work offline and synchronise later.

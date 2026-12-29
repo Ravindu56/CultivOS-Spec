@@ -10,13 +10,13 @@ CultivOS has five deployable services ([ADR-006](../adr/ADR-006-five-deployable-
 | [field-service](../services/field-service.md) | 8082 | registry, gis | `cultivos_field` | Spring Boot, PostGIS | 1; gis 2 |
 | [ai-crop-service](../services/ai-crop-service.md) | 8083 | recommendation | `cultivos_ai_crop` | FastAPI | 1 |
 | [cultivation-service](../services/cultivation-service.md) | 8084 | cultivation, notification, resource | `cultivos_cultivation` | Spring Boot | 1; resource 2 |
-| [marketplace-service](../services/marketplace-service.md) | 8085 | market, payment | `cultivos_marketplace` | Spring Boot | 2; market from Slice 3 is [proposed](../adr/ADR-020-buyers-in-phase-1.md) |
+| [marketplace-service](../services/marketplace-service.md) | 8085 | market, payment | `cultivos_marketplace` | Spring Boot | market from [Slice 3](../adr/ADR-020-buyers-in-phase-1.md); payment 2 |
 
 Reporting has no service yet. Its placement is decided in Phase 3, when its data needs are known.
 
 ### How they share one season
 
-The services meet in two shared objects, proposed in [ADR-018](../adr/ADR-018-season-record.md):
+The services meet in two shared objects ([ADR-018](../adr/ADR-018-season-record.md)):
 
 ```mermaid
 flowchart LR
@@ -32,8 +32,8 @@ A plan stays in cultivation-service until the farmer makes an offer. The other s
 
 | Repository | Content |
 |---|---|
-| `CultivOS` | Backend services, infrastructure and React web portal |
-| `CultivOS-Mobile` | Flutter app |
+| `CultivOS` | Backend services and infrastructure |
+| `CultivOS-Mobile` | The one app for every user, for Android and browsers ([ADR-021](../adr/ADR-021-one-app-for-every-user.md)) |
 | `CultivOS-Knowledge` (private) | Field notes, sources and farming facts |
 | `CultivOS-Spec` | Specifications, API contracts and decision records |
 
@@ -63,7 +63,7 @@ A plan stays in cultivation-service until the farmer makes an offer. The other s
 | Government integration | WSO2 Micro Integrator 4.4.0 | Optional in Phase 3, only if data is exchanged with state systems | Apache Camel |
 | Model tracking and serving | MLflow, Triton | Phase 3, when a model needs them | Serve in FastAPI |
 | Edge proxy | NGINX on port 8000 | Phase 1 | Replaced by the gateway |
-| Clients | Flutter, React with TypeScript | Phase 1 onwards | None |
+| Client | Flutter, for Android and browsers | Phase 1 onwards | None |
 | Deployment | Docker Compose on a laptop now; Kubernetes, Helm and Argo CD later | Hosting before the pilot | None |
 
 The older implementation plan also names Gradle, MongoDB, Zookeeper, Elasticsearch, the ELK stack and Spark. They are not part of the stack. Flexible data uses PostgreSQL `JSONB`.

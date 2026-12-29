@@ -2,18 +2,18 @@
 
 CultivOS is a portfolio project first and a pilot second. Until the pilot gate is passed, it uses invented data only. Phases run in order and have no dates.
 
-The order below is proposed. It waits for the [decisions of 29 December 2026](../open-questions.md#decisions-for-the-new-direction). Slices 1 and 2 were agreed before.
+The project owner agreed to this order on 29 December 2026 ([decisions](../open-questions.md#decisions-for-the-new-direction)).
 
 ## Phase 1: From plan to sale
 
-One complete chain for one crop, on a small scale: a farmer plans, an officer adds the local picture, a buyer states a need, and the harvest is sold. Farmers use the Flutter app. Officers and buyers use the web portal.
+One complete chain on a small scale, with the same rules for all nine crops: a farmer plans, an officer adds the local picture, a buyer states a need, and the harvest is sold. Everyone uses [one app](../adr/ADR-021-one-app-for-every-user.md), on Android or in a browser.
 
 | Slice | Result | Status |
 |---|---|---|
 | [1. Plan a season](slice-1.md) | A farmer draws a field, sees suitable crops and what others are planting, and shares a plan | Services built with test rules; app and sign-in open |
-| [1b. Real crop rules](slice-1b.md) | Advice from official guidance: right combinations, permission notes and planting windows | Proposed |
-| [2. Officer tools](slice-2.md) | An ARPA adds crop estimates and kanna decisions, and farmers under that tank get a notice | Agreed; the area for each crop is proposed |
-| [3. Market signs](slice-3.md) | Buyers state needs before the season. Farmers see them beside suitability and can link a plan | Proposed |
+| [1b. Real crop rules](slice-1b.md) | Advice from official guidance: right combinations, permission notes and planting windows. A plan gets a planting month | Agreed, next |
+| [2. Officer tools](slice-2.md) | An ARPA adds crop estimates and kanna decisions, and farmers under that tank get a notice | Agreed |
+| [3. Market signs](slice-3.md) | Buyers state needs before the season, and traders their usual amounts. Farmers see them beside suitability and can link a plan | Agreed; technical design open |
 | [4. Harvest and sale](#slice-4-harvest-and-sale) | A farmer offers the harvest to a buyer, both record the agreed sale, and results improve the advice | Outline |
 | 5. Growing season and offline | Farmers track cultivation tasks and can use the app without a connection | Outline |
 
@@ -22,8 +22,8 @@ Phase 1 is done when one season can be followed from plan to agreed sale and har
 ### Slice 4: Harvest and sale
 
 1. The farmer confirms the expected amount and week of the harvest.
-2. The farmer offers it to a buyer, usually the one linked in the plan. Only then does the buyer see the farmer's name and phone number.
-3. The buyer accepts or declines. Both see the same record: crop, amount, price terms, place and week.
+2. The farmer offers it to a buyer: the one linked in the plan, or a trader from the list of a market. Only then does the buyer see the farmer's name and phone number.
+3. The buyer accepts or declines before a time that the farmer sets, because some crops spoil quickly. Both see the same record: crop, amount, price terms, place and week.
 4. They meet, weigh and pay as they do today. CultivOS handles no money.
 5. The farmer records the harvest, the price received and any problems.
 6. A buyer's page shows how much of earlier requests was really bought.
@@ -44,6 +44,8 @@ Trained models, reporting and administration. Exchanging data with state systems
 ## State data
 
 CROPIX offers public figures without a key. CultivOS may import them as reference data from Slice 3, with source and date. No feature may stop working when CROPIX is unavailable, and calls that return registered farmers are never used.
+
+The public CROPIX figures end with Maha 2025/26 (`C-239`), and give months only for the whole country (`C-241`). Current figures need an agreement with the Department of Agriculture. The usual area of a district comes from the District Statistical Handbooks, which cover all nine crops and all 25 districts (`C-240`). Reuse needs the consent of the Department of Census and Statistics.
 
 ## Pilot gate
 

@@ -2,7 +2,7 @@
 
 **Status:** Draft, 2026-12-28. No farmer or officer has tested it. The wireframes show content and order, not final styling.
 
-This document holds the rules shared by every client. See also the [mobile app](mobile-app.md) for farmers and the [web portals](web-portals.md) for officers, buyers, suppliers and administrators.
+This document holds the rules for every part of the [one app](../adr/ADR-021-one-app-for-every-user.md). See also the [farmer screens](mobile-app.md) and the [screens for officers, buyers, suppliers and administrators](web-portals.md).
 
 ## Who uses it
 
@@ -56,6 +56,7 @@ Draft wording by a non-native writer. A native speaker must review it before use
 | Try again | නැවත උත්සාහ කරන්න | மீண்டும் முயற்சிக்கவும் |
 | Buyers still look for it | ගැනුම්කරුවන් තවමත් සොයයි | வாங்குவோர் இன்னும் தேடுகின்றனர் |
 | More planted than usual | වෙනදාට වඩා වැඩියෙන් වගා කර ඇත | வழக்கத்தை விட அதிகம் பயிரிடப்பட்டுள்ளது |
+| Depends on the month | මාසය අනුව වෙනස් වේ | மாதத்தைப் பொறுத்தது |
 | Market not known | වෙළෙඳපොළ ගැන තොරතුරු නැත | சந்தை பற்றிய தகவல் இல்லை |
 
 The API values `HIGH`, `MEDIUM` and `LOW` appear as "Suits well", "Suits partly" and "Suits poorly".
@@ -85,8 +86,8 @@ Plain, calm and readable in sunlight. One light theme. A dark theme can wait.
 
 ### Type, spacing and icons
 
-- Noto Sans, Noto Sans Sinhala and Noto Sans Tamil, included in the app and portal so all users see the same text.
-- Phone: body 16 sp, titles 22 sp, key figures 28 sp. Portal: body 16 px, tables at least 14 px. Follow the user's own text size setting.
+- Noto Sans, Noto Sans Sinhala and Noto Sans Tamil, included in the app so all users see the same text.
+- Phone: body 16 sp, titles 22 sp, key figures 28 sp. Wide screens: body 16 px, tables at least 14 px. Follow the user's own text size setting.
 - Spacing in steps of 4. Phone screen margin 16 dp. Touch targets at least 48 dp, with 8 dp between them.
 - Icons always have a text label. Crops use one consistent drawing each, with the crop's name.
 
@@ -123,10 +124,10 @@ Error messages go beside the input they concern and stay until fixed. Never show
 
 ## Accessibility
 
-Target [WCAG 2.2](https://www.w3.org/TR/WCAG22/) level AA on the portals, and the same criteria where they apply on the phone.
+Target [WCAG 2.2](https://www.w3.org/TR/WCAG22/) level AA in the browser, and the same criteria where they apply on the phone.
 
 - Text contrast at least 4.5:1, and 7:1 for main text on phones, because of sunlight.
-- Works with text at 200%, with TalkBack, and on the portals with a keyboard alone.
+- Works with text at 200%, with TalkBack, and in a browser with a keyboard alone.
 - Every map task has another way: the area is written as text, and a drawn boundary has a list of corners that can be selected and removed.
 - Movement is short and stops when the user has turned animations off.
 - No action depends on a time limit, except the SMS code, which can be sent again.
@@ -154,5 +155,6 @@ Five farmers or family members, and later three officers. Include at least one T
 | 6 | Say who can see the plan | 5 of 5 are correct |
 | 7 | Slice 3: say why one crop stands above another that suits equally well | 4 of 5 are correct |
 | 8 | Slice 3: say whether the buyer has promised to buy the harvest | 5 of 5 say no |
+| 9 | Slice 3: find the month in which buyers still look for tomato | 4 of 5 are correct |
 
 Fix and repeat any task that fails. Five people show the main problems; they do not prove the design works for everyone.

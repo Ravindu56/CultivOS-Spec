@@ -1,6 +1,6 @@
 # ADR-016: Staff Sign-In
 
-**Status:** Accepted · **Date:** 2026-12-28
+**Status:** Accepted, amended by [ADR-020](ADR-020-buyers-in-phase-1.md) and [ADR-021](ADR-021-one-app-for-every-user.md) · **Date:** 2026-12-28
 
 ## Context
 

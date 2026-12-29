@@ -1,6 +1,6 @@
 # How CultivOS decides
 
-How data from the field and the market becomes a list of crops with reasons. The rules for suitability are in [Slice 1](slice-1.md#recommendations) and [Slice 1b](slice-1b.md). The market part is [Slice 3](slice-3.md) and proposed in [ADR-019](../adr/ADR-019-market-signs.md).
+How data from the field and the market becomes a list of crops with reasons. The rules for suitability are in [Slice 1](slice-1.md#recommendations) and [Slice 1b](slice-1b.md). The market part is [Slice 3](slice-3.md) and decided in [ADR-019](../adr/ADR-019-market-signs.md).
 
 CultivOS follows written rules. It does not use a trained model, so every result can be explained and repeated.
 
@@ -28,10 +28,11 @@ flowchart LR
 | Field boundary, land, drainage, water in each season | Farmer | Once, then on change | 1 and 1b |
 | Soil test | Farmer | When there is one | 1 |
 | Crops of past seasons | Farmer | Once, then each season | 1 |
-| Planting plan | Farmer | Before the season | 1 |
+| Planting plan; planting and harvest month | Farmer | Before the season | 1; months from 1b |
 | Kanna decision, with the area for each crop | ARPA | After the meeting | 2 |
 | Crop estimate for a division | ARPA | During the season | 2 |
-| Need: crop, amount, districts, months, quality | Buyer | Before the season | 3 |
+| Firm request: crop, amount, districts, months, quality | Buyer | Before the season | 3 |
+| Usual weekly amount for each month | Trader | Once a season | 3 |
 | Harvest, price received, problems | Farmer | After the harvest | 4 |
 
 **Reference data** comes from published sources. An administrator enters or imports it, always with its source and date.
@@ -39,11 +40,15 @@ flowchart LR
 | Data | Possible source | Used for |
 |---|---|---|
 | Crop rules | Department of Agriculture, through the knowledge repository | Questions 1 and 2 |
-| Usual area and yield by district | CROPIX public figures, AgStat | Coverage, expected harvest, question 3 |
+| Usual area and yield by district and season | District Statistical Handbooks, all nine crops (`C-240`) | Coverage, expected harvest, question 3 |
+| Usual area by month, for the whole country only | CROPIX public figures (`C-241`) | Background for crops compared by month |
 | National need and target | Crop Production Programme; printed for paddy only so far (`C-214`) | Question 3 |
-| Usual price range, usual cost and return | HARTI, Central Bank, cost studies | Information only |
+| Usual price range for each month | Open data up to September 2025 (`S-075`), then published prices typed in each month | Information only |
+| Usual cost and return | Cost studies | Information only |
 | Import and price rules | Gazettes, Cabinet decisions | Information only |
 | Season outlook | Department of Meteorology | Question 4 |
+
+These figures show what is usual, not what is planted now. The public CROPIX figures end with Maha 2025/26 (`C-239`), the handbooks read so far with Yala 2024.
 
 ## 2. The checks
 
@@ -60,12 +65,29 @@ flowchart LR
 | Figure | How it is worked out |
 |---|---|
 | Planned area | Sum of shared plans for a tank, agrarian area, district and country |
-| Usual area | Average of the same season in the last three years, from one source |
-| Coverage | Planned area divided by the usual area. It says how much of the picture the plans show |
+| Usual area | Average of the same season, or the same months, in the last three years, from one source |
+| Coverage | Planned area of a district divided by its usual area. It says how much of the picture the plans show |
 | Expected harvest | Planned area times the lowest and the highest usual yield of the last three years. Always a range |
 | Covered need | Expected harvest of the plans that farmers linked to a buyer's request, divided by the amount asked. Shown in steps, not as a figure |
+| Market total | Sum of the usual weekly amounts of the traders at one market. Shown from three traders on, and renewed only after three new or changed amounts |
 
 The state forecast uses the same idea, area times average yield (`C-235`), but starts after planting.
+
+### One rule for every crop
+
+All nine crops use the same data, figures, questions and screens. They differ only in settings:
+
+| Setting | What it does | Today |
+|---|---|---|
+| Period | Compares plans and needs by season or by harvest month | Month for tomato, season for the other eight |
+| Growing time | Leads from the planting month to the harvest month | Missing for most crops ([question 53](../open-questions.md#later)); the farmer chooses the month |
+| Usual yield | Turns hectares into tonnes | By district and season, from one source |
+
+A crop is compared by month when it spoils and is planted through most of the year. Tomato needs nine months of the year to reach 80% of its planting, and its dearest month costs almost five times the cheapest (`C-236`, `C-237`). Big onion needs two months and maize three, so a season says enough for them.
+
+The usual area of a district is public for a season (`C-240`). For a month, only figures for the whole country were found (`C-241`). Until a district has its own, the minus sign of tomato compares the season, and the screen says so. The plus sign works by month from the start, because requests and plans hold the harvest month.
+
+Another crop needs verified growing facts and these settings. It needs no new screen.
 
 ## 4. The four questions
 
@@ -85,15 +107,18 @@ Two market signs, each a fact with its source:
 
 | Sign | Shown as | When |
 |---|---|---|
-| Plus | "Buyers still look for it" | A buyer who collects in this district asked for the crop, and linked plans cover less than 90% of the amount |
+| Plus | "Buyers still look for it" | A buyer who collects in this district made a firm request for the crop, and linked plans cover less than 90% of the amount |
 | Minus | "More planted than usual" | One of these is more than 20% above the usual area of the district: the farmers' plans, the officers' estimate or the official area |
 | Minus | "More planned than the country needs" | The state prints a national need, and its own target or forecast is more than 20% above it |
+| Mixed | "Depends on the month" | The crop is compared by month, and its harvest months have different signs. The crop screen shows each month |
 | None | "No market sign" | The data is there, and nothing above applies |
 | None | "Market not known" | There is no request and no usual area to compare with |
 
 A shortage alone is not a plus. Imports fill it, and the levy can change (`C-219`, `C-220`, `C-221`). Only a buyer who asks counts.
 
-The 90% and 20% are starting values. The [replay](slice-3.md#before-real-farmers-see-it) checks them.
+The usual amount of a trader gives no sign either. It counts the supply of all farmers, while CultivOS knows the plans of only some, so the comparison would always show a shortage. The farmer sees the market total and the names of the traders as information.
+
+The 90% and 20% are starting values. A first test points the right way but is weak: tomato was cheaper two to three months after planting far above usual (`C-238`). The [replay](slice-3.md#before-real-farmers-see-it) checks them for each crop.
 
 ### Question 4: what can go wrong?
 
@@ -102,7 +127,7 @@ Notes, without a rating: the water dates of the kanna decision, the season outlo
 ## 5. The order
 
 1. Crops are grouped by suitability. High comes first.
-2. Inside a group, a crop with a plus comes first and a crop with a minus comes last. A crop with both, or with no sign, stays in the middle.
+2. Inside a group, a crop with a plus comes first and a crop with a minus comes last. A crop with both, with no sign, or with a sign that depends on the month stays in the middle.
 3. Crops with the same place share a rank and are listed in a fixed order.
 
 The market never lifts a crop above one that suits the field better. It never hides a crop.
@@ -135,6 +160,18 @@ What the farmer reads for maize:
 
 The farmer can choose any crop on the list. A plan for maize can be linked to one of the buyers.
 
+### Example by month
+
+All figures are invented, and the example assumes that the district has usual areas by month. Another farmer has irrigated paddy land that drains well, in the intermediate zone, and looks at tomato for Yala.
+
+| Harvest month | Officers' estimate | Usual area | Sign |
+|---|---|---|---|
+| July | 130 ha | 100 ha | **Minus:** more planted than usual |
+| August | 85 ha | 90 ha | No sign |
+| September | 45 ha | 60 ha | **Plus:** a sauce maker asked for 200 t, linked plans cover less than half |
+
+In the list, tomato says "Depends on the month" and stays in the middle of its group. Its own screen shows the three months, so the farmer can plant later instead of changing the crop. Below them stands: "Traders at Market A usually take 90 tonnes a week in August", with the names of the traders.
+
 ## 7. Keeping everybody from moving to the same crop
 
 A warning can create the next surplus, because everybody moves to the same alternative. Four things limit that:
@@ -142,6 +179,7 @@ A warning can create the next surplus, because everybody moves to the same alter
 - The plus goes away when linked plans cover the need. Signs are worked out again every night.
 - A request stops taking plans when they cover 120% of it. Some crops fail, so a little more than the need is useful.
 - The app shows every suitable crop with its facts, never one winner.
+- For a crop compared by month, a farmer can move to another month instead of another crop.
 - We measure it: the share of new plans in a district that goes to one crop.
 
 A [small model](../architecture/checks/market_signs.py) compares the choices. All behaviour in it is assumed.

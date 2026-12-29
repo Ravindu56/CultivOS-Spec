@@ -1,6 +1,6 @@
 # ADR-012: Shared Planting Information Comes First
 
-**Status:** Accepted · **Date:** 2026-12-28
+**Status:** Accepted, amended by [ADR-019](ADR-019-market-signs.md) · **Date:** 2026-12-28
 
 ## Context
 

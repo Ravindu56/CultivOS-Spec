@@ -1,6 +1,6 @@
 # ADR-006: Five Deployable Services
 
-**Status:** Accepted · **Date:** 2026-12-28 · **Amends:** ADR-000
+**Status:** Accepted, amended by [ADR-020](ADR-020-buyers-in-phase-1.md) · **Date:** 2026-12-28 · **Amends:** ADR-000
 
 ## Context
 

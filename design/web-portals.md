@@ -1,22 +1,22 @@
-# Web portals UX
+# Screens for officers, buyers and administrators
 
-**Status:** Draft, 2026-12-28. Shared rules are in [UI and UX design](README.md).
+**Status:** Draft, 2026-12-28; changed 2026-12-29. Shared rules are in [UI and UX design](README.md).
 
-## One application, five workspaces
+## One app, a workspace for each user
 
-Build one React application with a separate workspace for each kind of user. They share sign-in, components and languages. A user sees only the workspaces their roles allow; someone with two roles can switch between them.
+These screens are part of the one Flutter app ([ADR-021](../adr/ADR-021-one-app-for-every-user.md)). They run in a browser and on Android, and share the account, components and languages with the [farmer screens](mobile-app.md). A user sees only the workspaces their roles allow. Someone with two roles can switch between them.
 
 | Workspace | Role | Main job | Needed from |
 |---|---|---|---|
 | Officer | `FIELD_OFFICER` | Crop estimates, kanna decisions, later verification | Slice 2 |
-| Buyer | `TRADER`, `RETAILER`, later `CONSUMER` | State needs before the season, later find and order produce | Slice 3 (proposed); orders in Phase 2 |
+| Buyer | `TRADER`, `RETAILER`, later `CONSUMER` | State needs before the season, later find and order produce | Slice 3; orders in Phase 2 |
 | Supplier | `SUPPLIER` | Seed catalogue and requests | Phase 2 |
 | Region | `REGIONAL_MANAGER` | Progress and production in a region | Phase 3 |
 | Administration | `SUPER_ADMIN` | Users, roles, officer areas, buyers, reference data | Slice 2 for officer areas; Slice 3 for buyers and reference data; the rest in Phase 3 |
 
-The portal starts in Slice 2 with the Officer workspace and the officer areas page. The other workspaces follow in the phases above.
+Slice 2 adds the Officer workspace and the officer areas page. The other workspaces follow in the phases above.
 
-Farmers use the mobile app. The portal gives them a link to it and no workspace.
+The Officer, Region and Administration workspaces ask for the [staff sign-in](../product/slice-2.md#staff-sign-in). Buyers sign in with an SMS code, like farmers.
 
 ## Layout
 
@@ -102,7 +102,7 @@ An officer sees only assigned areas. If none are assigned, say "No areas assigne
 
 ### Requests, Slice 3
 
-Proposed on 2026-12-29 with [ADR-020](../adr/ADR-020-buyers-in-phase-1.md).
+Agreed on 2026-12-29 ([ADR-020](../adr/ADR-020-buyers-in-phase-1.md)). Many traders will use a phone, so the form must work with one hand.
 
 ```
 +--------------------------------------------------------------+
@@ -121,7 +121,29 @@ Proposed on 2026-12-29 with [ADR-020](../adr/ADR-020-buyers-in-phase-1.md).
 - Before saving, show the request as farmers will see it, in three languages.
 - The same page shows planting totals and market signs, with the same figures that farmers see.
 - "Withdraw" asks for a reason and says how it reaches the farmers.
-- A buyer sees no farmer, no field and no other buyer.
+- A buyer sees no farmer, no field and no request of another buyer.
+
+### Usual amounts, Slice 3
+
+For traders who buy without an order.
+
+```
++--------------------------------------------------------------+
+| My usual amounts          Market A v    Yala 2028 v [ Save ] |
+|--------------------------------------------------------------|
+| Tonnes a week     Jun      Jul      Aug      Sep             |
+| Tomato           [ 4 ]    [ 6 ]    [ 5 ]    [ 5 ]            |
+| Green gram       [   ]    [   ]    [ 1 ]    [ 1 ]            |
+|--------------------------------------------------------------|
+| Farmers see the total of all traders at Market A and your    |
+| name, not your amounts. This is no promise to buy.           |
++--------------------------------------------------------------+
+```
+
+- An empty box means "not said", and zero means "nothing". They are never mixed up.
+- "Copy from last season" fills the table, so that a trader needs one minute.
+- Until three traders have given an amount, the page says "The market total appears when three traders have answered".
+- After saving, the page says "Your amount is counted when the total is next renewed", because a new total waits for three changes.
 
 ### Orders, Phase 2
 

@@ -1,6 +1,6 @@
 # cultivation-service
 
-Port 8084. Modules: cultivation, notification, resource. The Slice 1 part is built. [Slice 1](../product/slice-1.md) and the [API contract](../api/cultivation-service.yaml) cover CUL-1, CUL-6 and CUL-7. [Slice 2](../product/slice-2.md) covers CUL-8, CUL-9, CUL-11 and NOT-1 to NOT-4. Requirements from CUL-11 on are proposed.
+Port 8084. Modules: cultivation, notification, resource. The Slice 1 part is built. [Slice 1](../product/slice-1.md) and the [API contract](../api/cultivation-service.yaml) cover CUL-1, CUL-6 and CUL-7. [Slice 2](../product/slice-2.md) covers CUL-8, CUL-9, CUL-11 and NOT-1 to NOT-4. Requirements from CUL-11 on were added on 29 December 2026.
 
 | ID | Requirement | When |
 |---|---|---|
@@ -10,6 +10,7 @@ Port 8084. Modules: cultivation, notification, resource. The Slice 1 part is bui
 | CUL-8 | Let an ARPA add crop estimates for an assigned division, shown separately from farmer plans | Slice 2 |
 | CUL-9 | Let an assigned ARPA record, send and correct kanna decisions: dates, water release and agreed crops | Slice 2 |
 | CUL-11 | Record the area for each agreed crop and the age of the variety in a kanna decision, also for a rain-fed tract | Slice 2 |
+| CUL-15 | Keep the planting and harvest month of a plan, and total plans by harvest month for crops compared by month | Slice 1b; totals in Slice 3 |
 | CUL-12 | Let a farmer link a plan to a buyer's request, and work out how much of each request is covered | Slice 3 |
 | CUL-13 | Keep one season record for each field and crop: planned, planted, harvested, sold, withdrawn or lost | Slice 4; the plan of Slice 1 is its first state |
 | CUL-14 | Let a farmer confirm the expected amount and week of the harvest | Slice 4 |
