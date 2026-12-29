@@ -10,13 +10,13 @@ CultivOS is an operating system for the farm supply chain: it joins farmers' pla
 
 | What happened | Figure |
 |---|---|
-| Paddy target for 2026, against the need that the state printed | 36% higher (`C-214`) |
-| Two paddy harvests, and the price after them | 5.3 million tonnes; rice fell below the control price (`C-215`) |
+| Paddy target for 2026, against the need that the state printed | 5.56 against 4.08 million tonnes, 36% more (`C-214`) |
+| Harvest of Maha 2025/26 and Yala 2026, and the price after it | 5.3 million tonnes of paddy, about 30% above that need; rice fell below the control price (`C-215`) |
 | Maize harvest of Maha 2025/26, against the need of a year | About 300,000 of 700,000 tonnes (`C-216`) |
 | Tomato in the shops, dearest month against cheapest | Almost five times (`C-223`) |
 | Vegetables that reach the main economic centres | Most without an order (`C-211`) |
 
-Planting is not the only cause. Rice imports added to the surplus, and weather moves tomato prices. But the planting decision is the point where a change costs the farmer least, and nobody adds up the plans at that point.
+Planting is not the only cause. Rice imports added to the surplus (`S-105`), and weather moves tomato prices (`C-164`). But the planting decision is the point where a change costs the farmer least, and we found nobody who adds up the plans at that point.
 
 ## Where CultivOS works
 
@@ -41,8 +41,8 @@ Planting is not the only cause. Rice imports added to the surplus, and weather m
 | Maize Stock | State | Maize stocks, and demand shown to farmers in advance (`C-231`) | More crops, joined to the farmer's own field and plan. If maize comes first, agree early who shows what |
 | Platform at agrarian service centres | State, pilot in five districts in 2027 (`C-122`) | Information at the centres | Offer plans and kanna decisions to it. Talk to the Department before our pilot |
 | Govi Mithuru, Yaya Agro | Phone companies | Advice for the growing crop; Yaya Agro also has weather, a chatbot and a marketplace (`C-168`, `C-230`) | We start before planting and leave growing advice to them |
-| Govipola, Helaviru | Companies | Sale of produce, with matching of offers (`C-228`, `C-229`) | They start when there is something to sell |
-| Keells, Cargills, maize companies | Buyers | Tell their own farmers what they need (`C-212`, `C-232`) | Every farmer in the district sees the needs of several buyers |
+| Govipola, Helaviru | Companies | Sale of produce. Govipola also matches it with buyers' requests (`C-228`, `C-229`) | They trade produce. We found no planting plans or kanna decisions in them |
+| Keells, Cargills, maize companies | Buyers | Supermarkets tell their own farmers what they need; maize companies sign contracts (`C-212`, `C-227`, `C-232`) | Every farmer in the district sees the needs of several buyers |
 | Collectors and economic centres | Traders | Buy at the farm or the market; some lend money (`C-206`) | They can state their needs too. We do not replace them |
 
 Two companies announced Govipola and Helaviru in 2018 and 2021. We did not check whether they still run.
@@ -58,11 +58,11 @@ Say "we did not find one". Do not say that none exists.
 
 ## The pitch
 
-> In 2026 Sri Lanka had more rice than the market could take, and less than half of the maize it needs. Farmers had chosen without knowing what others would plant, and nobody added up the plans in time. CultivOS adds them up first. Farmers share plans, officers add the kanna decision, and buyers say what they need. Each farmer then sees which crops suit the field and which ones buyers still look for, with the source of every figure, and decides.
+> In 2026 Sri Lanka harvested about 30% more paddy than it needs, while the Maha maize harvest covered less than half of a year's need. Farmers had chosen without knowing what others would plant. CultivOS adds up the plans first. Farmers share plans, officers add the kanna decision, and buyers say what they need. Each farmer then sees which crops suit the field and which ones buyers still look for, with the source of every figure, and decides.
 
 | Audience | Their problem | What to say | What to show |
 |---|---|---|---|
-| Department of Agrarian Development, ministry | Areas arrive late and as estimates; systems repeat each other (`C-113`, `C-121`) | Plans and kanna decisions as data, for each tank, ready to share with state systems | Slice 2: a decision reaches every farmer under a tank |
+| Department of Agrarian Development, ministry | Areas are reported after planting, for most crops as estimates; systems repeat each other's work (`C-113`, `C-121`, `C-235`) | Plans and kanna decisions as data, for each tank, ready to share with state systems | Slice 2: a decision reaches every farmer under a tank |
 | Farmer organisations | Low prices, no known buyer (`C-208`, `C-209`) | See what others plant and what buyers need before you decide | The crop screen in Sinhala or Tamil |
 | Buyers | Uncertain supply; contract farmers sell elsewhere (`C-227`) | State your need early and see how much is planned | Slice 3: a request and its coverage |
 | Technical reviewers | – | Five services, clear privacy rules, evidence for each rule | Tests, decision records, the totals that protect small groups |
@@ -71,7 +71,7 @@ Say "we did not find one". Do not say that none exists.
 
 | Question | Short answer | More |
 |---|---|---|
-| Which problem do you solve that others do not? | The time before planting. State systems count what is planted, and market apps start with a harvest to sell | [Where CultivOS works](#where-cultivos-works) |
+| Which problem do you solve that others do not? | The time before planting. State systems set targets and count what is already planted, and market apps trade produce. We found none that adds up farmers' plans and buyers' needs first | [Where CultivOS works](#where-cultivos-works) |
 | How do you analyse the data? | Plans, officer estimates, kanna decisions and buyers' needs are checked, added up for each area and compared with the usual area. Every figure shows its source and how much it covers | [The figures](how-it-decides.md#3-the-figures) |
 | How do you decide what to recommend? | Four questions in order: may it be grown here, how well does it suit, will somebody buy it, what can go wrong | [The four questions](how-it-decides.md#4-the-four-questions) |
 | Where does the market come in? | It orders crops that suit a field equally well. It never lifts a crop above one that suits better | [The order](how-it-decides.md#5-the-order) |
@@ -94,9 +94,9 @@ Say "we did not find one". Do not say that none exists.
 |---|---|
 | "The first" or "the only" | Our search cannot prove it |
 | "AI-powered" | Recommendations follow published rules. A trained model comes in Phase 3, if it beats them |
-| "Raises income" | Nothing is measured. In a trial in India, price information alone did not raise prices or sales (`C-167`) |
+| "Raises income" | Nothing is measured. In a trial with potato farmers in India, price information did not raise prices or sales (`C-167`) |
 | "Official", or the name of a state body as a partner | No agreement exists |
-| "Removes the middleman" | Collectors lend money and fetch the harvest. Large growers in one study were content with their buyers (`C-233`) |
+| "Removes the middleman" | Collectors lend money and fetch the harvest. Large growers in one small study were content with how they trade today (`C-233`) |
 | Any figure from the demo as a result | Demo data is invented |
 
 ## How sure we are

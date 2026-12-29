@@ -4,9 +4,9 @@
 
 ## Conclusion
 
-CultivOS should coordinate the time before planting, and follow the crop to the sale. That is the gap we found between state systems, which count what is already planted, and market apps, which start when there is something to sell. The product keeps its base: shared plans, officers and clear privacy rules. New are buyers who state their needs early, market signs in the recommendation, and one record from plan to sale. The marketplace with payment stays in Phase 2.
+CultivOS should coordinate the time before planting, and follow the crop to the sale. That is the gap we found between state systems, which set targets and count what is already planted, and market apps, which trade the harvest. The product keeps its base: shared plans, officers and clear privacy rules. New are buyers who state their needs early, market signs in the recommendation, and one record from plan to sale. The marketplace with payment stays in Phase 2.
 
-The analysis used the finished research (114 sources, 235 claims), the specs, the code and the two older Notion pages. No farmer, officer or buyer was asked for it.
+The analysis used the finished research (114 sources, 235 claims), the specs, the code and two older planning pages. No farmer, officer or buyer was asked for it.
 
 ## The request
 
@@ -19,7 +19,7 @@ The project owner asked for four things: a pitch that says which specific proble
 | Cause | Evidence | Can CultivOS change it? |
 |---|---|---|
 | Nobody adds up plans before planting | Farmers judge by talking with neighbours (`C-014`, `C-021`). The state forecast starts with planted areas (`C-235`) | Yes, with shared plans and kanna decisions |
-| Needs of buyers do not reach farmers | `C-203`, `C-209`, `C-211`. Supermarkets tell only their own farmers (`C-212`) | Yes, if buyers take part |
+| Needs of buyers do not reach farmers | `C-203`, `C-209`, `C-211`. Supermarkets tell their own farmers (`C-212`) | Yes, if buyers take part |
 | Farmers copy last season's best-paid crop | `C-161` | Partly, by showing plans and needs beside it |
 | Targets above the need | The paddy target for 2026 is 36% above it (`C-214`) | Only by showing it |
 | Imports, levies and price rules | `C-218`, `C-219`, `C-221` | No, only by showing them |
@@ -132,4 +132,4 @@ The survey forms in the knowledge repository cover 1 and 3 in part. There is no 
 - Most claims have one source. The most detailed study of farm trade is from 2013.
 - The market signs were not replayed on past seasons. Open tomato prices for enough markets start in June 2023, which is too short to show how planted area moves the price.
 - The model behind ADR-019 uses assumed behaviour.
-- The Notion pages "Project Home" and "Technology Stack Decision" describe the older plan with 12 services and were not changed.
+- Two older planning pages outside this repository still describe 12 services. They were not changed.

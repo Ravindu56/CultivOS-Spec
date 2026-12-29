@@ -16,7 +16,7 @@ Farmers decide what to plant before anyone has added up the plans or asked the b
 
 - Farmers choose from experience and talk with neighbours. They have only a rough idea of what is planted elsewhere (`C-021`).
 - Buyers' needs do not reach most farmers (`C-203`, `C-209`). Most vegetables arrive at the economic centres without an order (`C-211`).
-- In 2026 rice sold below the control price after two large harvests (`C-215`), while the maize harvest covered less than half of the need (`C-216`).
+- In 2026 rice sold below the control price after two large harvests (`C-215`), while the Maha maize harvest covered less than half of a year's need (`C-216`).
 - Kanna meeting decisions do not reach everyone, because not all farmers attend (`C-020`).
 - Repeating the same crop harms soil and yield (`C-017`), but farmers have few records to plan rotation.
 - Field officers lack a shared record of farmers, fields and progress. Areas of crops other than paddy are mostly estimates (`C-113`).

@@ -53,6 +53,7 @@ These are steps and not figures, so that nobody can work out one farmer's harves
 
 - Signs are worked out every night after the [planting totals](slice-1.md#planting-plans-and-totals), for each crop, season and district.
 - They use only totals that may be shown. A hidden total gives no sign.
+- With fewer than five linked farmers, a request counts as open until it takes no more plans, because its coverage is hidden.
 - Signs order crops inside one suitability level, as described in [How it decides](how-it-decides.md#5-the-order). They never remove a crop.
 - If market data cannot be read, the recommendation still arrives, in the order of Slice 1, and says that the market part is missing.
 
@@ -96,7 +97,7 @@ Until then the slice uses invented buyers and figures, with the test data banner
 | S3-4 | A buyer gets no farmer's name, phone number, field or single plan from any endpoint |
 | S3-5 | Four linked farmers show "Few plans so far"; a fifth changes the step after the next night |
 | S3-6 | Changing, unlinking or withdrawing a plan changes the coverage after the next night |
-| S3-7 | A request covered at 120% refuses a new link, and the plan can still be shared |
+| S3-7 | A request covered at 120% refuses a new link and gives no plus. The plan can still be shared |
 | S3-8 | After the planting window opens, a smaller amount is refused and a larger one accepted |
 | S3-9 | Withdrawing a request needs a reason and gives one notice to each linked farmer |
 | S3-10 | A request that was not confirmed for 30 days gives no sign |
