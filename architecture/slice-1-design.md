@@ -114,7 +114,7 @@ If Kafka is down, requests still succeed and events wait in the outbox. This rep
 }
 ```
 
-These values are invented. Claim IDs from `C-900` are reserved for tests.
+These values are invented. Claim IDs from `C-900` are reserved for tests. [Slice 1b](../product/slice-1b.md) proposes to replace the four separate lists with combinations, because the official guidance is given that way.
 
 | Step | Effect |
 |---|---|

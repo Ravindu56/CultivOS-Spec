@@ -9,10 +9,10 @@ Build one React application with a separate workspace for each kind of user. The
 | Workspace | Role | Main job | Needed from |
 |---|---|---|---|
 | Officer | `FIELD_OFFICER` | Crop estimates, kanna decisions, later verification | Slice 2 |
-| Buyer | `TRADER`, `RETAILER`, `CONSUMER` | Find and order produce | Phase 2 |
+| Buyer | `TRADER`, `RETAILER`, later `CONSUMER` | State needs before the season, later find and order produce | Slice 3 (proposed); orders in Phase 2 |
 | Supplier | `SUPPLIER` | Seed catalogue and requests | Phase 2 |
 | Region | `REGIONAL_MANAGER` | Progress and production in a region | Phase 3 |
-| Administration | `SUPER_ADMIN` | Users, roles, officer areas | Slice 2 for officer areas; the rest in Phase 3 |
+| Administration | `SUPER_ADMIN` | Users, roles, officer areas, buyers, reference data | Slice 2 for officer areas; Slice 3 for buyers and reference data; the rest in Phase 3 |
 
 The portal starts in Slice 2 with the Officer workspace and the officer areas page. The other workspaces follow in the phases above.
 
@@ -98,7 +98,32 @@ An officer sees only assigned areas. If none are assigned, say "No areas assigne
 - **Verification:** a queue, oldest first. Show the details beside the check list. "Reject" needs a reason, which the farmer sees in their language. The identity number is hidden until "Show" is pressed, and each view is recorded.
 - **Listings and seed items:** the same queue and decision pattern.
 
-## Buyer workspace, Phase 2
+## Buyer workspace
+
+### Requests, Slice 3
+
+Proposed on 2026-12-29 with [ADR-020](../adr/ADR-020-buyers-in-phase-1.md).
+
+```
++--------------------------------------------------------------+
+| My requests                        Maha 2027/28 v    [ New ] |
+|--------------------------------------------------------------|
+| Crop    Amount     Districts   Delivery     Covered by plans |
+| Maize   2,000 t    A, B        Feb to Mar   Less than half   |
+| Maize     300 t    C           March        Few plans so far |
+|--------------------------------------------------------------|
+| "Covered" means that farmers plan to offer this harvest. It  |
+| is not a contract.                        [ Confirm needs ]  |
++--------------------------------------------------------------+
+```
+
+- The form has one page: crop, amount, districts, months, quality in plain words, price terms.
+- Before saving, show the request as farmers will see it, in three languages.
+- The same page shows planting totals and market signs, with the same figures that farmers see.
+- "Withdraw" asks for a reason and says how it reaches the farmers.
+- A buyer sees no farmer, no field and no other buyer.
+
+### Orders, Phase 2
 
 ```
 +--------------------------------------------------------------+
@@ -135,6 +160,8 @@ An officer sees only assigned areas. If none are assigned, say "No areas assigne
 ## Administration workspace
 
 - **Officer areas, Slice 2:** find a user, give an officer type, and choose areas. Warn when an area has no officer.
+- **Buyers, Slice 3:** set up a person with an organisation, type and districts, after noting what was checked.
+- **Reference data, Slice 3:** a table for each kind of figure, with source, date and district. Import from a CSV file shows a preview with changed rows first. A row without source or date cannot be saved.
 - **Users and roles, Phase 3:** search by CultivOS number or full phone number. The list partly hides phone numbers.
 - Granting a role or suspending a user needs a reason and shows the effect first: "This person can use the app for up to 15 more minutes." Each action is recorded and can be viewed.
 - An administrator cannot remove their own administrator role.
